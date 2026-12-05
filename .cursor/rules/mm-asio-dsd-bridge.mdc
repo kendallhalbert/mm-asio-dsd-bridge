@@ -1,0 +1,43 @@
+---
+description: Architecture invariants, mixed-bitness build rules, logging rules, and MediaMonkey ASIO DSD bridge contracts
+alwaysApply: true
+---
+
+# mm-asio-dsd-bridge Engineering Rules
+
+## Authoritative Technical Specification
+- Always consult `docs/asio_dop_spec.md` for DSF block math, Steinberg ASIO DSD negotiation, DoP v1.1 bit ordering, Winamp `Out_Module` semantics, loopback HTTP + Named Pipe IPC schemas, `asio-bridge.json` structure, and structured logging / DebugView rules.
+
+## Mixed-Bitness Toolchain & Targets
+- Host environment: Windows 11, MSVC (C++20), CMake + Ninja, vcpkg manifest mode (`vcpkg.json`).
+- **Dual CMake Presets are mandatory:**
+  - `x64-release` / `x64-debug`: builds `asio-bridge-host64.exe`, `mm_asio_bridge_ca.dll` (WiX Custom Actions), x64 Catch2 tests, and `mm-asio-dsd-bridge.msi`.
+  - `x86-release` / `x86-debug`: builds `out_asio_bridge.dll` (32-bit Winamp output plugin required by 32-bit MediaMonkey 5/2024), optional `asio-bridge-host32.exe` (for 32-bit-only ASIO drivers), and x86 Catch2 tests.
+- Never load an ASIO driver COM DLL inside `out_asio_bridge.dll` or inside `msiexec.exe` (WiX custom actions). All ASIO COM instantiation MUST happen strictly out-of-process in `asio-bridge-host64.exe` (or `asio-bridge-host32.exe`).
+
+## Non-Negotiable Architecture Invariants
+1. **DSD-Only ASIO Scope:** Never route PCM tracks (FLAC, WAV, MP3, etc.) through ASIO. `out_asio_bridge.dll` routes non-DSF audio to its built-in WASAPI `IAudioClient` sink and routes `.dsf` playback exclusively to `asio-bridge-host`.
+2. **Untouched `f_dsd.dll`:** Never disable, rename, or replace MediaMonkey's built-in `f_dsd.dll`. Let it handle `.dsf` library scanning and ID3v2 tagging while `out_asio_bridge.dll` discards `f_dsd.dll`'s decimated PCM buffers and paces playback from the ASIO hardware clock.
+3. **On-Demand ASIO Lifecycle & Same-DAC Contention Guard:** Only spawn `asio-bridge-host` while a `.dsf` track is active. On PCM -> DSF transitions, call `IAudioClient::Stop()` + `Release()` and sleep `settle_ms` before spawning the ASIO host. On DSF -> PCM transitions, wait for the ASIO host process to exit cleanly before opening WASAPI.
+4. **Correct DSD Bit Ordering:**
+   - `.dsf` (`bits_per_sample == 1`) is **LSB-first** (oldest sample in bit 0).
+   - Native ASIO `ASIOSTDSDInt8LSB1`: direct copy (no reversal).
+   - Native ASIO `ASIOSTDSDInt8MSB1`: apply `constexpr` 256-byte bit-reversal table.
+   - DoP v1.1 (`0x05`/`0xFA` markers in MSB, 16 DSD bits in lower 16 bits): oldest DSD bit MUST sit in bit 15 (MSB-first), so `.dsf` `bits_per_sample == 1` bytes MUST be bit-reversed when packing into DoP!
+5. **CLSID-Keyed Configuration:** Persist `active_driver_clsid` and per-DAC overrides keyed strictly by COM `CLSID` GUID string in `%ProgramData%\mm-asio-dsd-bridge\asio-bridge.json` (never by dropdown index, and never inside `Program Files (x86)`).
+6. **Three Synchronized UX Surfaces:** Keep all three surfaces in sync through `asio-bridge.json` and the local control API:
+   - MediaMonkey Toolbar Menu Button (JS addon via `init.js` + `actions_add.js`)
+   - Output Plugin Win32 `Config()` Dialog (`out_asio_bridge.dll`)
+   - WiX v5 Setup Wizard (`mm-asio-dsd-bridge.msi`)
+7. **Loopback Security:** Bind the JS-to-DLL HTTP server strictly to `127.0.0.1` on an ephemeral port, writing the port and random 256-bit per-session bearer token to `%LOCALAPPDATA%\mm-asio-dsd-bridge\session.json` so arbitrary web pages cannot control playback.
+8. **Zero Volume Scaling in DSD:** Never digitally scale DSD or DoP bits. Ignore `SetVolume()` during `.dsf` playback; apply `SetVolume()` only to the WASAPI PCM sink.
+9. **Real-Time Safe Rotating Logging & DebugView Mirror:**
+   - Write per-process rotating logs under `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\` (`plugin.log` and `host.log`), rotating at 5 MB with max 3 archived files per log.
+   - **NEVER** perform file I/O, heap allocations, or mutex locking inside Steinberg's ASIO `bufferSwitch` / `bufferSwitchTimeInfo` callback. Track callback metrics with lock-free atomics and flush summaries on the control/prefetch thread (1 s cadence + on stop).
+   - Mirror log lines prefixed with `[MM-ASIO-BRIDGE] ` to `OutputDebugStringW` (keeping lines concise < 1 KB with trailing `\n`) when `log_level` is `Debug` or `Trace` for Sysinternals DebugView correlation.
+   - **NEVER** log `X-Bridge-Token` or `session.json` bearer token values.
+
+## Agent Workflow & Verification Rules
+- Do not leave `TODO` placeholders, mocked ASIO packers, or skipped tests.
+- Fix all compiler warnings at `/W4` (`/external:W0` for third-party headers).
+- Build and run `ctest` for BOTH `x64-release` and `x86-release` after any shared header change.

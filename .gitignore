@@ -1,0 +1,23 @@
+# Build output (CMake presets, Ninja)
+build/
+out/
+CMakeUserPresets.json
+
+# vcpkg manifest-mode install tree
+vcpkg_installed/
+
+# Local test fixtures and audio samples
+testdata/
+*.dsf
+
+# Steinberg ASIO SDK (licensed; never checked in — see FindAsioSdk.cmake / ASIO_SDK_DIR)
+third_party/asiosdk/
+
+# Installer and addon artifacts
+*.msi
+*.wixpdb
+*.mmip
+
+# Visual Studio / editor state
+.vs/
+*.user
