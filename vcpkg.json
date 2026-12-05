@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "mm-asio-dsd-bridge",
+  "version": "0.1.0",
+  "description": "DSD-only ASIO bridge for MediaMonkey: direct DSF playback over native ASIO DSD or DoP, with WASAPI for everything else.",
+  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+  "dependencies": [
+    "nlohmann-json",
+    "catch2"
+  ]
+}

@@ -17,6 +17,13 @@ third_party/asiosdk/
 *.msi
 *.wixpdb
 *.mmip
+installer/**/bin/
+installer/**/obj/
+
+# Probe logs brought back from the test computer are committed only as
+# docs/field_results/probe_merged.log; the raw logs stay local.
+probe_out.log*
+probe_addon.log
 
 # Visual Studio / editor state
 .vs/

@@ -1,0 +1,8 @@
+{
+    "title": "MM Probe (playback event logger)",
+    "id": "mmProbe",
+    "description": "Diagnostic addon of mm-asio-dsd-bridge. Appends one line per player event (state, current track path, next track path) to probe_addon.log in the MediaMonkey data folder. Changes nothing in the library or the player. Remove it after the probe run.",
+    "version": "0.1.0",
+    "type": "general",
+    "author": "mm-asio-dsd-bridge"
+}

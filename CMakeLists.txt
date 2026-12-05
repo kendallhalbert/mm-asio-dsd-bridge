@@ -1,0 +1,188 @@
+cmake_minimum_required(VERSION 3.24)
+
+project(mm-asio-dsd-bridge
+  VERSION 0.1.0
+  DESCRIPTION "DSD-only ASIO bridge for MediaMonkey: direct DSF playback over native ASIO DSD or DoP, with WASAPI for everything else."
+  LANGUAGES CXX
+)
+
+if(NOT WIN32)
+  message(FATAL_ERROR "mm-asio-dsd-bridge targets Windows.")
+endif()
+
+# One source tree, two architectures. MediaMonkey is a 32-bit process, so the
+# output plugin is x86; the ASIO host exists in both so it can load 64-bit and
+# 32-bit-only drivers.
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+  set(MMB_ARCH "x64")
+  set(MMB_HOST_TARGET "asio-bridge-host64")
+elseif(CMAKE_SIZEOF_VOID_P EQUAL 4)
+  set(MMB_ARCH "x86")
+  set(MMB_HOST_TARGET "asio-bridge-host32")
+else()
+  message(FATAL_ERROR "Unsupported pointer size ${CMAKE_SIZEOF_VOID_P}.")
+endif()
+if(MMB_TARGET_ARCH AND NOT MMB_TARGET_ARCH STREQUAL MMB_ARCH)
+  message(FATAL_ERROR "The preset asked for ${MMB_TARGET_ARCH} but the compiler targets ${MMB_ARCH}. Delete the build directory and configure again.")
+endif()
+message(STATUS "mm-asio-dsd-bridge: building for ${MMB_ARCH}")
+
+# CMake's MSVC ABI probe does not record INCLUDE/LIB when they come from the
+# toolchain environment. Put the toolset and Windows SDK on every target so
+# `cmake --build` works outside a developer prompt.
+if(MMB_MSVC_INCLUDE_DIRS)
+  include_directories(SYSTEM ${MMB_MSVC_INCLUDE_DIRS})
+endif()
+if(MMB_MSVC_LINK_DIRS)
+  link_directories(${MMB_MSVC_LINK_DIRS})
+endif()
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Static CRT, matching the *-windows-static vcpkg triplets: the plugin, the
+# hosts and the probe must load on a machine with no Visual C++ runtime.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+if(MSVC)
+  add_compile_options(
+    /W4
+    /WX
+    /permissive-
+    /Zc:__cplusplus
+    /utf-8
+    /external:W0
+    /external:anglebrackets
+  )
+  add_compile_definitions(
+    WIN32_LEAN_AND_MEAN
+    NOMINMAX
+    UNICODE
+    _UNICODE
+  )
+endif()
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(Catch2 CONFIG REQUIRED)
+find_package(AsioSdk QUIET)
+
+option(MMB_USE_ASIO_SDK "Compile against the Steinberg ASIO SDK headers instead of src/common/asio_defs.hpp" ${AsioSdk_FOUND})
+if(MMB_USE_ASIO_SDK AND NOT AsioSdk_FOUND)
+  message(FATAL_ERROR "MMB_USE_ASIO_SDK is ON but the ASIO SDK was not found. Set ASIO_SDK_DIR or unpack it to third_party/asiosdk.")
+endif()
+
+# ---------------------------------------------------------------------------
+# Shared library, both architectures
+# ---------------------------------------------------------------------------
+add_library(mm_bridge_common STATIC
+  src/common/asio_registry.cpp
+  src/common/config.cpp
+  src/common/ipc_protocol.cpp
+  src/common/logger.cpp
+  src/common/paths.cpp
+  src/common/text.cpp
+)
+target_include_directories(mm_bridge_common PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_link_libraries(mm_bridge_common
+  PUBLIC
+    advapi32
+    ole32
+    shell32
+  PRIVATE
+    nlohmann_json::nlohmann_json
+)
+if(MMB_USE_ASIO_SDK)
+  target_compile_definitions(mm_bridge_common PUBLIC MMB_USE_STEINBERG_ASIO_SDK)
+  target_include_directories(mm_bridge_common SYSTEM PUBLIC ${AsioSdk_INCLUDE_DIRS})
+  message(STATUS "mm-asio-dsd-bridge: using the Steinberg ASIO SDK at ${AsioSdk_ROOT_DIR}")
+else()
+  message(STATUS "mm-asio-dsd-bridge: ASIO SDK not used; compiling against src/common/asio_defs.hpp")
+endif()
+
+# ---------------------------------------------------------------------------
+# Architecture-specific targets
+#   x64: ${MMB_HOST_TARGET} (Sprint 1), mm_asio_bridge_ca (Sprint 5)
+#   x86: ${MMB_HOST_TARGET} (Sprint 1), out_asio_bridge (Sprint 2), out_mm_probe
+# ---------------------------------------------------------------------------
+if(MMB_ARCH STREQUAL "x86")
+  # Diagnostic output plugin for the MediaMonkey behaviour probe
+  # (docs/asio_dop_spec.md section 9.1). Never installed by the MSI.
+  add_library(out_mm_probe SHARED
+    tools/mm_probe/out_mm_probe.cpp
+    tools/mm_probe/out_mm_probe.def
+  )
+  target_link_libraries(out_mm_probe PRIVATE mm_bridge_common user32)
+  set_target_properties(out_mm_probe PROPERTIES OUTPUT_NAME out_mm_probe PREFIX "")
+endif()
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(mm_bridge_tests
+    tests/test_common.cpp
+  )
+  target_link_libraries(mm_bridge_tests
+    PRIVATE
+      mm_bridge_common
+      Catch2::Catch2WithMain
+      nlohmann_json::nlohmann_json
+  )
+  include(Catch)
+  catch_discover_tests(mm_bridge_tests DISCOVERY_MODE PRE_TEST)
+
+  if(TARGET out_mm_probe)
+    add_executable(mm_probe_tests tests/test_mm_probe.cpp)
+    target_link_libraries(mm_probe_tests PRIVATE mm_bridge_common Catch2::Catch2WithMain)
+    target_compile_definitions(mm_probe_tests PRIVATE "MMB_PROBE_DLL_PATH=L\"$<TARGET_FILE:out_mm_probe>\"")
+    add_dependencies(mm_probe_tests out_mm_probe)
+    catch_discover_tests(mm_probe_tests DISCOVERY_MODE PRE_TEST)
+  endif()
+
+  # --- Script tests ---------------------------------------------------------
+  # Windows PowerShell ships with Windows; the field scripts must run in it.
+  find_program(MMB_POWERSHELL NAMES powershell pwsh REQUIRED)
+  set(MMB_POWERSHELL_ARGS -NoProfile -NonInteractive -ExecutionPolicy Bypass)
+
+  add_test(NAME merge_probe_logs_script
+    COMMAND "${MMB_POWERSHELL}" ${MMB_POWERSHELL_ARGS}
+      -File "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_merge_probe_logs.ps1"
+      -RepoRoot "${CMAKE_CURRENT_SOURCE_DIR}"
+  )
+
+  # The addon runs inside MediaMonkey. Its logic is exercised here against a
+  # stand-in for the MediaMonkey API, which needs Node.js on the build machine.
+  find_program(MMB_NODE NAMES node)
+  if(MMB_NODE)
+    add_test(NAME mm_probe_addon_script
+      COMMAND "${MMB_NODE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_mm_probe_addon.js"
+    )
+  else()
+    message(WARNING "Node.js not found: the mmProbe addon test (tests/test_mm_probe_addon.js) is not registered.")
+  endif()
+
+  if(TARGET out_mm_probe)
+    add_test(NAME field_kit_script
+      COMMAND "${MMB_POWERSHELL}" ${MMB_POWERSHELL_ARGS}
+        -File "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_field_kit.ps1"
+        -RepoRoot "${CMAKE_CURRENT_SOURCE_DIR}"
+        -X86BuildDir "$<TARGET_FILE_DIR:out_mm_probe>"
+    )
+
+    # MediaMonkey looks the entry point up by its undecorated name. The export
+    # name is the last column, optionally followed by " = <target>" in an
+    # incrementally linked build. "_winampGetOutModule" or
+    # "winampGetOutModule@0" in that column would not match.
+    find_program(MMB_DUMPBIN NAMES dumpbin HINTS "${MMB_MSVC_TOOL_DIR}" REQUIRED)
+    add_test(NAME out_mm_probe_exports
+      COMMAND "${MMB_DUMPBIN}" /NOLOGO /EXPORTS "$<TARGET_FILE:out_mm_probe>"
+    )
+    set_tests_properties(out_mm_probe_exports PROPERTIES
+      PASS_REGULAR_EXPRESSION "[0-9A-F]+ winampGetOutModule([\r\n]| = )"
+    )
+  endif()
+endif()
