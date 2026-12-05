@@ -7,7 +7,8 @@ Refer to `@docs/asio_dop_spec.md` for all schemas, IPC message formats, registry
 ### Scope & Files to Create
 1. Root build files:
    - `vcpkg.json` declaring `nlohmann-json` and `catch2`.
-   - `CMakeLists.txt` and `CMakePresets.json` defining four presets: `x64-debug`, `x64-release`, `x86-debug`, `x86-release` using MSVC + Ninja, `/W4` (`/external:W0` for external headers).
+   - `CMakeLists.txt` and `CMakePresets.json` defining four presets: `x64-debug`, `x64-release`, `x86-debug`, `x86-release` using MSVC + Ninja, `/W4` (`/external:W0` for external headers), with `binaryDir` `out/build/<preset>`.
+   - `cmake/vcpkg-toolchain.cmake`: adapt the proven toolchain file from `sacd-mmvfs` (`C:\Users\KenHa\source\repos\sacd-mmvfs\cmake\vcpkg-toolchain.cmake`), which locates MSVC, Ninja and Visual Studio's bundled vcpkg through `vswhere` so presets work from a plain shell. That file is x64-only; parameterize it by target architecture (x86 uses `Hostx64\x86\cl.exe`, the x86 Windows SDK lib directories, and the `x86-windows` triplet). The dev machine has none of `cl`, `ninja` or `vcpkg` on `PATH`, so this is required, not optional.
    - Configure CMake conditional targets cleanly by architecture (`CMAKE_SIZEOF_VOID_P`):
      - On `x64`: build `mm_bridge_common`, `asio-bridge-host64.exe`, `mm_asio_bridge_ca.dll` (Sprint 5), and x64 Catch2 tests.
      - On `x86`: build `mm_bridge_common`, `out_asio_bridge.dll`, `asio-bridge-host32.exe`, and x86 Catch2 tests.
@@ -37,9 +38,21 @@ Refer to `@docs/asio_dop_spec.md` for all schemas, IPC message formats, registry
    - Bit-reversal table verification (`0x01 -> 0x80`, `0x69 -> 0x96`, involution `kBitRev[kBitRev[x]] == x` for all 256 bytes).
    - IPC length-prefixed framing round-trip over an anonymous pipe.
    - ASIO registry deduplication unit test (mocked driver entry list verifying x64 preference over x86 for dual-registered `CLSID`s).
+5. MediaMonkey host-behaviour probe (`tools/mm_probe/`, see `docs/asio_dop_spec.md` Section 9.1). Diagnostic only; never installed by the MSI:
+   - `out_mm_probe.dll` (x86 Winamp `Out_Module`, description `"MM Probe (silent, logs calls)"`): a silent output that accepts `Write()` at real-time rate and derives `GetOutputTime()` / `GetWrittenTime()` from the bytes written and `QueryPerformanceCounter`. It logs every `Out_Module` call with its arguments, return value, thread id and a UTC millisecond timestamp to `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\probe_out.log`.
+   - `mmProbe` addon (`info.json`, `init.js`): listens to `app.player` `playbackState` and appends one line per event (`Date.now()`, state, `getCurrentTrack().path`, `getNextTrack()` path or empty) to `probe_addon.log` in the same folder via `app.filesystem.saveTextToFileAsync(file, text, { append: true })`.
+   - `merge_probe_logs.ps1`: merges both logs by timestamp into `probe_merged.log`.
+   - `README.md`: install and removal steps for the test computer, and the exact playback script that answers the five questions in Section 9.1 (which tracks to queue, what to click, in which order).
+6. Field kit (`tools/field_kit/make_field_kit.ps1`, Section 9): zips whatever field artifacts exist so far into `out/field-kit/mm-asio-dsd-bridge-field-kit.zip`, driven by a manifest list that later sprints extend. In this sprint it contains the probe DLL, the `mmProbe` addon, `merge_probe_logs.ps1` and the probe `README.md`. It fails if a listed file is missing.
 
 ### Verification Gate
+**Dev gate (dev machine):**
 - Configure, build, and run tests for BOTH presets:
   - `cmake --preset x64-release && cmake --build --preset x64-release && ctest --preset x64-release --output-on-failure`
   - `cmake --preset x86-release && cmake --build --preset x86-release && ctest --preset x86-release --output-on-failure`
 - Zero compiler warnings at `/W4`.
+- `out_mm_probe.dll` builds for x86 and `dumpbin /EXPORTS` shows undecorated `winampGetOutModule`.
+- `make_field_kit.ps1` produces the zip with every listed file.
+
+**Field gate (test computer, MediaMonkey 2024.2.2.3223):**
+- Run the probe per `tools/mm_probe/README.md`, copy `probe_merged.log` to `docs/field_results/`, and record the five answers in `docs/mm_host_behavior.md`. Sprint 2 does not start until this file exists.

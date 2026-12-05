@@ -29,7 +29,16 @@ Implement Sprint 4 (`tests/qualify/`): an automated integration test harness and
      7. Clicking **Open Logs Folder...** from the Toolbar Menu (UX Surface #1) and verifying `plugin.log` + `host.log` open cleanly; optionally launching Sysinternals DebugView (with *Capture Win32* enabled, started before MediaMonkey Debug build) and confirming interleaved `[MM-ASIO-BRIDGE]` + MediaMonkey trace lines.
      8. Verifying `.dsf` tagging and cover-art edits in MediaMonkey continue working normally (confirming `f_dsd.dll` was untouched).
 
+4. **Field Kit (extend `tools/field_kit/make_field_kit.ps1` from Sprint 0, see `docs/asio_dop_spec.md` Section 9):**
+   - Add everything qualification needs to the manifest: `asio-bridge-host64.exe`, `asio-bridge-host32.exe`, `out_asio_bridge.dll`, `winamp_host_harness.exe`, the addon folder, `verify_bridge.ps1`, the checklist, and a synthetic `.dsf` generator.
+   - `verify_bridge.ps1` writes `verify_bridge_<UTC timestamp>.json` (per-check pass/fail, driver capability matrix, harness exit code) and copies `plugin.log` and `host.log` beside it, so one folder can be brought back and committed under `docs/field_results/`.
+   - The harness adds the Section 5.1 cases the unit tests cannot time for real: `Open()` with no notification (expects `"predicted"` or `"none"` and a `Warn` line), and a notification sent 300 ms after `Open()` (expects one in-place correction and continuous `GetOutputTime()`).
+
 ### Verification Gate
+**Dev gate (dev machine):**
 - Build `winamp_host_harness.exe` cleanly in `x86-release`.
 - Run `ctest` for both `x64-release` and `x86-release`.
-- Provide exact commands to run `tests/qualify/verify_bridge.ps1` against your installed USB DACs.
+- `make_field_kit.ps1` produces the zip with every listed file. The harness and `verify_bridge.ps1` are NOT run here: they start playback on a real device.
+
+**Field gate (test computer):**
+- Provide exact commands to unpack the field kit and run `verify_bridge.ps1` against the installed USB DACs, then work through `QUALIFICATION_CHECKLIST.md` in MediaMonkey 2024.2.2.3223. Commit the results folder and the completed checklist under `docs/field_results/`.

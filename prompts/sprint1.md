@@ -23,7 +23,7 @@ Follow `@docs/asio_dop_spec.md` Sections 2, 3, 4, 6.1, and 8 strictly.
 
 3. **ASIO Engine (`src/host/asio_engine.hpp/.cpp`):**
    - Run on a dedicated COM STA thread with a hidden `HWND_MESSAGE` window.
-   - Instantiate driver via `CoCreateInstance(clsid, nullptr, CLSCTX_INPROC_SERVER, clsid, &driver)`.
+   - Instantiate driver via `CoCreateInstance(clsid, nullptr, CLSCTX_INPROC_SERVER, clsid, &driver)`. The engine obtains its `IASIO*` through an injectable factory whose production implementation is this `CoCreateInstance` call, so unit tests can supply a scripted fake driver (`docs/asio_dop_spec.md` Section 9).
    - Implement transport negotiation per `DriverProfile`:
      - `Auto`: test `kAsioCanDoIoFormat(kASIODSDFormat)` + `kAsioSetIoFormat(kASIODSDFormat)` + `canSampleRate(dsd_rate)` -> re-query `getChannelInfo()` for `LSB1`/`MSB1`; on failure, revert to `kASIOPCMFormat` and negotiate DoP carrier rate (`dsd_rate / 16`) + 24/32-bit PCM sample type.
      - `ForceDoP`: negotiate `kASIOPCMFormat` + DoP carrier rate directly.
@@ -43,7 +43,12 @@ Follow `@docs/asio_dop_spec.md` Sections 2, 3, 4, 6.1, and 8 strictly.
    - Verify Native DSD `LSB1` vs `MSB1` packing for both `bits_per_sample = 1` and `bits_per_sample = 8` inputs.
    - Verify DoP v1.1 `ASIOSTInt32LSB` and `ASIOSTInt24LSB` output byte-for-byte: alternating `0x05`/`0xFA` markers across consecutive frames and channels, exact bit-reversal placing oldest `.dsf` bit 0 into DoP bit 15, and valid DoP silence frames (`0x69 0x69` with intact markers).
    - Verify `DsfReader` arbitrary seeks across 4,096-byte block boundaries and `0x69` tail padding on a synthetic multi-block `.dsf` fixture.
+   - `tests/test_asio_engine.cpp` with `tests/fake_asio_driver.hpp` (a test-only `IASIO` implementation that drives `bufferSwitch` from its own thread and captures the output buffers; never linked into a shipped binary). Cover: native DSD accepted as `LSB1` and as `MSB1`; DSD rejected at `kAsioCanDoIoFormat`, at `kAsioSetIoFormat`, and at `canSampleRate`, each falling back to DoP; `ForceDoP`; explicit `bit_order` override; exact lead-in and lead-out silence length for `silence_ms`; position and underrun atomics; EOF followed by drain; and driver release on every exit path.
 
 ### Verification Gate
+**Dev gate (dev machine):**
 - Build and run `ctest` for BOTH `x64-release` and `x86-release`.
-- Provide exact CLI commands to run `asio-bridge-host64.exe --list-drivers` and `asio-bridge-host64.exe --probe <CLSID>` against real installed USB DAC drivers.
+- Run `asio-bridge-host64.exe --list-drivers` and `--probe {232685C6-6548-49D8-846D-4141A3EF7560}` (ASIO4ALL v2, the only driver on the dev machine), and the same two commands with `asio-bridge-host32.exe`. Expect valid JSON, exit code `0`, native DSD reported as unsupported, and no stream started.
+
+**Field gate (test computer):**
+- Add both host executables to the field kit manifest. Provide exact CLI commands to run `asio-bridge-host64.exe --list-drivers` and `asio-bridge-host64.exe --probe <CLSID>` against the real installed USB DAC drivers, and save each JSON report to `docs/field_results/`.

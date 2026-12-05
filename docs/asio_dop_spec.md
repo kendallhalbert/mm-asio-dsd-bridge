@@ -18,7 +18,7 @@ MediaMonkey 2024 (x86)                                      Out-of-Process Host 
 +--------------------------------------------------+        +--------------------+---------------------+
 | out_asio_bridge.dll (x86 Winamp Out_Module)      |                             ^
 |   - Non-DSF -> Local WASAPI IAudioClient sink    +-----------------------------+ Named Pipe (Control Only)
-|   - DSF     -> Discards f_dsd.dll PCM; routes    |                               \\.\pipe\mm_asio_dsd_<pid>
+|   - DSF     -> Discards f_dsd.dll PCM; routes    |                     \\.\pipe\mm_asio_dsd_bridge_<mm_pid>
 |                transport/clock to ASIO host      |
 |   - Win32 Config() Dialog (per-DAC overrides)    |
 |   - Rotating logger -> plugin.log                |
@@ -154,9 +154,11 @@ Each DoP PCM sample carries **2 bytes (16 bits)** of DSD audio per channel plus 
 
 Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`) with `version = OUT_VER` (`0x10`).
 
+**Bitness:** MediaMonkey for Windows ships only as a 32-bit process (the test computer runs 2024.2.2.3223), so `out_asio_bridge.dll` is built for x86 only. The installer rejects a `MediaMonkey.exe` whose PE machine type is not `IMAGE_FILE_MACHINE_I386` with an explicit message instead of installing a plugin that cannot load.
+
 ### Required Routing Semantics
 1. **`Open(int samplerate, int numchannels, int bitspersamp, int bufferlenms, int prebufferms)`:**
-   * Check pending track path received from the MM5 JS addon over loopback HTTP (wait up to `120 ms` on a condition variable if `Open()` arrives slightly ahead of `trackChanged`).
+   * Resolve the track path per Section 5.1 (fresh notification, bounded wait, then prediction). Save the `Open()` format so a late correction can open WASAPI later.
    * If track path ends with `.dsf` (case-insensitive):
      * Enter **DSD Mode**: tear down WASAPI if open + wait `settle_ms` -> spawn `asio-bridge-host` -> send `Open(path, active_driver_clsid)` -> return prebuffer latency in ms (or `-1` on fatal error).
    * Else:
@@ -174,6 +176,35 @@ Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`)
    * **DSD Mode:** send `Stop` to `asio-bridge-host` and wait up to `2000 ms` for clean exit (force-terminate only on hang).
 7. **`Config(HWND hwndParent)`:**
    * Open the modal Win32 configuration dialog (UX Surface #2) reading/writing `asio-bridge.json`, exposing **Log Level** and **Open Logs Folder**, and offering an **ASIO Control Panel** button (delegated to `asio-bridge-host --control-panel <CLSID>`).
+
+### 5.1 Track-Path Handoff & Routing Decision
+
+`Out_Module` carries no file path, so routing depends on the JS addon's `POST /v1/track`. MediaMonkey delivers player events to the addon asynchronously, so a notification can arrive after `Open()`. The plugin decides at `Open()` and corrects once if a late notification contradicts that decision. The addon sends the current path and the expected next path on both `trackChanged` and `play`, so a lost or late notification is covered by the following one.
+
+**State:**
+* `latest`: the last notification (`path`, optional `next_path`, arrival time, `consumed` flag).
+* `session`: the path and mode routed by the current `Open()`, its `route_source`, and the `Open()` time and format.
+* `addon_connected`: true once any authenticated HTTP request has arrived in this process.
+
+**At `Open()`, first match wins (then mark `latest` consumed):**
+1. `latest` is unconsumed -> route by `latest.path`; `route_source = "notified"`.
+2. `addon_connected` -> wait up to `kHandoffWaitMs` (`250 ms`) on the condition variable; if a notification arrives, apply rule 1. Never wait when `addon_connected` is false.
+3. `latest` exists -> route by `latest.next_path` if present, else `latest.path`; `route_source = "predicted"`.
+4. No notification has ever arrived -> PCM Mode; `route_source = "none"`.
+
+**A notification arriving while a session is open:**
+1. `path` equals `session.path` -> mark consumed; set `route_source = "notified"`. No other effect.
+2. `path` differs, `route_source` is `"predicted"` or `"none"`, and it arrives within `kLateCorrectionMs` (`2000 ms`) of `Open()` -> it belongs to this `Open()`. Mark consumed, set `session.path`, and if the routed mode is wrong, re-route in place once (`route_source = "corrected"`):
+   * PCM -> DSD: WASAPI `Stop()` + `Release()`, sleep `settle_ms`, spawn host, `open` + `seek(elapsed_ms)` + `play`.
+   * DSD -> PCM: `stop` the host and wait for exit, then open WASAPI with the saved `Open()` format. PCM discarded before the correction is not replayed.
+3. Otherwise -> it announces the next track. Leave it unconsumed for the next `Open()`; never interrupt the current session.
+
+**Visibility (no silent PCM fallback):**
+* `GET /v1/state` reports `addon_connected` and `route_source`. When `route_source` is `"none"` the status string is `"WASAPI PCM (track path unknown)"`.
+* Log `Warn` for every `Open()` routed as `"predicted"` or `"none"` (with the wait that elapsed) and `Info` for every correction.
+* The `Config()` dialog shows whether the addon is connected, and states that `.dsf` routing is disabled while it is not.
+
+`kHandoffWaitMs` and `kLateCorrectionMs` are compile-time constants, provisional until the Section 9.1 probe measures the real deltas. The decision logic lives in a pure class with an injected clock so every sequence above is unit-tested.
 
 ---
 
@@ -200,8 +231,8 @@ Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`)
   ```
 * Every HTTP request MUST include header `X-Bridge-Token: <token>` (reject missing/wrong token with `401 Unauthorized`). Include `Access-Control-Allow-Origin` only as needed for MediaMonkey's Chromium origin (`file://` / `app://`).
 * Endpoints:
-  * `POST /v1/track` — body `{"path":"S:\\Album\\01.dsf"}` (notifies DLL of active/upcoming track path and signals the `Open()` condition variable).
-  * `GET /v1/state` — returns active `clsid`, `log_level`, list of discovered ASIO drivers (`clsid`, `description`, `bitness`), and live playback status string (e.g., `"DSD64 Native"`, `"DSD64 DoP"`, `"WASAPI PCM"`, `"Idle"`).
+  * `POST /v1/track` — body `{"path":"S:\\Album\\01.dsf","next_path":"S:\\Album\\02.dsf"}` (`path` is MediaMonkey's current track; `next_path` is optional and omitted when MediaMonkey reports no next track; feeds the Section 5.1 routing state and signals the `Open()` condition variable).
+  * `GET /v1/state` — returns active `clsid`, `log_level`, list of discovered ASIO drivers (`clsid`, `description`, `bitness`), `addon_connected`, `route_source` (`"notified"`, `"predicted"`, `"corrected"`, `"none"`), and live playback status string (e.g., `"DSD64 Native"`, `"DSD64 DoP"`, `"WASAPI PCM"`, `"WASAPI PCM (track path unknown)"`, `"Idle"`).
   * `POST /v1/driver` — body `{"clsid":"{...}"}` (updates `asio-bridge.json`; if a `.dsf` track is currently playing, performs crash-safe host respawn at current `position_ms`).
   * `POST /v1/control-panel` — spawns `asio-bridge-host --control-panel <active_clsid>`.
   * `POST /v1/log` — body `{"level":"Info","msg":"..."}` (appends JS addon diagnostic message into `plugin.log` tagged `[addon]`, honoring `config.log_level` and stripping/redacting any accidental token substrings).
@@ -241,7 +272,7 @@ Location: `%ProgramData%\mm-asio-dsd-bridge\asio-bridge.json` (world-readable, a
 ## 8. Structured Rotating Logging & DebugView Correlation
 
 ### 8.1 Log Files & Rotation Policy
-* Directory: `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\` (per-user writable without elevation; zero cross-process file lock contention; deleted on true uninstall when `REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE`).
+* Directory: `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\` (per-user writable without elevation; zero cross-process file lock contention). On true uninstall (`REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE`) it is removed from the uninstalling user's profile by a custom action that impersonates that user. Other users' profiles are not touched.
 * Files:
   * `plugin.log` — written by `out_asio_bridge.dll` (including JS addon messages forwarded via `POST /v1/log`).
   * `host.log` — written by `asio-bridge-host64.exe` / `asio-bridge-host32.exe`.
@@ -259,3 +290,33 @@ Location: `%ProgramData%\mm-asio-dsd-bridge\asio-bridge.json` (world-readable, a
 
 ### 8.4 Redaction Rule
 * Never emit `X-Bridge-Token`, `session.json` token contents, or `Authorization` headers to any log file or `OutputDebugStringW`. Pass HTTP headers through a redaction helper before logging.
+
+---
+
+## 9. Verification Environments & Gates
+
+Development and qualification happen on two machines, so every sprint has two gates.
+
+| | Dev machine | Test computer |
+| :--- | :--- | :--- |
+| Role | Build, unit tests, packaging | MediaMonkey and DAC qualification |
+| MediaMonkey | Not installed | 2024.2.2.3223 (32-bit) |
+| ASIO drivers | ASIO4ALL v2 only (PCM wrapper, no native DSD) | The USB DAC drivers under test |
+
+* **Dev gate:** everything an agent can run on the dev machine: configure, build and `ctest` for both presets at `/W4`, plus scripts that need neither MediaMonkey nor a DAC. Host CLI modes that never start a stream (`--list-drivers`, `--probe`) may run against ASIO4ALL. Automated runs on the dev machine never start playback on a real audio device.
+* **Field gate:** checks that need MediaMonkey or a DAC. They run on the test computer from the field kit (`tools/field_kit/make_field_kit.ps1` zips the binaries of both presets, the addon, and the field scripts). Each field script writes a timestamped JSON result plus the relevant logs; results are copied back to `docs/field_results/` and committed.
+* **Status vocabulary:** a sprint is *dev-complete* when its dev gate passes and *accepted* when its field results are recorded. Never report a field gate as passed without a results file.
+* **ASIO engine coverage without hardware:** negotiation, fallback, lead-in/lead-out and callback accounting are tested on the dev gate against a scripted fake `IASIO` that lives in `tests/` and is never linked into a shipped binary. The packers and the engine under test are the production code.
+* **Installer tests** run only in a disposable VM or Windows Sandbox (Sandbox is not enabled on the dev machine). They wipe `%ProgramData%\mm-asio-dsd-bridge`, so never run them on the test computer's live profile.
+
+### 9.1 MediaMonkey Host-Behaviour Probe (blocks Sprint 2)
+
+Section 5 depends on MediaMonkey behaviour that is not documented. The Sprint 0 probe (`tools/mm_probe/`) is run on the test computer and the answers are recorded in `docs/mm_host_behavior.md` before Sprint 2 starts:
+
+1. Does MediaMonkey call `Close()` + `Open()` at every track boundary? Cover PCM -> PCM of the same format, PCM <-> DSF, and DSF -> DSF, for natural advance and for manual skip.
+2. What is the delay between the addon's `trackChanged` / `play` events and `Open()`, for natural advance, skip, double-click, and stop -> play of the same track?
+3. Which `Open()` parameters does `f_dsd.dll` produce for a `.dsf` (DSD64, and DSD128/256 if available)?
+4. Which values does `Flush(t)` carry on seek, and what is the call order at pause and at end of track?
+5. Does `app.player.getNextTrack()` name the track that actually plays next (sequential, shuffle, repeat)?
+
+**Decision:** if answer 1 shows the output staying open across a boundary where either track is a `.dsf`, Section 5 routing is not sufficient. Stop and revise the design before Sprint 2; the preferred direction is a host-side `enqueue` command for DSF -> DSF and an addon-forced stop/play for mixed boundaries. Otherwise Section 5.1 stands, and answers 2 and 5 set `kHandoffWaitMs`, `kLateCorrectionMs`, and whether prediction is kept.
