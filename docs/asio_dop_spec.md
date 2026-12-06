@@ -38,7 +38,7 @@ Read `.dsf` files strictly read-only (`GENERIC_READ`, `FILE_SHARE_READ | FILE_SH
 | `0x1C` | `4` | `fmt_id` | `"fmt "` |
 | `0x28` | `4` | `format_version` | Must be `1` |
 | `0x2C` | `4` | `format_id` | Must be `0` (DSD Raw) |
-| `0x34` | `4` | `channel_num` | `2` (stereo) or `5`/`6` (multichannel; if DAC has only 2 ASIO outputs, fail cleanly with explicit error) |
+| `0x34` | `4` | `channel_num` | `1` to `6` (stereo is normal; any count is accepted by the reader, and if the DAC has fewer ASIO output channels than the file has, fail cleanly with an explicit error) |
 | `0x38` | `4` | `sample_frequency` | `2822400` (DSD64), `5644800` (DSD128), `11289600` (DSD256), `22579200` (DSD512) |
 | `0x3C` | `4` | `bits_per_sample` | `1` (LSB-first) or `8` (MSB-first) |
 | `0x40` | `8` | `sample_count` | Total 1-bit samples per channel (`valid_bytes_per_ch = sample_count / 8`) |
@@ -260,6 +260,13 @@ PCM tracks play through the plugin's WASAPI sink, which has no connection to the
   * `POST /v1/control-panel` — spawns `asio-bridge-host --control-panel <active_clsid>`.
   * `POST /v1/log` — body `{"level":"Info","msg":"..."}` (appends JS addon diagnostic message into `plugin.log` tagged `[addon]`, honoring `config.log_level` and stripping/redacting any accidental token substrings).
   * `POST /v1/open-logs` — ensures `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\` exists and opens it in Windows Explorer (`ShellExecuteW(..., L"explore", ...)`).
+
+### 6.3 Host Command Line (`asio-bridge-host64.exe` / `asio-bridge-host32.exe`)
+* `--pipe <full pipe name>`: connect to the plugin's pipe (retrying for up to 5 s) and serve Section 6.1. A `stop` command, or the pipe closing for any reason, stops the stream, releases the driver and exits with code `0`. Closing the pipe is the normal result of the plugin's process ending without `Close()` or `Quit()`.
+* `--list-drivers`: prints a JSON array of `{"clsid","description","has_x64","has_x86","host_bitness"}` read from both registry views and exits `0`.
+* `--probe <CLSID>`: loads the driver, asks what it supports, prints one JSON document and exits `0` (`2` when the driver could not be probed; the JSON then has `"ok": false` and an `error`). It never creates buffers or starts a stream. Fields: `ok`, `online` (the driver loaded and `init()` succeeded), `error`, `clsid`, `driver{name,version}`, `input_channels`, `output_channels`, `buffer{min,max,preferred,granularity}`, `pcm_sample_type`, `native_dsd{supported,sample_type}`, and `rates` keyed `DSD64`..`DSD512`, each `{dsd_hz,dop_carrier_hz,native,dop}`.
+* `--control-panel <CLSID>`: shows the driver's own control panel and exits when its window closes.
+* `--log-level <level>` and `--log-file <path>` override the log level and the default `host.log` location. Usage errors exit `64`. stdout carries JSON only.
 
 ---
 

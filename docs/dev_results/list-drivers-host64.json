@@ -1,0 +1,9 @@
+[
+  {
+    "clsid": "{232685C6-6548-49D8-846D-4141A3EF7560}",
+    "description": "ASIO4ALL v2",
+    "has_x64": true,
+    "has_x86": true,
+    "host_bitness": 64
+  }
+]

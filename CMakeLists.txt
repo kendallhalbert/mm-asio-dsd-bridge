@@ -107,6 +107,27 @@ endif()
 #   x64: ${MMB_HOST_TARGET} (Sprint 1), mm_asio_bridge_ca (Sprint 5)
 #   x86: ${MMB_HOST_TARGET} (Sprint 1), out_asio_bridge (Sprint 2), out_mm_probe
 # ---------------------------------------------------------------------------
+# The ASIO host. It is the only process that loads an ASIO driver, so it is
+# built for both architectures: x64 for 64-bit drivers, x86 for 32-bit-only ones.
+add_library(mm_host_core STATIC
+  src/host/asio_engine.cpp
+  src/host/driver_probe.cpp
+  src/host/dsd_packer.cpp
+  src/host/dsd_stream.cpp
+  src/host/dsf_reader.cpp
+  src/host/host_session.cpp
+  src/host/playback_pump.cpp
+)
+target_link_libraries(mm_host_core
+  PUBLIC
+    mm_bridge_common
+  PRIVATE
+    nlohmann_json::nlohmann_json
+)
+
+add_executable(${MMB_HOST_TARGET} src/host/main.cpp)
+target_link_libraries(${MMB_HOST_TARGET} PRIVATE mm_host_core nlohmann_json::nlohmann_json user32)
+
 if(MMB_ARCH STREQUAL "x86")
   # Diagnostic output plugin for the MediaMonkey behaviour probe
   # (docs/asio_dop_spec.md section 9.1). Never installed by the MSI.
@@ -134,6 +155,37 @@ if(BUILD_TESTING)
   )
   include(Catch)
   catch_discover_tests(mm_bridge_tests DISCOVERY_MODE PRE_TEST)
+
+  # The ASIO host core: packer, DSF reader, prefetch stream, pump and engine,
+  # driven through a scripted fake driver. No test touches a real audio device.
+  add_executable(mm_host_tests
+    tests/test_asio_engine.cpp
+    tests/test_dsd_packer.cpp
+    tests/test_dsf_reader.cpp
+    tests/test_playback.cpp
+  )
+  target_include_directories(mm_host_tests PRIVATE tests)
+  target_link_libraries(mm_host_tests
+    PRIVATE
+      mm_host_core
+      Catch2::Catch2WithMain
+      nlohmann_json::nlohmann_json
+      winmm
+  )
+  catch_discover_tests(mm_host_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 300)
+
+  # The real host executable: command line, pipe protocol and exit behavior.
+  add_executable(mm_host_process_tests tests/test_host_process.cpp)
+  target_include_directories(mm_host_process_tests PRIVATE tests)
+  target_link_libraries(mm_host_process_tests
+    PRIVATE
+      mm_bridge_common
+      Catch2::Catch2WithMain
+      nlohmann_json::nlohmann_json
+  )
+  target_compile_definitions(mm_host_process_tests PRIVATE "MMB_HOST_EXE_PATH=L\"$<TARGET_FILE:${MMB_HOST_TARGET}>\"")
+  add_dependencies(mm_host_process_tests ${MMB_HOST_TARGET})
+  catch_discover_tests(mm_host_process_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 300)
 
   if(TARGET out_mm_probe)
     add_executable(mm_probe_tests tests/test_mm_probe.cpp)
@@ -166,6 +218,8 @@ if(BUILD_TESTING)
   endif()
 
   if(TARGET out_mm_probe)
+    # The kit holds binaries of both architectures, so this test also needs the
+    # x64-release build tree (out/build/x64-release) to be built.
     add_test(NAME field_kit_script
       COMMAND "${MMB_POWERSHELL}" ${MMB_POWERSHELL_ARGS}
         -File "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_field_kit.ps1"

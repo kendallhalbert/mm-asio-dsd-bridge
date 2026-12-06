@@ -7,7 +7,7 @@
     # preset. Destination paths are relative to the root of the zip and use
     # forward slashes.
     #
-    # Later sprints extend these lists (hosts, plug-in, addon, field scripts).
+    # Later sprints extend these lists (plug-in, addon, field scripts).
 
     ZipName  = 'mm-asio-dsd-bridge-field-kit.zip'
 
@@ -21,10 +21,13 @@
     )
 
     # Files copied as they are. Machine is checked against the PE header:
-    # everything MediaMonkey loads must be x86.
+    # everything MediaMonkey loads must be x86, and each host must match its name.
     Files    = @(
         @{ Source = '{x86-release}/out_mm_probe.dll'; Destination = 'probe/out_mm_probe.dll'; Machine = 'x86' }
         @{ Source = 'tools/mm_probe/merge_probe_logs.ps1'; Destination = 'probe/merge_probe_logs.ps1' }
         @{ Source = 'tools/mm_probe/README.md'; Destination = 'probe/README.md' }
+        @{ Source = '{x64-release}/asio-bridge-host64.exe'; Destination = 'host/asio-bridge-host64.exe'; Machine = 'x64' }
+        @{ Source = '{x86-release}/asio-bridge-host32.exe'; Destination = 'host/asio-bridge-host32.exe'; Machine = 'x86' }
+        @{ Source = 'tools/field_kit/host_README.md'; Destination = 'host/README.md' }
     )
 }

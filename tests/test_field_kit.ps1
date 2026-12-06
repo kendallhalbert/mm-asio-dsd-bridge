@@ -5,12 +5,17 @@
     Exits 0 when every check passes, 1 otherwise.
 
 .PARAMETER X86BuildDir
-    Directory holding the x86 binaries (out_mm_probe.dll).
+    Directory holding the x86 binaries (out_mm_probe.dll, asio-bridge-host32.exe).
+
+.PARAMETER X64BuildDir
+    Directory holding the x64 binaries (asio-bridge-host64.exe). Default: <RepoRoot>\out\build\x64-release,
+    which the x64-release preset must have built.
 #>
 [CmdletBinding()]
 param(
     [string]$RepoRoot = '',
-    [Parameter(Mandatory = $true)][string]$X86BuildDir
+    [Parameter(Mandatory = $true)][string]$X86BuildDir,
+    [string]$X64BuildDir = ''
 )
 
 Set-StrictMode -Version 2.0
@@ -21,6 +26,9 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 if (-not $RepoRoot) {
     $RepoRoot = Split-Path -Parent $PSScriptRoot
+}
+if (-not $X64BuildDir) {
+    $X64BuildDir = Join-Path $RepoRoot 'out\build\x64-release'
 }
 $script = Join-Path $RepoRoot 'tools\field_kit\make_field_kit.ps1'
 $shell = (Get-Process -Id $PID).Path
@@ -40,7 +48,7 @@ function Check {
 # Runs the kit script in a child process and returns @{ Code; Output }.
 function Invoke-Kit {
     param([string[]]$Arguments)
-    $all = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script, '-RepoRoot', $RepoRoot, '-X86BuildDir', $X86BuildDir) + $Arguments
+    $all = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script, '-RepoRoot', $RepoRoot, '-X86BuildDir', $X86BuildDir, '-X64BuildDir', $X64BuildDir) + $Arguments
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     $output = (& $shell @all 2>&1 | Out-String)
@@ -100,7 +108,7 @@ try {
         $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
         try {
             $names = @($archive.Entries | ForEach-Object { $_.FullName } | Sort-Object)
-            $expected = @('KIT.txt', 'probe/README.md', 'probe/merge_probe_logs.ps1', 'probe/mmProbe.mmip', 'probe/out_mm_probe.dll' | Sort-Object)
+            $expected = @('KIT.txt', 'host/README.md', 'host/asio-bridge-host32.exe', 'host/asio-bridge-host64.exe', 'probe/README.md', 'probe/merge_probe_logs.ps1', 'probe/mmProbe.mmip', 'probe/out_mm_probe.dll' | Sort-Object)
             Check (($names -join '|') -ceq ($expected -join '|')) ("the zip holds exactly the listed files (found: " + ($names -join ', ') + ")")
             Check (@($names | Where-Object { $_.Contains('\') }).Count -eq 0) 'entry names use forward slashes'
 
@@ -109,6 +117,9 @@ try {
                 'probe/out_mm_probe.dll'     = Join-Path $X86BuildDir 'out_mm_probe.dll'
                 'probe/merge_probe_logs.ps1' = Join-Path $RepoRoot 'tools\mm_probe\merge_probe_logs.ps1'
                 'probe/README.md'            = Join-Path $RepoRoot 'tools\mm_probe\README.md'
+                'host/asio-bridge-host64.exe' = Join-Path $X64BuildDir 'asio-bridge-host64.exe'
+                'host/asio-bridge-host32.exe' = Join-Path $X86BuildDir 'asio-bridge-host32.exe'
+                'host/README.md'             = Join-Path $RepoRoot 'tools\field_kit\host_README.md'
             }
             foreach ($name in $sources.Keys) {
                 $packed = Read-Entry -Archive $archive -Name $name

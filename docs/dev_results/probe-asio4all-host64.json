@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "online": true,
+  "error": "",
+  "clsid": "{232685C6-6548-49D8-846D-4141A3EF7560}",
+  "driver": {
+    "name": "ASIO4ALL v2",
+    "version": 2
+  },
+  "input_channels": 2,
+  "output_channels": 8,
+  "buffer": {
+    "min": 64,
+    "max": 2048,
+    "preferred": 512,
+    "granularity": 8
+  },
+  "pcm_sample_type": "Int32LSB",
+  "native_dsd": {
+    "supported": false,
+    "sample_type": ""
+  },
+  "rates": {
+    "DSD64": {
+      "dsd_hz": 2822400,
+      "dop_carrier_hz": 176400,
+      "native": false,
+      "dop": true
+    },
+    "DSD128": {
+      "dsd_hz": 5644800,
+      "dop_carrier_hz": 352800,
+      "native": false,
+      "dop": false
+    },
+    "DSD256": {
+      "dsd_hz": 11289600,
+      "dop_carrier_hz": 705600,
+      "native": false,
+      "dop": false
+    },
+    "DSD512": {
+      "dsd_hz": 22579200,
+      "dop_carrier_hz": 1411200,
+      "native": false,
+      "dop": false
+    }
+  }
+}
