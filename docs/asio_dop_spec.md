@@ -154,7 +154,13 @@ Each DoP PCM sample carries **2 bytes (16 bits)** of DSD audio per channel plus 
 
 Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`) with `version = OUT_VER` (`0x10`).
 
-**Bitness:** MediaMonkey for Windows ships only as a 32-bit process (the test computer runs 2024.2.2.3223), so `out_asio_bridge.dll` is built for x86 only. The installer rejects a `MediaMonkey.exe` whose PE machine type is not `IMAGE_FILE_MACHINE_I386` with an explicit message instead of installing a plugin that cannot load.
+**Bitness:** MediaMonkey for Windows ships only as a 32-bit process (the test computer runs 2024.2.2.3223), so `out_asio_bridge.dll` is built for x86 only. The process that loads output plugins is `MediaMonkeyEngine.exe` (in `C:\Program Files (x86)\MediaMonkey 5\` on the test computer), not `MediaMonkey.exe`. The installer rejects an installation whose `MediaMonkeyEngine.exe` (or `MediaMonkey.exe`, when the engine executable is absent) has a PE machine type other than `IMAGE_FILE_MACHINE_I386`, with an explicit message, instead of installing a plugin that cannot load.
+
+**Measured host behaviour:** `docs/mm_host_behavior.md` records how MediaMonkey 2024.2.2.3223 drives an output plugin. The points the plugin depends on:
+* `Close()` and then `Open()` are called at every track boundary, also when the same track restarts.
+* `Open`, `Write`, `CanWrite`, `Flush`, `IsPlaying` and `Close` run on a playback thread that is new for each `Open()`. `Pause` arrives on a thread of its own and `GetOutputTime` is polled from another, so every entry point is thread-safe and `GetOutputTime` never blocks.
+* `IsPlaying()` is polled only after the last `Write` of a track, and `Close()` follows the moment it returns 0.
+* `Init()` also runs in short-lived `MediaMonkeyEngine.exe` processes that never play, and the process that plays can end without calling `Quit()`.
 
 ### Required Routing Semantics
 1. **`Open(int samplerate, int numchannels, int bitspersamp, int bufferlenms, int prebufferms)`:**
@@ -179,22 +185,27 @@ Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`)
 
 ### 5.1 Track-Path Handoff & Routing Decision
 
-`Out_Module` carries no file path, so routing depends on the JS addon's `POST /v1/track`. MediaMonkey delivers player events to the addon asynchronously, so a notification can arrive after `Open()`. The plugin decides at `Open()` and corrects once if a late notification contradicts that decision. The addon sends the current path and the expected next path on both `trackChanged` and `play`, so a lost or late notification is covered by the following one.
+`Out_Module` carries no file path, so routing depends on the JS addon's `POST /v1/track`. MediaMonkey delivers player events to the addon asynchronously, so a notification can arrive after `Open()`. The plugin decides at `Open()` and corrects once if a late notification contradicts that decision. The addon sends the current path and the expected next path on the `trackChanged` and `play` states of the player's `playbackState` event, so a lost or late notification is covered by the following one. It sends again on `listReordered`, which keeps `next_path` current when shuffle changes the order.
+
+Measured on the test computer (`docs/mm_host_behavior.md`): `trackChanged` is raised for every change of track and never when the same track starts again; it reaches the addon between 40 ms before and 28 ms after `Open()`. `play` follows every `Open()` by 2 to 34 ms. No notification for the next track arrives before the current track's `Close()`.
 
 **State:**
 * `latest`: the last notification (`path`, optional `next_path`, arrival time, `consumed` flag).
 * `session`: the path and mode routed by the current `Open()`, its `route_source`, and the `Open()` time and format.
+* `previous_drained`: true when the last session played to its end, that is, the plugin returned `IsPlaying() == 0` before `Close()`. False for the first `Open()` of the process and after a session closed early (skip, restart, stop).
 * `addon_connected`: true once any authenticated HTTP request has arrived in this process.
 
 **At `Open()`, first match wins (then mark `latest` consumed):**
 1. `latest` is unconsumed -> route by `latest.path`; `route_source = "notified"`.
 2. `addon_connected` -> wait up to `kHandoffWaitMs` (`250 ms`) on the condition variable; if a notification arrives, apply rule 1. Never wait when `addon_connected` is false.
-3. `latest` exists -> route by `latest.next_path` if present, else `latest.path`; `route_source = "predicted"`.
+3. `latest` exists -> predict; `route_source = "predicted"`:
+   * `previous_drained` is true -> `latest.next_path` if present, else `latest.path`. MediaMonkey advanced on its own, and `next_path` was right for sequential, shuffle and repeat order in every measured case.
+   * `previous_drained` is false -> `latest.path`. Every change of track produces a `trackChanged`, so silence from the addon means the same track is starting again.
 4. No notification has ever arrived -> PCM Mode; `route_source = "none"`.
 
 **A notification arriving while a session is open:**
-1. `path` equals `session.path` -> mark consumed; set `route_source = "notified"`. No other effect.
-2. `path` differs, `route_source` is `"predicted"` or `"none"`, and it arrives within `kLateCorrectionMs` (`2000 ms`) of `Open()` -> it belongs to this `Open()`. Mark consumed, set `session.path`, and if the routed mode is wrong, re-route in place once (`route_source = "corrected"`):
+1. `path` equals `session.path` -> mark consumed and keep its `next_path`; set `route_source = "notified"`. No other effect.
+2. `path` differs and it arrives within `kLateCorrectionMs` (`2000 ms`) of `Open()` -> it belongs to this `Open()`, whatever the `route_source`. (A `"notified"` route can be wrong too: a notification that arrived after its own session closed is consumed by the next `Open()`.) Mark consumed, set `session.path`, and if the routed mode is wrong, re-route in place once (`route_source = "corrected"`):
    * PCM -> DSD: WASAPI `Stop()` + `Release()`, sleep `settle_ms`, spawn host, `open` + `seek(elapsed_ms)` + `play`.
    * DSD -> PCM: `stop` the host and wait for exit, then open WASAPI with the saved `Open()` format. PCM discarded before the correction is not replayed.
 3. Otherwise -> it announces the next track. Leave it unconsumed for the next `Open()`; never interrupt the current session.
@@ -204,7 +215,7 @@ Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`)
 * Log `Warn` for every `Open()` routed as `"predicted"` or `"none"` (with the wait that elapsed) and `Info` for every correction.
 * The `Config()` dialog shows whether the addon is connected, and states that `.dsf` routing is disabled while it is not.
 
-`kHandoffWaitMs` and `kLateCorrectionMs` are compile-time constants, provisional until the Section 9.1 probe measures the real deltas. The decision logic lives in a pure class with an injected clock so every sequence above is unit-tested.
+`kHandoffWaitMs` and `kLateCorrectionMs` are compile-time constants. The Section 9.1 probe confirmed both: the latest notification arrived 34 ms after `Open()`. The probe's `Open()` returned at once, so it could not show whether `play` reaches the addon while the real `Open()` is still waiting; the rules above are correct either way, and the Sprint 3 field gate records which it is. The decision logic lives in a pure class with an injected clock so every sequence above is unit-tested.
 
 ---
 
@@ -229,6 +240,7 @@ Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`)
   ```json
   { "port": 54321, "token": "<64-hex-chars>", "pid": 12345 }
   ```
+* `Quit()` deletes `session.json` only if its `pid` is still this process. MediaMonkey does not always call `Quit()`, so a stale file is expected and must be harmless: the addon re-reads it whenever a request fails.
 * Every HTTP request MUST include header `X-Bridge-Token: <token>` (reject missing/wrong token with `401 Unauthorized`). Include `Access-Control-Allow-Origin` only as needed for MediaMonkey's Chromium origin (`file://` / `app://`).
 * Endpoints:
   * `POST /v1/track` — body `{"path":"S:\\Album\\01.dsf","next_path":"S:\\Album\\02.dsf"}` (`path` is MediaMonkey's current track; `next_path` is optional and omitted when MediaMonkey reports no next track; feeds the Section 5.1 routing state and signals the `Open()` condition variable).
@@ -318,5 +330,7 @@ Section 5 depends on MediaMonkey behaviour that is not documented. The Sprint 0 
 3. Which `Open()` parameters does `f_dsd.dll` produce for a `.dsf` (DSD64, and DSD128/256 if available)?
 4. Which values does `Flush(t)` carry on seek, and what is the call order at pause and at end of track?
 5. Does `app.player.getNextTrack()` name the track that actually plays next (sequential, shuffle, repeat)?
+
+**Result (2026-12-05):** answered in `docs/mm_host_behavior.md` from `docs/field_results/probe_merged.log`. MediaMonkey closed and reopened the output at all 18 boundaries observed, so Section 5.1 stands, with the prediction and late-correction rules adjusted to the measurements.
 
 **Decision:** if answer 1 shows the output staying open across a boundary where either track is a `.dsf`, Section 5 routing is not sufficient. Stop and revise the design before Sprint 2; the preferred direction is a host-side `enqueue` command for DSF -> DSF and an addon-forced stop/play for mixed boundaries. Otherwise Section 5.1 stands, and answers 2 and 5 set `kHandoffWaitMs`, `kLateCorrectionMs`, and whether prediction is kept.

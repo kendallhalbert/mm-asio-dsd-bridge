@@ -21,8 +21,8 @@ Follow `@docs/asio_dop_spec.md` Sections 6.2 and 8 for loopback HTTP authenticat
    - Never throw unhandled promise rejections if the output plugin is not currently selected in MediaMonkey—degrade quietly to `"Bridge Inactive"` in the toolbar menu.
 
 3. **Track Watcher (`addon/mmAsioDsdBridge/init.js`):**
-   - Hook `app.player` events (`trackChanged`, `playbackState` / `playState` transitions) via `app.listen(app.player, ...)`.
-   - On every `trackChanged` AND every `play` state, immediately resolve `app.player.getCurrentTrack()` and `app.player.getNextTrack()` (which may be nil, e.g. under shuffle) and push `track.path` plus the next track's path to `POST /v1/track` (also push the currently loaded track once on addon startup if present). Sending on both events is deliberate: MediaMonkey does not fire `trackChanged` when the current track is restarted, and the plugin absorbs duplicates (`docs/asio_dop_spec.md` Section 5.1).
+    - Hook `app.listen(app.player, 'playbackState', ...)`. `trackChanged`, `play`, `listReordered` and the rest are states of that one event, not separate events (confirmed on the test computer, `docs/mm_host_behavior.md`).
+    - On every `trackChanged`, every `play` AND every `listReordered` state, immediately resolve `app.player.getCurrentTrack()` and `app.player.getNextTrack()` (which may be nil, e.g. under shuffle) and push `track.path` plus the next track's path to `POST /v1/track` (also push the currently loaded track once on addon startup if present). Sending on `listReordered` keeps `next_path` current when shuffle changes the order; turning repeat-one on raises no event, so a `next_path` sent earlier can be stale. Sending on both `trackChanged` and `play` is deliberate: MediaMonkey does not fire `trackChanged` when the current track is restarted, and the plugin absorbs duplicates (`docs/asio_dop_spec.md` Section 5.1).
    - Emit concise addon lifecycle diagnostics via `bridgeClient.log("Debug", ...)` (startup session attach, track change notification sent, session reconnect).
 
 4. **UX Surface #1 — Toolbar Menu Button (`addon/mmAsioDsdBridge/actions_add.js`):**
@@ -47,4 +47,4 @@ Follow `@docs/asio_dop_spec.md` Sections 6.2 and 8 for loopback HTTP authenticat
 - Run `addon/package_mmip.ps1` and `tests/addon/verify_addon.ps1` cleanly with exit code `0` (Node is installed on the dev machine, so the `node --check` path applies).
 
 **Field gate (test computer):**
-- Verify zero console errors when loading `mmAsioDsdBridge` in MediaMonkey 2024, and that `plugin.log` shows `[addon]` lines and a `"notified"` route for a played track. Record the result in `docs/field_results/`.
+- Verify zero console errors when loading `mmAsioDsdBridge` in MediaMonkey 2024, and that `plugin.log` shows `[addon]` lines and a `"notified"` route for a played track. Also record, from `plugin.log`, whether `play` reaches the addon while the real `Open()` is still blocked in its handoff wait (the probe's `Open()` returned at once, so this is unmeasured), and the notification-to-`Open()` deltas for a same-track restart. Record the result in `docs/field_results/`.

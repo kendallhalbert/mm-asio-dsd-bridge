@@ -1,0 +1,874 @@
+# mm-asio-dsd-bridge MediaMonkey probe, merged log
+# merged_utc : 2026-12-06T02:58:22.666Z
+# OUT        : 726 line(s) from C:\Users\Ken\AppData\Local\mm-asio-dsd-bridge\logs\probe_out.log
+# ADDON      : 143 line(s) from C:\Users\Ken\AppData\Roaming\MediaMonkey5\probe_addon.log
+# Lines with the same millisecond are simultaneous; their order is not significant.
+2026-12-05T23:32:35.774Z OUT    [INFO] [6952:29820] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:33:40.788Z OUT    [INFO] [21836:19988] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:33:43.238Z OUT    [INFO] [21836:16564] [probe] Quit
+2026-12-05T23:33:44.226Z OUT    [INFO] [25612:16056] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:33:44.291Z ADDON  started current="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\01 - Rocket.dsf" next="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\02 - Bringin' On The Heartbreak.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:33:44.292Z ADDON  listening event=playbackState
+2026-12-05T23:33:44.292Z ADDON  listening event=playbackEnd
+2026-12-05T23:33:44.292Z ADDON  listening event=seekChange
+2026-12-05T23:33:44.299Z ADDON  log_path="C:\Users\Ken\AppData\Roaming\MediaMonkey5\probe_addon.log"
+2026-12-05T23:34:26.747Z OUT    [INFO] [36192:20756] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:34:30.269Z OUT    [INFO] [36192:28652] [probe] Quit
+2026-12-05T23:34:31.304Z OUT    [INFO] [31644:36288] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:34:31.395Z ADDON  started current="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\01 - Rocket.dsf" next="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\02 - Bringin' On The Heartbreak.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:34:31.396Z ADDON  listening event=playbackState
+2026-12-05T23:34:31.396Z ADDON  listening event=playbackEnd
+2026-12-05T23:34:31.396Z ADDON  listening event=seekChange
+2026-12-05T23:34:31.403Z ADDON  log_path="C:\Users\Ken\AppData\Roaming\MediaMonkey5\probe_addon.log"
+2026-12-05T23:35:38.824Z OUT    [INFO] [5848:28100] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:36:10.655Z OUT    [INFO] [19960:23340] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:36:12.986Z OUT    [INFO] [19960:5228] [probe] Quit
+2026-12-05T23:36:13.762Z OUT    [INFO] [23820:15148] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:36:13.929Z ADDON  started current="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\01 - Rocket.dsf" next="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\02 - Bringin' On The Heartbreak.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:36:13.929Z ADDON  listening event=playbackState
+2026-12-05T23:36:13.929Z ADDON  listening event=playbackEnd
+2026-12-05T23:36:13.930Z ADDON  listening event=seekChange
+2026-12-05T23:36:13.936Z ADDON  log_path="C:\Users\Ken\AppData\Roaming\MediaMonkey5\probe_addon.log"
+2026-12-05T23:37:15.519Z OUT    [INFO] [15452:9316] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:37:18.046Z OUT    [INFO] [15452:5392] [probe] Quit
+2026-12-05T23:37:18.918Z OUT    [INFO] [12928:9184] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:37:35.526Z OUT    [INFO] [21956:25340] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:37:38.159Z OUT    [INFO] [21956:27700] [probe] Quit
+2026-12-05T23:37:39.225Z OUT    [INFO] [22116:25728] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-05T23:37:39.240Z ADDON  started current="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\01 - Rocket.dsf" next="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\02 - Bringin' On The Heartbreak.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:37:39.241Z ADDON  listening event=playbackState
+2026-12-05T23:37:39.241Z ADDON  listening event=playbackEnd
+2026-12-05T23:37:39.241Z ADDON  listening event=seekChange
+2026-12-05T23:37:39.247Z ADDON  log_path="C:\Users\Ken\AppData\Roaming\MediaMonkey5\probe_addon.log"
+2026-12-05T23:41:46.674Z OUT    [INFO] [22116:3096] [probe] Config
+2026-12-05T23:43:20.510Z ADDON  state=volumeChanged current="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\01 - Rocket.dsf" next="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\02 - Bringin' On The Heartbreak.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:43:20.511Z ADDON  state=playerChanged current="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\01 - Rocket.dsf" next="T:\Def Leppard\Diamond Star Heroes - Live From Sheffield\Disc 2\Diamond Star Heroes_ Live From Sheffield (disc 2-2)\02 - Bringin' On The Heartbreak.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:55:47.380Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-05T23:55:47.386Z ADDON  state=castingModeOff current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=true paused=false
+2026-12-05T23:55:47.420Z OUT    [INFO] [22116:16092] [probe] Open samplerate=44100 numchannels=2 bitspersamp=16 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:55:47.420Z OUT    [INFO] [22116:16092] [probe] SetVolume volume=247
+2026-12-05T23:55:47.420Z OUT    [INFO] [22116:16092] [probe] SetPan pan=0
+2026-12-05T23:55:47.420Z OUT    [INFO] [22116:16092] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:47.420Z OUT    [INFO] [22116:16092] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-05T23:55:47.446Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=25 playing=true paused=false
+2026-12-05T23:55:48.432Z OUT    [INFO] [22116:16092] [probe] calls: Write n=112 bytes=258048 busy=0 | CanWrite n=157 last=8392 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=980 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:49.436Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=4404 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=2015 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:50.444Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=3414 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=3023 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:51.452Z OUT    [INFO] [22116:16092] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=6736 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=4022 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:52.454Z OUT    [INFO] [22116:16092] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=5981 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=5026 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:53.465Z OUT    [INFO] [22116:16092] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=123 last=6913 | IsPlaying n=0 last=0 | GetOutputTime n=38 last=6021 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:54.475Z OUT    [INFO] [22116:16092] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=7704 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=7037 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:55.204Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=166895 playing=true paused=false
+2026-12-05T23:55:55.223Z OUT    [INFO] [22116:16092] [probe] calls: Write n=57 bytes=131328 busy=0 | CanWrite n=91 last=2595 | IsPlaying n=0 last=0 | GetOutputTime n=29 last=7767 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:55.223Z OUT    [INFO] [22116:16092] [probe] Flush t=166895 output_ms_before=7802 written_ms_before=8254 paused=0
+2026-12-05T23:55:55.223Z OUT    [INFO] [22116:16092] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:55.223Z OUT    [INFO] [22116:16092] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-05T23:55:56.228Z OUT    [INFO] [22116:16092] [probe] calls: Write n=112 bytes=258048 busy=0 | CanWrite n=156 last=7345 | IsPlaying n=0 last=0 | GetOutputTime n=36 last=167876 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:57.231Z OUT    [INFO] [22116:16092] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=6868 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=168875 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:58.239Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=122 last=3899 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=169910 | GetWrittenTime n=0 last=0
+2026-12-05T23:55:59.239Z OUT    [INFO] [22116:16092] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=8589 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=170880 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:00.241Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=4537 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=171912 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:01.243Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=2459 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=172914 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:02.251Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=3228 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=173922 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:03.256Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=2921 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=174927 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:04.277Z OUT    [INFO] [22116:16092] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=127 last=7851 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=175924 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:05.286Z OUT    [INFO] [22116:16092] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=127 last=6213 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=176926 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:05.722Z OUT    [INFO] [22116:16092] [probe] calls: Write n=35 bytes=78380 busy=0 | CanWrite n=56 last=4736 | IsPlaying n=0 last=0 | GetOutputTime n=18 last=177362 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:05.722Z OUT    [INFO] [22116:16092] [probe] IsPlaying -> 1 (was -1) written_ms=177866 output_ms=177393
+2026-12-05T23:56:06.203Z OUT    [INFO] [22116:16092] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=23 last=1 | GetOutputTime n=23 last=177866 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:06.203Z OUT    [INFO] [22116:16092] [probe] IsPlaying -> 0 (was 1) written_ms=177866 output_ms=177866
+2026-12-05T23:56:06.203Z OUT    [INFO] [22116:16092] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:06.203Z OUT    [INFO] [22116:16092] [probe] Close was_open=1 session_written_bytes=3391532 written_ms=177866 output_ms=177866 unplayed_ms=0
+2026-12-05T23:56:06.206Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:06.207Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:06.212Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:06.238Z OUT    [INFO] [22116:27680] [probe] Open samplerate=44100 numchannels=2 bitspersamp=16 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:56:06.238Z OUT    [INFO] [22116:27680] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:06.238Z OUT    [INFO] [22116:27680] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-05T23:56:06.242Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=2 playing=true paused=false
+2026-12-05T23:56:07.250Z OUT    [INFO] [22116:10348] [probe] calls: Write n=113 bytes=260352 busy=0 | CanWrite n=160 last=3047 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=1011 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:08.255Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=3364 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=2016 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:09.263Z OUT    [INFO] [22116:27680] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=6452 | IsPlaying n=0 last=0 | GetOutputTime n=38 last=3010 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:10.264Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=3490 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=4025 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:11.280Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=4173 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5040 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:12.257Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=179200 playing=true paused=false
+2026-12-05T23:56:12.306Z OUT    [INFO] [22116:27680] [probe] calls: Write n=75 bytes=172800 busy=0 | CanWrite n=122 last=3984 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=5994 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:12.306Z OUT    [INFO] [22116:27680] [probe] Flush t=179200 output_ms_before=6066 written_ms_before=6478 paused=0
+2026-12-05T23:56:12.306Z OUT    [INFO] [22116:27680] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:12.306Z OUT    [INFO] [22116:27680] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-05T23:56:13.318Z OUT    [INFO] [22116:27680] [probe] calls: Write n=113 bytes=260352 busy=0 | CanWrite n=158 last=6281 | IsPlaying n=0 last=0 | GetOutputTime n=35 last=180182 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:14.322Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=2949 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=181216 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:15.328Z OUT    [INFO] [22116:27680] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=6132 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=182199 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:15.393Z OUT    [INFO] [22116:27680] [probe] calls: Write n=6 bytes=12816 busy=0 | CanWrite n=9 last=4670 | IsPlaying n=0 last=0 | GetOutputTime n=3 last=182273 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:15.393Z OUT    [INFO] [22116:27680] [probe] IsPlaying -> 1 (was -1) written_ms=182760 output_ms=182286
+2026-12-05T23:56:15.868Z OUT    [INFO] [22116:27680] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=23 last=1 | GetOutputTime n=18 last=182729 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:15.868Z OUT    [INFO] [22116:27680] [probe] IsPlaying -> 0 (was 1) written_ms=182760 output_ms=182760
+2026-12-05T23:56:15.868Z OUT    [INFO] [22116:27680] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:15.868Z OUT    [INFO] [22116:27680] [probe] Close was_open=1 session_written_bytes=1770768 written_ms=182760 output_ms=182760 unplayed_ms=0
+2026-12-05T23:56:15.903Z ADDON  state=stop current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:15.904Z ADDON  state=playbackEnd current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:15.910Z ADDON  state=trackChanged current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:15.923Z OUT    [INFO] [22116:27508] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:56:15.924Z OUT    [INFO] [22116:27508] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:15.924Z OUT    [INFO] [22116:27508] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:56:15.929Z ADDON  state=play current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=4 playing=true paused=false
+2026-12-05T23:56:16.948Z OUT    [INFO] [22116:10348] [probe] calls: Write n=193 bytes=667008 busy=0 | CanWrite n=230 last=8493 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=1023 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:17.962Z OUT    [INFO] [22116:27508] [probe] calls: Write n=165 bytes=570240 busy=0 | CanWrite n=192 last=15484 | IsPlaying n=0 last=0 | GetOutputTime n=34 last=1851 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:18.968Z OUT    [INFO] [22116:27508] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=15626 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=2864 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:19.974Z OUT    [INFO] [22116:27508] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=200 last=15567 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=3862 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:20.978Z OUT    [INFO] [22116:27508] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=200 last=14534 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=4859 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:21.980Z OUT    [INFO] [22116:27508] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=16063 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5855 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:22.986Z OUT    [INFO] [22116:27508] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=201 last=16111 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=6863 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:23.987Z OUT    [INFO] [22116:27508] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=199 last=17046 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=7859 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:24.999Z OUT    [INFO] [22116:27508] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=202 last=16864 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=8879 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:25.609Z OUT    [INFO] [22116:27508] [probe] calls: Write n=95 bytes=328320 busy=0 | CanWrite n=123 last=6415 | IsPlaying n=0 last=0 | GetOutputTime n=23 last=9480 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:25.609Z OUT    [INFO] [22116:27508] [probe] Flush t=361099 output_ms_before=9513 written_ms_before=9991 paused=0
+2026-12-05T23:56:25.611Z ADDON  state=seekChange current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=361099 playing=true paused=false
+2026-12-05T23:56:25.626Z OUT    [INFO] [22116:27508] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=361099 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:25.626Z OUT    [INFO] [22116:27508] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:56:26.629Z OUT    [INFO] [22116:10348] [probe] calls: Write n=227 bytes=784512 busy=0 | CanWrite n=270 last=6166 | IsPlaying n=0 last=0 | GetOutputTime n=38 last=362101 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:27.643Z OUT    [INFO] [22116:27508] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=203 last=14518 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=363101 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:28.646Z OUT    [INFO] [22116:10348] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=199 last=5249 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=364118 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:28.875Z OUT    [INFO] [22116:27508] [probe] calls: Write n=35 bytes=120960 busy=0 | CanWrite n=47 last=16797 | IsPlaying n=0 last=0 | GetOutputTime n=8 last=364334 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:28.875Z OUT    [INFO] [22116:27508] [probe] IsPlaying -> 1 (was -1) written_ms=364814 output_ms=364346
+2026-12-05T23:56:29.362Z OUT    [INFO] [22116:27508] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=22 last=1 | GetOutputTime n=19 last=364805 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:29.362Z OUT    [INFO] [22116:27508] [probe] IsPlaying -> 0 (was 1) written_ms=364814 output_ms=364814
+2026-12-05T23:56:29.362Z OUT    [INFO] [22116:27508] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:29.362Z OUT    [INFO] [22116:27508] [probe] Close was_open=1 session_written_bytes=7254144 written_ms=364814 output_ms=364814 unplayed_ms=0
+2026-12-05T23:56:29.393Z ADDON  state=stop current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:29.394Z ADDON  state=playbackEnd current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:29.399Z ADDON  state=trackChanged current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:56:29.428Z OUT    [INFO] [22116:23384] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:56:29.429Z OUT    [INFO] [22116:23384] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:29.429Z OUT    [INFO] [22116:23384] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:56:29.434Z ADDON  state=play current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=4 playing=true paused=false
+2026-12-05T23:56:30.441Z OUT    [INFO] [22116:23384] [probe] calls: Write n=227 bytes=784512 busy=0 | CanWrite n=274 last=15220 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=981 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:31.444Z OUT    [INFO] [22116:23384] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=200 last=20630 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=1987 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:32.444Z OUT    [INFO] [22116:10348] [probe] calls: Write n=157 bytes=542592 busy=0 | CanWrite n=203 last=5506 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=3014 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:33.455Z OUT    [INFO] [22116:23384] [probe] calls: Write n=140 bytes=483840 busy=0 | CanWrite n=160 last=22715 | IsPlaying n=0 last=0 | GetOutputTime n=35 last=3941 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:34.455Z OUT    [INFO] [22116:23384] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=202 last=16404 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=4943 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:35.458Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=202 last=4973 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5961 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:36.462Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=4867 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=6964 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:37.462Z OUT    [INFO] [22116:10348] [probe] calls: Write n=151 bytes=521856 busy=0 | CanWrite n=198 last=5122 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=7965 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:38.475Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=6212 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=8977 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:39.372Z OUT    [INFO] [22116:23384] [probe] calls: Write n=140 bytes=483840 busy=0 | CanWrite n=180 last=4493 | IsPlaying n=0 last=0 | GetOutputTime n=33 last=9873 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:39.372Z OUT    [INFO] [22116:23384] [probe] Flush t=205422 output_ms_before=9875 written_ms_before=10364 paused=0
+2026-12-05T23:56:39.373Z ADDON  state=seekChange current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=205422 playing=true paused=false
+2026-12-05T23:56:39.381Z OUT    [INFO] [22116:23384] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=205422 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:39.381Z OUT    [INFO] [22116:23384] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:56:40.387Z OUT    [INFO] [22116:23384] [probe] calls: Write n=226 bytes=781056 busy=0 | CanWrite n=274 last=15432 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=206397 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:41.389Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=201 last=5863 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=207429 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:42.122Z OUT    [INFO] [22116:23384] [probe] calls: Write n=114 bytes=393984 busy=0 | CanWrite n=150 last=7795 | IsPlaying n=0 last=0 | GetOutputTime n=32 last=208161 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:42.122Z OUT    [INFO] [22116:23384] [probe] IsPlaying -> 1 (was -1) written_ms=208648 output_ms=208162
+2026-12-05T23:56:42.619Z OUT    [INFO] [22116:23384] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=24 last=1 | GetOutputTime n=20 last=208648 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:42.619Z OUT    [INFO] [22116:23384] [probe] IsPlaying -> 0 (was 1) written_ms=208648 output_ms=208648
+2026-12-05T23:56:42.619Z OUT    [INFO] [22116:23384] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:42.619Z OUT    [INFO] [22116:23384] [probe] Close was_open=1 session_written_bytes=7191936 written_ms=208648 output_ms=208648 unplayed_ms=0
+2026-12-05T23:56:42.633Z ADDON  state=stop current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=0 playing=true paused=false
+2026-12-05T23:56:42.634Z ADDON  state=playbackEnd current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=0 playing=true paused=false
+2026-12-05T23:56:42.639Z ADDON  state=trackChanged current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=0 playing=true paused=false
+2026-12-05T23:56:42.646Z OUT    [INFO] [22116:19872] [probe] Open samplerate=176400 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:56:42.647Z OUT    [INFO] [22116:19872] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=529200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:42.647Z OUT    [INFO] [22116:19872] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:56:42.651Z ADDON  state=play current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=4 playing=true paused=false
+2026-12-05T23:56:43.649Z OUT    [INFO] [22116:19872] [probe] calls: Write n=453 bytes=1565568 busy=0 | CanWrite n=499 last=24259 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=979 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:44.661Z OUT    [INFO] [22116:19872] [probe] calls: Write n=309 bytes=1067904 busy=0 | CanWrite n=354 last=27392 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=1996 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:45.672Z OUT    [INFO] [22116:10348] [probe] calls: Write n=312 bytes=1078272 busy=0 | CanWrite n=358 last=6813 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=3025 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:46.687Z OUT    [INFO] [22116:19872] [probe] calls: Write n=308 bytes=1064448 busy=0 | CanWrite n=357 last=28709 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=4023 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:47.688Z OUT    [INFO] [22116:10348] [probe] calls: Write n=311 bytes=1074816 busy=0 | CanWrite n=358 last=4422 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5041 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:48.703Z OUT    [INFO] [22116:19872] [probe] calls: Write n=306 bytes=1057536 busy=0 | CanWrite n=355 last=30942 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=6040 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:49.636Z ADDON  state=seekChange current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=768435 playing=true paused=false
+2026-12-05T23:56:49.636Z OUT    [INFO] [22116:19872] [probe] calls: Write n=289 bytes=998784 busy=0 | CanWrite n=330 last=5444 | IsPlaying n=0 last=0 | GetOutputTime n=36 last=6982 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:49.636Z OUT    [INFO] [22116:19872] [probe] Flush t=768435 output_ms_before=6988 written_ms_before=7471 paused=0
+2026-12-05T23:56:49.653Z OUT    [INFO] [22116:19872] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=529200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=768435 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:49.653Z OUT    [INFO] [22116:19872] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:56:50.655Z OUT    [INFO] [22116:10348] [probe] calls: Write n=455 bytes=1572480 busy=0 | CanWrite n=499 last=5478 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=769437 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:51.656Z OUT    [INFO] [22116:19872] [probe] calls: Write n=310 bytes=1071360 busy=0 | CanWrite n=357 last=8371 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=770411 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:52.658Z OUT    [INFO] [22116:19872] [probe] calls: Write n=301 bytes=1040256 busy=0 | CanWrite n=349 last=25744 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=771408 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:53.660Z OUT    [INFO] [22116:10348] [probe] calls: Write n=309 bytes=1067904 busy=0 | CanWrite n=356 last=3945 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=772441 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:54.666Z OUT    [INFO] [22116:10348] [probe] calls: Write n=306 bytes=1057536 busy=0 | CanWrite n=353 last=5443 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=773448 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:55.674Z OUT    [INFO] [22116:19872] [probe] calls: Write n=308 bytes=1064448 busy=0 | CanWrite n=357 last=27023 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=774446 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:56.681Z OUT    [INFO] [22116:10348] [probe] calls: Write n=310 bytes=1071360 busy=0 | CanWrite n=353 last=5211 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=775463 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:57.683Z OUT    [INFO] [22116:19872] [probe] calls: Write n=306 bytes=1057536 busy=0 | CanWrite n=354 last=24656 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=776439 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:58.684Z OUT    [INFO] [22116:19872] [probe] calls: Write n=306 bytes=1057536 busy=0 | CanWrite n=354 last=27287 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=777443 | GetWrittenTime n=0 last=0
+2026-12-05T23:56:59.686Z OUT    [INFO] [22116:19872] [probe] calls: Write n=307 bytes=1060992 busy=0 | CanWrite n=355 last=26229 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=778444 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:00.691Z OUT    [INFO] [22116:10348] [probe] calls: Write n=309 bytes=1067904 busy=0 | CanWrite n=356 last=5851 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=779472 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:01.705Z OUT    [INFO] [22116:19872] [probe] calls: Write n=309 bytes=1067904 busy=0 | CanWrite n=358 last=27254 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=780472 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:02.723Z OUT    [INFO] [22116:19872] [probe] calls: Write n=312 bytes=1078272 busy=0 | CanWrite n=361 last=26312 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=781475 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:03.728Z OUT    [INFO] [22116:19872] [probe] calls: Write n=308 bytes=1064448 busy=0 | CanWrite n=356 last=26332 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=782479 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:04.731Z OUT    [INFO] [22116:19872] [probe] calls: Write n=307 bytes=1060992 busy=0 | CanWrite n=354 last=26299 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=783487 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:04.772Z OUT    [INFO] [22116:19872] [probe] calls: Write n=13 bytes=44928 busy=0 | CanWrite n=15 last=25367 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=783550 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:04.772Z OUT    [INFO] [22116:19872] [probe] IsPlaying -> 1 (was -1) written_ms=784030 output_ms=783554
+2026-12-05T23:57:05.270Z OUT    [INFO] [22116:19872] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=23 last=1 | GetOutputTime n=19 last=784018 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:05.270Z OUT    [INFO] [22116:19872] [probe] IsPlaying -> 0 (was 1) written_ms=784030 output_ms=784030
+2026-12-05T23:57:05.270Z OUT    [INFO] [22116:19872] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:05.270Z OUT    [INFO] [22116:19872] [probe] Close was_open=1 session_written_bytes=24413184 written_ms=784030 output_ms=784030 unplayed_ms=0
+2026-12-05T23:57:05.273Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=0 playing=true paused=false
+2026-12-05T23:57:05.274Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=0 playing=true paused=false
+2026-12-05T23:57:05.280Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=0 playing=true paused=false
+2026-12-05T23:57:05.320Z OUT    [INFO] [22116:6992] [probe] Open samplerate=96000 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:57:05.320Z OUT    [INFO] [22116:6992] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=288000 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:05.320Z OUT    [INFO] [22116:6992] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:57:05.323Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=2 playing=true paused=false
+2026-12-05T23:57:06.328Z OUT    [INFO] [22116:10348] [probe] calls: Write n=247 bytes=853632 busy=0 | CanWrite n=295 last=4519 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=1007 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:07.330Z OUT    [INFO] [22116:6992] [probe] calls: Write n=166 bytes=573696 busy=0 | CanWrite n=213 last=17982 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=1979 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:08.339Z OUT    [INFO] [22116:6992] [probe] calls: Write n=168 bytes=580608 busy=0 | CanWrite n=216 last=18594 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=2990 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:09.340Z OUT    [INFO] [22116:6992] [probe] calls: Write n=167 bytes=577152 busy=0 | CanWrite n=215 last=17706 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=4000 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:10.351Z OUT    [INFO] [22116:6992] [probe] calls: Write n=169 bytes=584064 busy=0 | CanWrite n=216 last=16021 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=5007 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:11.358Z OUT    [INFO] [22116:6992] [probe] calls: Write n=168 bytes=580608 busy=0 | CanWrite n=215 last=15727 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=6020 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:12.377Z OUT    [INFO] [22116:6992] [probe] calls: Write n=168 bytes=580608 busy=0 | CanWrite n=215 last=22078 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=7028 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:12.938Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=268028 playing=true paused=false
+2026-12-05T23:57:12.954Z OUT    [INFO] [22116:6992] [probe] calls: Write n=95 bytes=328320 busy=0 | CanWrite n=120 last=6796 | IsPlaying n=0 last=0 | GetOutputTime n=23 last=7603 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:12.954Z OUT    [INFO] [22116:6992] [probe] Flush t=268028 output_ms_before=7634 written_ms_before=8088 paused=0
+2026-12-05T23:57:12.954Z OUT    [INFO] [22116:6992] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=288000 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:12.954Z OUT    [INFO] [22116:6992] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:57:13.964Z OUT    [INFO] [22116:6992] [probe] calls: Write n=247 bytes=853632 busy=0 | CanWrite n=294 last=15190 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=269021 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:14.938Z OUT    [INFO] [22116:6992] [probe] calls: Write n=164 bytes=566400 busy=0 | CanWrite n=210 last=9937 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=269988 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:14.938Z OUT    [INFO] [22116:6992] [probe] IsPlaying -> 1 (was -1) written_ms=270493 output_ms=270010
+2026-12-05T23:57:15.451Z OUT    [INFO] [22116:6992] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=24 last=1 | GetOutputTime n=21 last=270493 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:15.451Z OUT    [INFO] [22116:6992] [probe] IsPlaying -> 0 (was 1) written_ms=270493 output_ms=270493
+2026-12-05T23:57:15.451Z OUT    [INFO] [22116:6992] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:15.451Z OUT    [INFO] [22116:6992] [probe] Close was_open=1 session_written_bytes=6078720 written_ms=270493 output_ms=270493 unplayed_ms=0
+2026-12-05T23:57:15.453Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=0 playing=false paused=false
+2026-12-05T23:57:15.454Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=0 playing=false paused=false
+2026-12-05T23:57:15.455Z ADDON  state=completeEnd current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="" position_ms=0 playing=false paused=false
+2026-12-05T23:57:36.826Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-05T23:57:36.838Z OUT    [INFO] [22116:31632] [probe] Open samplerate=44100 numchannels=2 bitspersamp=16 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:57:36.838Z OUT    [INFO] [22116:31632] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:36.838Z OUT    [INFO] [22116:31632] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-05T23:57:36.840Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=2 playing=true paused=false
+2026-12-05T23:57:37.840Z OUT    [INFO] [22116:31632] [probe] calls: Write n=112 bytes=258048 busy=0 | CanWrite n=159 last=6938 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=985 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:38.861Z OUT    [INFO] [22116:31632] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=127 last=7236 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=1991 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:39.872Z OUT    [INFO] [22116:31632] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=8138 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=3009 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:40.892Z OUT    [INFO] [22116:31632] [probe] calls: Write n=79 bytes=182016 busy=0 | CanWrite n=128 last=6095 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=4027 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:41.900Z OUT    [INFO] [22116:31632] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=6478 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5050 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:42.907Z OUT    [INFO] [22116:31632] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=123 last=6644 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=6052 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:43.718Z OUT    [INFO] [22116:31632] [probe] calls: Write n=62 bytes=142848 busy=0 | CanWrite n=99 last=3403 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=6880 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:43.718Z OUT    [INFO] [22116:31632] [probe] Close was_open=1 session_written_bytes=1294848 written_ms=7340 output_ms=6880 unplayed_ms=460
+2026-12-05T23:57:43.727Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:57:43.728Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:57:43.731Z OUT    [INFO] [22116:26716] [probe] Open samplerate=44100 numchannels=2 bitspersamp=16 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:57:43.731Z OUT    [INFO] [22116:26716] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:43.731Z OUT    [INFO] [22116:26716] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-05T23:57:43.733Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=1 playing=true paused=false
+2026-12-05T23:57:43.739Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=7 playing=true paused=false
+2026-12-05T23:57:44.738Z OUT    [INFO] [22116:26716] [probe] calls: Write n=112 bytes=258048 busy=0 | CanWrite n=160 last=7659 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=981 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:45.745Z OUT    [INFO] [22116:26716] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=7933 | IsPlaying n=0 last=0 | GetOutputTime n=38 last=1982 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:46.757Z OUT    [INFO] [22116:26716] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=6657 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=3001 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:47.774Z OUT    [INFO] [22116:26716] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=8740 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=4010 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:48.775Z OUT    [INFO] [22116:26716] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=7818 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=5030 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:49.783Z OUT    [INFO] [22116:26716] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=127 last=5934 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=6028 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:50.792Z OUT    [INFO] [22116:26716] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=6509 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=7030 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:51.795Z OUT    [INFO] [22116:26716] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=6052 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=8039 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:52.813Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=125 last=2691 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=9081 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:53.307Z OUT    [INFO] [22116:26716] [probe] calls: Write n=37 bytes=85248 busy=0 | CanWrite n=59 last=4321 | IsPlaying n=0 last=0 | GetOutputTime n=26 last=9575 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:53.307Z OUT    [INFO] [22116:26716] [probe] Close was_open=1 session_written_bytes=1769472 written_ms=10031 output_ms=9575 unplayed_ms=456
+2026-12-05T23:57:53.313Z OUT    [INFO] [22116:21932] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:57:53.314Z OUT    [INFO] [22116:21932] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:53.314Z OUT    [INFO] [22116:21932] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:57:53.334Z ADDON  state=stop current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=20 playing=true paused=false
+2026-12-05T23:57:53.335Z ADDON  state=playbackEnd current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=21 playing=true paused=false
+2026-12-05T23:57:53.341Z ADDON  state=trackChanged current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=26 playing=true paused=false
+2026-12-05T23:57:53.347Z ADDON  state=play current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=32 playing=true paused=false
+2026-12-05T23:57:54.320Z OUT    [INFO] [22116:21932] [probe] calls: Write n=226 bytes=781056 busy=0 | CanWrite n=274 last=15548 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=985 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:55.330Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=4398 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=2015 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:56.344Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=6629 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=3030 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:57.345Z OUT    [INFO] [22116:21932] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=202 last=16730 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=4011 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:58.355Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=204 last=4930 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=5041 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:59.357Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=203 last=6265 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=6043 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:59.812Z OUT    [INFO] [22116:21932] [probe] calls: Write n=70 bytes=241920 busy=0 | CanWrite n=92 last=3590 | IsPlaying n=0 last=0 | GetOutputTime n=23 last=6499 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:59.813Z OUT    [INFO] [22116:21932] [probe] Close was_open=1 session_written_bytes=3694464 written_ms=6981 output_ms=6499 unplayed_ms=482
+2026-12-05T23:57:59.816Z OUT    [INFO] [22116:18392] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:57:59.817Z ADDON  state=stop current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:57:59.817Z OUT    [INFO] [22116:18392] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:57:59.817Z OUT    [INFO] [22116:18392] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:57:59.818Z ADDON  state=playbackEnd current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:57:59.822Z ADDON  state=trackChanged current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=5 playing=true paused=false
+2026-12-05T23:57:59.839Z ADDON  state=play current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=21 playing=true paused=false
+2026-12-05T23:58:00.820Z OUT    [INFO] [22116:18392] [probe] calls: Write n=226 bytes=781056 busy=0 | CanWrite n=274 last=14081 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=984 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:01.828Z OUT    [INFO] [22116:18392] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=203 last=15461 | IsPlaying n=0 last=0 | GetOutputTime n=38 last=1986 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:02.837Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=5250 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=3019 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:03.846Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=203 last=5345 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=4029 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:04.856Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=205 last=4999 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=5038 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:05.858Z OUT    [INFO] [22116:18392] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=201 last=15414 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=6010 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:06.869Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=204 last=4957 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=7052 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:07.886Z OUT    [INFO] [22116:18392] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=204 last=17203 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=8050 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:08.239Z OUT    [INFO] [22116:18392] [probe] calls: Write n=55 bytes=190080 busy=0 | CanWrite n=71 last=6362 | IsPlaying n=0 last=0 | GetOutputTime n=22 last=8421 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:08.239Z OUT    [INFO] [22116:18392] [probe] Close was_open=1 session_written_bytes=4707072 written_ms=8894 output_ms=8421 unplayed_ms=473
+2026-12-05T23:58:08.253Z OUT    [INFO] [22116:7564] [probe] Open samplerate=176400 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:58:08.253Z OUT    [INFO] [22116:7564] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=529200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:08.253Z OUT    [INFO] [22116:7564] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:58:08.274Z ADDON  state=stop current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=20 playing=true paused=false
+2026-12-05T23:58:08.275Z ADDON  state=playbackEnd current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=21 playing=true paused=false
+2026-12-05T23:58:08.280Z ADDON  state=trackChanged current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=26 playing=true paused=false
+2026-12-05T23:58:08.285Z ADDON  state=play current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=32 playing=true paused=false
+2026-12-05T23:58:09.257Z OUT    [INFO] [22116:7564] [probe] calls: Write n=453 bytes=1565568 busy=0 | CanWrite n=498 last=26282 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=977 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:10.261Z OUT    [INFO] [22116:10348] [probe] calls: Write n=310 bytes=1071360 busy=0 | CanWrite n=357 last=5473 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=2008 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:11.269Z OUT    [INFO] [22116:7564] [probe] calls: Write n=306 bytes=1057536 busy=0 | CanWrite n=355 last=26814 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=2988 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:12.275Z OUT    [INFO] [22116:7564] [probe] calls: Write n=308 bytes=1064448 busy=0 | CanWrite n=354 last=26480 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=3961 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:13.281Z OUT    [INFO] [22116:10348] [probe] calls: Write n=312 bytes=1078272 busy=0 | CanWrite n=359 last=6295 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=5028 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:14.283Z OUT    [INFO] [22116:7564] [probe] calls: Write n=303 bytes=1047168 busy=0 | CanWrite n=350 last=27132 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=6016 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:15.288Z OUT    [INFO] [22116:7564] [probe] calls: Write n=308 bytes=1064448 busy=0 | CanWrite n=355 last=25398 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=7015 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:16.303Z OUT    [INFO] [22116:10348] [probe] calls: Write n=312 bytes=1078272 busy=0 | CanWrite n=360 last=5435 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=8049 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:17.308Z OUT    [INFO] [22116:7564] [probe] calls: Write n=307 bytes=1060992 busy=0 | CanWrite n=356 last=24920 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=9023 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:18.313Z OUT    [INFO] [22116:7564] [probe] calls: Write n=307 bytes=1060992 busy=0 | CanWrite n=353 last=27493 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=10044 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:18.357Z OUT    [INFO] [22116:7564] [probe] calls: Write n=18 bytes=62208 busy=0 | CanWrite n=19 last=3999 | IsPlaying n=0 last=0 | GetOutputTime n=7 last=10104 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:18.357Z OUT    [INFO] [22116:7564] [probe] Flush t=0 output_ms_before=10104 written_ms_before=10592 paused=0
+2026-12-05T23:58:18.358Z OUT    [INFO] [22116:7564] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=529200 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:18.358Z OUT    [INFO] [22116:7564] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:58:18.359Z ADDON  state=seekChange current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=0 playing=true paused=false
+2026-12-05T23:58:18.360Z ADDON  state=play current="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" next="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" position_ms=1 playing=true paused=false
+2026-12-05T23:58:19.368Z OUT    [INFO] [22116:7564] [probe] calls: Write n=455 bytes=1572480 busy=0 | CanWrite n=500 last=24604 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=978 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:20.247Z OUT    [INFO] [22116:7564] [probe] calls: Write n=269 bytes=929664 busy=0 | CanWrite n=310 last=4331 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=1889 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:20.247Z OUT    [INFO] [22116:7564] [probe] Close was_open=1 session_written_bytes=13713408 written_ms=2364 output_ms=1889 unplayed_ms=475
+2026-12-05T23:58:20.267Z OUT    [INFO] [22116:18172] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:58:20.268Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:20.268Z OUT    [INFO] [22116:18172] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:58:20.269Z ADDON  state=stop current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:58:20.270Z ADDON  state=playbackEnd current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=0 playing=true paused=false
+2026-12-05T23:58:20.275Z ADDON  state=trackChanged current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=6 playing=true paused=false
+2026-12-05T23:58:20.281Z ADDON  state=play current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=11 playing=true paused=false
+2026-12-05T23:58:21.269Z OUT    [INFO] [22116:18172] [probe] calls: Write n=225 bytes=777600 busy=0 | CanWrite n=273 last=16370 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=983 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:22.270Z OUT    [INFO] [22116:18172] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=17072 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=1983 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:23.270Z OUT    [INFO] [22116:18172] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=201 last=17488 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=2994 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:24.284Z OUT    [INFO] [22116:18172] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=205 last=15080 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=3989 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:25.306Z OUT    [INFO] [22116:18172] [probe] calls: Write n=118 bytes=407808 busy=0 | CanWrite n=131 last=21059 | IsPlaying n=0 last=0 | GetOutputTime n=32 last=4708 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:26.323Z OUT    [INFO] [22116:18172] [probe] calls: Write n=157 bytes=542592 busy=0 | CanWrite n=205 last=16894 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5783 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:27.336Z OUT    [INFO] [22116:18172] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=17125 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=6813 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:28.338Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=203 last=4359 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=7828 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:29.344Z OUT    [INFO] [22116:18172] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=197 last=14997 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=8819 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:30.360Z OUT    [INFO] [22116:18172] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=17081 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=9820 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:30.808Z OUT    [INFO] [22116:7288] [probe] calls: Write n=71 bytes=245376 busy=0 | CanWrite n=92 last=5202 | IsPlaying n=0 last=0 | GetOutputTime n=17 last=10296 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:30.808Z OUT    [INFO] [22116:7288] [probe] Pause pause=1 -> 0 output_ms=10299 written_ms=10782
+2026-12-05T23:58:30.811Z ADDON  state=pause current="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" next="\\nas2\public\For Ken\Backup E\Backup\DSD\Jaco Pastorius, Bob Mintzer, Randy Brecker, Othello Molineaux, Don Alias, Peter Erskine, Toots Thielemans\Jaco Pastorius, Truth, Liberty   Soul [DSD · 256]\01 - Invitation.dsf" position_ms=10299 playing=true paused=true
+2026-12-05T23:58:31.821Z OUT    [INFO] [22116:18172] [probe] calls: Write n=1 bytes=3456 busy=0 | CanWrite n=35 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=10299 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:32.845Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:33.868Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:34.895Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:35.921Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:36.951Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:37.978Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:38.991Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:40.012Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:41.034Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:42.058Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:42.413Z OUT    [INFO] [22116:18172] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=12 last=5928 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=10299 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:42.413Z OUT    [INFO] [22116:18172] [probe] Close was_open=1 session_written_bytes=5709312 written_ms=10788 output_ms=10299 unplayed_ms=489
+2026-12-05T23:58:42.431Z ADDON  state=stop current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:58:42.432Z ADDON  state=playbackEnd current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:58:42.437Z ADDON  state=trackChanged current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=false paused=false
+2026-12-05T23:58:42.444Z OUT    [INFO] [22116:31928] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:58:42.445Z OUT    [INFO] [22116:31928] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:42.445Z OUT    [INFO] [22116:31928] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:58:42.450Z ADDON  state=play current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=6 playing=true paused=false
+2026-12-05T23:58:43.451Z OUT    [INFO] [22116:10348] [probe] calls: Write n=227 bytes=784512 busy=0 | CanWrite n=274 last=4544 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=1007 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:44.469Z OUT    [INFO] [22116:31928] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=205 last=15602 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=1999 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:45.483Z OUT    [INFO] [22116:31928] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=16432 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=3015 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:46.484Z OUT    [INFO] [22116:31928] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=17249 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=4016 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:46.534Z OUT    [INFO] [22116:2728] [probe] calls: Write n=10 bytes=34560 busy=0 | CanWrite n=12 last=4853 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=4079 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:46.534Z OUT    [INFO] [22116:2728] [probe] Pause pause=1 -> 0 output_ms=4089 written_ms=4571
+2026-12-05T23:58:46.536Z ADDON  state=pause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=4089 playing=true paused=true
+2026-12-05T23:58:47.550Z OUT    [INFO] [22116:31928] [probe] calls: Write n=1 bytes=3456 busy=0 | CanWrite n=34 last=6067 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=4089 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:48.571Z OUT    [INFO] [22116:31928] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=6067 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:49.592Z OUT    [INFO] [22116:31928] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=6067 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:50.508Z OUT    [INFO] [22116:32872] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=29 last=6067 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=4089 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:50.508Z OUT    [INFO] [22116:32872] [probe] Pause pause=0 -> 1 output_ms=4089 written_ms=4577
+2026-12-05T23:58:50.511Z ADDON  state=unpause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=4092 playing=true paused=false
+2026-12-05T23:58:51.511Z OUT    [INFO] [22116:10348] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=200 last=4279 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=5092 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:52.512Z OUT    [INFO] [22116:31928] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=201 last=16023 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=6089 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:53.513Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=202 last=4076 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=7095 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:54.518Z OUT    [INFO] [22116:31928] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=200 last=16505 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=8081 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:55.518Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=204 last=5384 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=9099 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:56.532Z OUT    [INFO] [22116:10348] [probe] calls: Write n=142 bytes=490752 busy=0 | CanWrite n=186 last=12093 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=10113 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:57.545Z OUT    [INFO] [22116:31928] [probe] calls: Write n=127 bytes=438912 busy=0 | CanWrite n=143 last=14752 | IsPlaying n=0 last=0 | GetOutputTime n=28 last=10844 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:58.552Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=201 last=5401 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=11878 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:58.906Z OUT    [INFO] [22116:31928] [probe] calls: Write n=56 bytes=193536 busy=0 | CanWrite n=73 last=4531 | IsPlaying n=0 last=0 | GetOutputTime n=14 last=12231 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:58.906Z OUT    [INFO] [22116:31928] [probe] Close was_open=1 session_written_bytes=6732288 written_ms=12721 output_ms=12232 unplayed_ms=489
+2026-12-05T23:58:58.909Z OUT    [INFO] [22116:16244] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-05T23:58:58.910Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:58:58.910Z OUT    [INFO] [22116:16244] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:58:58.912Z ADDON  state=play current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=2 playing=true paused=false
+2026-12-05T23:58:59.913Z OUT    [INFO] [22116:16244] [probe] calls: Write n=226 bytes=781056 busy=0 | CanWrite n=272 last=13917 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=999 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:00.914Z OUT    [INFO] [22116:16244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=14728 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=1971 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:01.917Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=6735 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=3006 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:02.920Z OUT    [INFO] [22116:10348] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=200 last=5914 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=4009 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:03.931Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=4372 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5020 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:04.933Z OUT    [INFO] [22116:16244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=200 last=16663 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=5992 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:05.099Z OUT    [INFO] [22116:19048] [probe] calls: Write n=27 bytes=93312 busy=0 | CanWrite n=33 last=3717 | IsPlaying n=0 last=0 | GetOutputTime n=8 last=6180 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:05.099Z OUT    [INFO] [22116:19048] [probe] Pause pause=1 -> 0 output_ms=6188 written_ms=6667
+2026-12-05T23:59:05.100Z ADDON  state=pause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=6188 playing=true paused=true
+2026-12-05T23:59:06.099Z OUT    [INFO] [22116:16244] [probe] calls: Write n=2 bytes=6912 busy=0 | CanWrite n=36 last=4116 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=6188 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:07.126Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4116 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:08.153Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4116 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:09.178Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4116 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:09.999Z OUT    [INFO] [22116:20372] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=26 last=4116 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=6188 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:09.999Z OUT    [INFO] [22116:20372] [probe] Pause pause=0 -> 1 output_ms=6188 written_ms=6680
+2026-12-05T23:59:10.001Z ADDON  state=unpause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=6191 playing=true paused=false
+2026-12-05T23:59:11.002Z OUT    [INFO] [22116:16244] [probe] calls: Write n=150 bytes=518400 busy=0 | CanWrite n=198 last=15905 | IsPlaying n=0 last=0 | GetOutputTime n=45 last=7165 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:12.007Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=6559 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=8195 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:13.034Z OUT    [INFO] [22116:10348] [probe] calls: Write n=87 bytes=300672 busy=0 | CanWrite n=115 last=10778 | IsPlaying n=0 last=0 | GetOutputTime n=45 last=9222 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:14.043Z OUT    [INFO] [22116:16244] [probe] calls: Write n=209 bytes=722304 busy=0 | CanWrite n=250 last=16624 | IsPlaying n=0 last=0 | GetOutputTime n=34 last=10112 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:15.049Z OUT    [INFO] [22116:16244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=200 last=16401 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=11115 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:16.059Z OUT    [INFO] [22116:16244] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=15372 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=12122 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:17.068Z OUT    [INFO] [22116:16244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=200 last=17335 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=13148 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:18.068Z OUT    [INFO] [22116:16244] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=199 last=14297 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=14148 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:18.530Z OUT    [INFO] [22116:16244] [probe] calls: Write n=72 bytes=248832 busy=0 | CanWrite n=91 last=4986 | IsPlaying n=0 last=0 | GetOutputTime n=20 last=14615 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:18.530Z OUT    [INFO] [22116:16244] [probe] Flush t=170556 output_ms_before=14624 written_ms_before=15111 paused=0
+2026-12-05T23:59:18.531Z ADDON  state=seekChange current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=170556 playing=true paused=false
+2026-12-05T23:59:18.551Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=170556 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:18.551Z OUT    [INFO] [22116:16244] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:59:19.567Z OUT    [INFO] [22116:10348] [probe] calls: Write n=228 bytes=787968 busy=0 | CanWrite n=275 last=3783 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=171571 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:20.570Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=6782 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=172575 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:21.574Z OUT    [INFO] [22116:16244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=15101 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=173574 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:22.581Z OUT    [INFO] [22116:16244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=15599 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=174576 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:23.592Z OUT    [INFO] [22116:16244] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=14851 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=175577 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:24.591Z OUT    [INFO] [22116:16244] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=202 last=11836 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=176575 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:25.593Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=4868 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=177597 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:26.610Z OUT    [INFO] [22116:16244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=15562 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=178588 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:27.616Z OUT    [INFO] [22116:16244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=200 last=15823 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=179605 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:28.619Z OUT    [INFO] [22116:10348] [probe] calls: Write n=123 bytes=425088 busy=0 | CanWrite n=158 last=13075 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=180623 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:29.012Z ADDON  state=seekChange current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=57148 playing=true paused=false
+2026-12-05T23:59:29.092Z OUT    [INFO] [22116:16244] [probe] calls: Write n=1 bytes=3456 busy=0 | CanWrite n=0 last=0 | IsPlaying n=0 last=0 | GetOutputTime n=13 last=180893 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:29.092Z OUT    [INFO] [22116:16244] [probe] Flush t=57148 output_ms_before=180893 written_ms_before=180900 paused=0
+2026-12-05T23:59:29.092Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:29.092Z OUT    [INFO] [22116:16244] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:59:30.096Z OUT    [INFO] [22116:16244] [probe] calls: Write n=222 bytes=767232 busy=0 | CanWrite n=266 last=16422 | IsPlaying n=0 last=0 | GetOutputTime n=34 last=58100 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:31.100Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=202 last=4451 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=59132 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:32.117Z OUT    [INFO] [22116:16244] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=14565 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=60132 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:33.123Z OUT    [INFO] [22116:16244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=14538 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=61145 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:34.130Z OUT    [INFO] [22116:36004] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=201 last=6137 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=62162 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:35.148Z OUT    [INFO] [22116:16244] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=202 last=14948 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=63158 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:35.645Z OUT    [INFO] [22116:24092] [probe] calls: Write n=76 bytes=262656 busy=0 | CanWrite n=99 last=6844 | IsPlaying n=0 last=0 | GetOutputTime n=20 last=63666 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:35.645Z OUT    [INFO] [22116:24092] [probe] Pause pause=1 -> 0 output_ms=63677 written_ms=64148
+2026-12-05T23:59:35.646Z ADDON  state=pause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=63677 playing=true paused=true
+2026-12-05T23:59:36.668Z OUT    [INFO] [22116:16244] [probe] calls: Write n=3 bytes=10368 busy=0 | CanWrite n=37 last=4774 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=63677 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:37.693Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4774 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:38.702Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=4774 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:39.083Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=17 last=4774 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:39.083Z OUT    [INFO] [22116:16244] [probe] Flush t=177958 output_ms_before=63677 written_ms_before=64168 paused=1
+2026-12-05T23:59:39.083Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:39.083Z OUT    [INFO] [22116:16244] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-05T23:59:39.084Z ADDON  state=seekChange current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=177958 playing=true paused=true
+2026-12-05T23:59:40.103Z OUT    [INFO] [22116:16244] [probe] calls: Write n=75 bytes=259200 busy=0 | CanWrite n=110 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=177958 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:41.132Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:42.157Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:43.176Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:44.204Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:45.227Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:46.252Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:47.280Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:47.379Z OUT    [INFO] [22116:13540] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=3 last=5400 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=177958 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:47.379Z OUT    [INFO] [22116:13540] [probe] Pause pause=0 -> 1 output_ms=177958 written_ms=178447
+2026-12-05T23:59:47.383Z ADDON  state=unpause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=177961 playing=true paused=false
+2026-12-05T23:59:48.380Z OUT    [INFO] [22116:10348] [probe] calls: Write n=151 bytes=521856 busy=0 | CanWrite n=196 last=3937 | IsPlaying n=0 last=0 | GetOutputTime n=46 last=178958 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:49.383Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=201 last=4249 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=179962 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:50.397Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=3824 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=180976 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:51.401Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=5840 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=181979 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:52.404Z OUT    [INFO] [22116:10348] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=199 last=3729 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=182983 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:53.409Z OUT    [INFO] [22116:16244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=202 last=16572 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=183966 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:54.421Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=204 last=6472 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=184999 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:54.693Z OUT    [INFO] [22116:30200] [probe] calls: Write n=42 bytes=145152 busy=0 | CanWrite n=55 last=3787 | IsPlaying n=0 last=0 | GetOutputTime n=10 last=185253 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:54.693Z OUT    [INFO] [22116:30200] [probe] Pause pause=1 -> 0 output_ms=185272 written_ms=185749
+2026-12-05T23:59:54.696Z ADDON  state=pause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=185272 playing=true paused=true
+2026-12-05T23:59:55.695Z OUT    [INFO] [22116:16244] [probe] calls: Write n=2 bytes=6912 busy=0 | CanWrite n=36 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=185272 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:56.719Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:57.745Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:58.773Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-05T23:59:59.795Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:00.823Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:01.846Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:02.850Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:03.865Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:04.003Z OUT    [INFO] [22116:16244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=4 last=5386 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=185272 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:04.003Z OUT    [INFO] [22116:16244] [probe] Close was_open=1 session_written_bytes=21316608 written_ms=185762 output_ms=185272 unplayed_ms=490
+2026-12-06T00:00:04.008Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:00:04.009Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:00:04.014Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:00:04.028Z OUT    [INFO] [22116:10692] [probe] Open samplerate=44100 numchannels=2 bitspersamp=16 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-06T00:00:04.028Z OUT    [INFO] [22116:10692] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:04.028Z OUT    [INFO] [22116:10692] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-06T00:00:04.054Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=26 playing=true paused=false
+2026-12-06T00:00:05.029Z OUT    [INFO] [22116:10692] [probe] calls: Write n=111 bytes=255744 busy=0 | CanWrite n=159 last=9025 | IsPlaying n=0 last=0 | GetOutputTime n=45 last=999 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:06.036Z OUT    [INFO] [22116:10692] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=6936 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=1986 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:07.046Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=3426 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=3018 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:08.060Z OUT    [INFO] [22116:10692] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=127 last=6860 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=4003 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:09.078Z OUT    [INFO] [22116:10692] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=127 last=6631 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=5021 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:10.092Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=125 last=3134 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=6063 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:10.406Z OUT    [INFO] [22116:21200] [probe] calls: Write n=25 bytes=57600 busy=0 | CanWrite n=41 last=3368 | IsPlaying n=0 last=0 | GetOutputTime n=14 last=6375 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:10.406Z OUT    [INFO] [22116:21200] [probe] Pause pause=1 -> 0 output_ms=6379 written_ms=6857
+2026-12-06T00:00:10.409Z ADDON  state=pause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=6379 playing=true paused=true
+2026-12-06T00:00:11.415Z OUT    [INFO] [22116:10692] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=3870 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=6379 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:12.441Z OUT    [INFO] [22116:10692] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3870 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:13.466Z OUT    [INFO] [22116:10692] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3870 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:14.493Z OUT    [INFO] [22116:10692] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3870 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:15.298Z OUT    [INFO] [22116:31472] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=26 last=3870 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=6379 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:15.298Z OUT    [INFO] [22116:31472] [probe] Pause pause=0 -> 1 output_ms=6379 written_ms=6857
+2026-12-06T00:00:15.301Z ADDON  state=unpause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=6381 playing=true paused=false
+2026-12-06T00:00:16.312Z OUT    [INFO] [22116:10692] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=124 last=7539 | IsPlaying n=0 last=0 | GetOutputTime n=45 last=7362 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:17.315Z OUT    [INFO] [22116:10348] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=123 last=3807 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=8395 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:18.317Z OUT    [INFO] [22116:10692] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=127 last=6429 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=9395 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:19.326Z OUT    [INFO] [22116:10692] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=7014 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=10397 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:20.327Z OUT    [INFO] [22116:10692] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=6222 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=11395 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:21.342Z OUT    [INFO] [22116:10692] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=7739 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=12400 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:22.342Z OUT    [INFO] [22116:10692] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=123 last=6771 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=13413 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:23.017Z OUT    [INFO] [22116:10692] [probe] calls: Write n=52 bytes=119808 busy=0 | CanWrite n=84 last=3864 | IsPlaying n=0 last=0 | GetOutputTime n=26 last=14096 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:23.017Z OUT    [INFO] [22116:10692] [probe] Close was_open=1 session_written_bytes=2568960 written_ms=14563 output_ms=14098 unplayed_ms=465
+2026-12-06T00:00:23.019Z OUT    [INFO] [22116:7276] [probe] Open samplerate=44100 numchannels=2 bitspersamp=16 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-06T00:00:23.019Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:23.019Z OUT    [INFO] [22116:7276] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-06T00:00:23.021Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=true paused=false
+2026-12-06T00:00:24.031Z OUT    [INFO] [22116:7276] [probe] calls: Write n=113 bytes=260352 busy=0 | CanWrite n=161 last=6117 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=979 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:25.033Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=3867 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=2013 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:26.039Z OUT    [INFO] [22116:10348] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=123 last=4557 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=3019 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:27.048Z OUT    [INFO] [22116:7276] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=6211 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=4017 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:28.053Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=2800 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=5033 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:29.057Z OUT    [INFO] [22116:10348] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=124 last=2994 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=6037 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:29.088Z OUT    [INFO] [22116:19776] [probe] calls: Write n=4 bytes=9216 busy=0 | CanWrite n=6 last=3161 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=6052 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:29.088Z OUT    [INFO] [22116:19776] [probe] Pause pause=1 -> 0 output_ms=6068 written_ms=6543
+2026-12-06T00:00:29.092Z ADDON  state=pause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=6068 playing=true paused=true
+2026-12-06T00:00:30.116Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=4356 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=6068 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:31.140Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4356 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:32.162Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4356 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:33.061Z OUT    [INFO] [22116:32352] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=29 last=4356 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=6068 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:33.061Z OUT    [INFO] [22116:32352] [probe] Pause pause=0 -> 1 output_ms=6068 written_ms=6543
+2026-12-06T00:00:33.064Z ADDON  state=unpause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=6071 playing=true paused=false
+2026-12-06T00:00:34.065Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=2789 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=7071 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:35.074Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=2498 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=8080 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:36.086Z OUT    [INFO] [22116:7276] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=126 last=7950 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=9077 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:37.100Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=4539 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=10107 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:38.124Z OUT    [INFO] [22116:7276] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=125 last=7966 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=11101 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:39.144Z OUT    [INFO] [22116:7276] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=8176 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=12122 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:39.176Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=87490 playing=true paused=false
+2026-12-06T00:00:39.193Z OUT    [INFO] [22116:7276] [probe] calls: Write n=4 bytes=9216 busy=0 | CanWrite n=5 last=2539 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=12155 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:39.193Z OUT    [INFO] [22116:7276] [probe] Flush t=87490 output_ms_before=12201 written_ms_before=12656 paused=0
+2026-12-06T00:00:39.193Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:39.195Z OUT    [INFO] [22116:7276] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-06T00:00:40.195Z OUT    [INFO] [22116:7276] [probe] calls: Write n=112 bytes=258048 busy=0 | CanWrite n=157 last=6570 | IsPlaying n=0 last=0 | GetOutputTime n=36 last=88466 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:41.195Z OUT    [INFO] [22116:7276] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=122 last=7887 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=89487 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:42.199Z OUT    [INFO] [22116:7276] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=7534 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=90469 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:43.212Z OUT    [INFO] [22116:7276] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=6510 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=91481 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:44.216Z OUT    [INFO] [22116:7276] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=6207 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=92483 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:45.216Z OUT    [INFO] [22116:7276] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=120 last=7650 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=93490 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:46.010Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=34072 playing=true paused=false
+2026-12-06T00:00:46.013Z OUT    [INFO] [22116:7276] [probe] calls: Write n=61 bytes=140544 busy=0 | CanWrite n=98 last=4225 | IsPlaying n=0 last=0 | GetOutputTime n=30 last=94285 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:46.013Z OUT    [INFO] [22116:7276] [probe] Flush t=34072 output_ms_before=94307 written_ms_before=94765 paused=0
+2026-12-06T00:00:46.013Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:46.013Z OUT    [INFO] [22116:7276] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-06T00:00:47.015Z OUT    [INFO] [22116:7276] [probe] calls: Write n=112 bytes=258048 busy=0 | CanWrite n=160 last=6988 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=35067 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:48.017Z OUT    [INFO] [22116:7276] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=6358 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=36074 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:49.023Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=125 last=2656 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=37082 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:50.024Z OUT    [INFO] [22116:7276] [probe] calls: Write n=75 bytes=172800 busy=0 | CanWrite n=122 last=7854 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=38070 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:51.025Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=3906 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=39084 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:51.855Z OUT    [INFO] [22116:3620] [probe] calls: Write n=65 bytes=149760 busy=0 | CanWrite n=103 last=2448 | IsPlaying n=0 last=0 | GetOutputTime n=33 last=39891 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:51.855Z OUT    [INFO] [22116:3620] [probe] Pause pause=1 -> 0 output_ms=39914 written_ms=40393
+2026-12-06T00:00:51.856Z ADDON  state=pause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=39914 playing=true paused=true
+2026-12-06T00:00:52.868Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=3664 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=39914 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:53.869Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3664 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:54.785Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=87418 playing=true paused=true
+2026-12-06T00:00:54.799Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=31 last=3664 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:54.799Z OUT    [INFO] [22116:7276] [probe] Flush t=87418 output_ms_before=39914 written_ms_before=40393 paused=1
+2026-12-06T00:00:54.799Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:54.799Z OUT    [INFO] [22116:7276] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-06T00:00:55.799Z OUT    [INFO] [22116:7276] [probe] calls: Write n=37 bytes=85248 busy=0 | CanWrite n=69 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:56.828Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:57.852Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:58.881Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:00:59.908Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:00.932Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:01.958Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:02.985Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:04.012Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:04.947Z OUT    [INFO] [22116:35524] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=2952 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=87418 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:04.947Z OUT    [INFO] [22116:35524] [probe] Pause pause=0 -> 1 output_ms=87418 written_ms=87901
+2026-12-06T00:01:04.951Z ADDON  state=unpause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=87421 playing=true paused=false
+2026-12-06T00:01:05.954Z OUT    [INFO] [22116:10348] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=122 last=2757 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=88424 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:06.957Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=123 last=2772 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=89426 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:07.957Z OUT    [INFO] [22116:10348] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=122 last=3478 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=90427 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:08.962Z OUT    [INFO] [22116:7276] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=125 last=8291 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=91422 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:09.976Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=4206 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=92446 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:10.983Z OUT    [INFO] [22116:7276] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=7609 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=93434 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:11.077Z OUT    [INFO] [22116:5380] [probe] calls: Write n=8 bytes=18432 busy=0 | CanWrite n=12 last=3782 | IsPlaying n=0 last=0 | GetOutputTime n=3 last=93527 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:11.077Z OUT    [INFO] [22116:5380] [probe] Pause pause=1 -> 0 output_ms=93547 written_ms=94013
+2026-12-06T00:01:11.080Z ADDON  state=pause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=93547 playing=true paused=true
+2026-12-06T00:01:12.088Z OUT    [INFO] [22116:7276] [probe] calls: Write n=1 bytes=2304 busy=0 | CanWrite n=35 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=93547 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:13.118Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:14.141Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:15.168Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:16.193Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:17.221Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:18.236Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:19.241Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:20.265Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:21.293Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:22.317Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:23.341Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:24.364Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:25.389Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:26.412Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:27.439Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:28.468Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:29.497Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:30.527Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:31.533Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:32.551Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=40 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:33.555Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:34.582Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:35.608Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:35.779Z ADDON  state=listReordered current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=93547 playing=true paused=true
+2026-12-06T00:01:36.633Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=93547 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:37.656Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:38.680Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:39.710Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:40.720Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:41.685Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=3671 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=93547 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:41.685Z OUT    [INFO] [22116:25456] [probe] Pause pause=0 -> 1 output_ms=93547 written_ms=94026
+2026-12-06T00:01:41.689Z ADDON  state=unpause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=93551 playing=true paused=false
+2026-12-06T00:01:42.689Z OUT    [INFO] [22116:7276] [probe] calls: Write n=75 bytes=172800 busy=0 | CanWrite n=123 last=7928 | IsPlaying n=0 last=0 | GetOutputTime n=46 last=94547 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:43.690Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=4343 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=95552 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:44.695Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=4033 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=96557 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:45.695Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=125 last=3354 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=97557 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:46.697Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=124 last=2994 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=98560 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:47.702Z OUT    [INFO] [22116:7276] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=125 last=7392 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=99555 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:48.714Z OUT    [INFO] [22116:7276] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=127 last=6280 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=100552 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:49.732Z OUT    [INFO] [22116:7276] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=122 last=8490 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=101564 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:50.050Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=173969 playing=true paused=false
+2026-12-06T00:01:50.052Z OUT    [INFO] [22116:7276] [probe] calls: Write n=25 bytes=57600 busy=0 | CanWrite n=38 last=4341 | IsPlaying n=0 last=0 | GetOutputTime n=12 last=101880 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:50.052Z OUT    [INFO] [22116:7276] [probe] Flush t=173969 output_ms_before=101914 written_ms_before=102373 paused=0
+2026-12-06T00:01:50.053Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:50.053Z OUT    [INFO] [22116:7276] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-06T00:01:51.064Z OUT    [INFO] [22116:7276] [probe] calls: Write n=113 bytes=260352 busy=0 | CanWrite n=159 last=6084 | IsPlaying n=0 last=0 | GetOutputTime n=37 last=174952 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:52.067Z OUT    [INFO] [22116:7276] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=124 last=7964 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=175958 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:53.069Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=126 last=3776 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=176985 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:53.490Z OUT    [INFO] [22116:7276] [probe] calls: Write n=32 bytes=72384 busy=0 | CanWrite n=53 last=6823 | IsPlaying n=0 last=0 | GetOutputTime n=17 last=177390 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:53.490Z OUT    [INFO] [22116:7276] [probe] IsPlaying -> 1 (was -1) written_ms=177866 output_ms=177405
+2026-12-06T00:01:53.962Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=23 last=1 | GetOutputTime n=19 last=177857 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:53.962Z OUT    [INFO] [22116:7276] [probe] IsPlaying -> 0 (was 1) written_ms=177866 output_ms=177866
+2026-12-06T00:01:53.962Z OUT    [INFO] [22116:7276] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:53.962Z OUT    [INFO] [22116:7276] [probe] Close was_open=1 session_written_bytes=7956672 written_ms=177866 output_ms=177866 unplayed_ms=0
+2026-12-06T00:01:53.965Z ADDON  state=stop current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=true paused=false
+2026-12-06T00:01:53.965Z OUT    [INFO] [22116:26244] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-06T00:01:53.966Z ADDON  state=playbackEnd current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=0 playing=true paused=false
+2026-12-06T00:01:53.966Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:53.966Z OUT    [INFO] [22116:26244] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-06T00:01:53.971Z ADDON  state=trackChanged current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=5 playing=true paused=false
+2026-12-06T00:01:53.993Z ADDON  state=play current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=27 playing=true paused=false
+2026-12-06T00:01:54.968Z OUT    [INFO] [22116:26244] [probe] calls: Write n=225 bytes=777600 busy=0 | CanWrite n=273 last=16991 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=996 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:55.982Z OUT    [INFO] [22116:26244] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=205 last=14506 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=1998 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:57.000Z OUT    [INFO] [22116:26244] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=205 last=14175 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=3009 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:58.007Z OUT    [INFO] [22116:26244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=203 last=14751 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=4010 | GetWrittenTime n=0 last=0
+2026-12-06T00:01:59.016Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=3936 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=5050 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:00.017Z OUT    [INFO] [22116:10348] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=200 last=4952 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=6051 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:01.018Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=3993 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=7052 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:02.033Z OUT    [INFO] [22116:26244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=16492 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=8040 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:03.044Z OUT    [INFO] [22116:26244] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=16120 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=9056 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:04.055Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=204 last=5421 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=10089 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:05.057Z OUT    [INFO] [22116:26244] [probe] calls: Write n=152 bytes=525312 busy=0 | CanWrite n=200 last=17027 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=11079 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:06.058Z OUT    [INFO] [22116:26244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=14549 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=12081 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:07.061Z OUT    [INFO] [22116:26244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=16228 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=13084 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:08.087Z OUT    [INFO] [22116:10348] [probe] calls: Write n=116 bytes=400896 busy=0 | CanWrite n=152 last=16655 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=14120 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:08.572Z OUT    [INFO] [22116:15444] [probe] calls: Write n=80 bytes=276480 busy=0 | CanWrite n=81 last=4354 | IsPlaying n=0 last=0 | GetOutputTime n=13 last=14321 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:08.572Z OUT    [INFO] [22116:15444] [probe] Pause pause=1 -> 0 output_ms=14380 written_ms=14844
+2026-12-06T00:02:08.576Z ADDON  state=pause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=14380 playing=true paused=true
+2026-12-06T00:02:09.586Z OUT    [INFO] [22116:26244] [probe] calls: Write n=4 bytes=13824 busy=0 | CanWrite n=38 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=14380 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:10.615Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:11.642Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:12.666Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:13.694Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:14.724Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:15.753Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:16.765Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:17.789Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:18.818Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:19.846Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:20.856Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:21.073Z ADDON  state=listReordered current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\ABC\The Look Of Love - The Very Best Of ABC\01 - he Look Of Love.dsf" position_ms=14380 playing=true paused=true
+2026-12-06T00:02:21.871Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=14380 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:22.892Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:23.915Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:24.926Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:25.935Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:26.963Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:27.973Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:29.000Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:30.030Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:31.055Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:32.080Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:33.099Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:34.125Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:35.148Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:36.170Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:37.196Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:38.224Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:39.232Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:40.256Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:41.267Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:42.297Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:43.321Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:44.333Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=40 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:45.357Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:46.360Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:47.367Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:48.390Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:49.420Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:50.448Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:51.474Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:52.499Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:53.527Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:54.549Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:55.559Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:56.567Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:57.594Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:58.621Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:02:59.648Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:00.675Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:01.704Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:02.728Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:03.741Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:04.767Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:05.795Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:06.824Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:07.830Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:08.857Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:09.880Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:10.907Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:11.931Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:12.955Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:13.981Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:15.012Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:16.037Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:17.067Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:18.092Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:19.114Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:20.142Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:21.168Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:21.529Z OUT    [INFO] [22116:22036] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=11 last=5532 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=14380 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:21.529Z OUT    [INFO] [22116:22036] [probe] Pause pause=0 -> 1 output_ms=14380 written_ms=14870
+2026-12-06T00:03:21.533Z ADDON  state=unpause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=14384 playing=true paused=false
+2026-12-06T00:03:22.532Z OUT    [INFO] [22116:10348] [probe] calls: Write n=151 bytes=521856 busy=0 | CanWrite n=199 last=6481 | IsPlaying n=0 last=0 | GetOutputTime n=46 last=15383 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:23.542Z OUT    [INFO] [22116:26244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=203 last=16446 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=16374 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:24.552Z OUT    [INFO] [22116:26244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=201 last=18569 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=17392 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:25.555Z OUT    [INFO] [22116:10348] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=200 last=5883 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=18405 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:26.569Z OUT    [INFO] [22116:26244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=201 last=14410 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=19404 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:27.345Z OUT    [INFO] [22116:26244] [probe] calls: Write n=119 bytes=411264 busy=0 | CanWrite n=155 last=5132 | IsPlaying n=0 last=0 | GetOutputTime n=31 last=20188 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:27.345Z OUT    [INFO] [22116:26244] [probe] Flush t=359026 output_ms_before=20197 written_ms_before=20669 paused=0
+2026-12-06T00:03:27.348Z ADDON  state=seekChange current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=359026 playing=true paused=false
+2026-12-06T00:03:27.363Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=359026 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:27.363Z OUT    [INFO] [22116:26244] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-06T00:03:28.377Z OUT    [INFO] [22116:26244] [probe] calls: Write n=197 bytes=680832 busy=0 | CanWrite n=212 last=16935 | IsPlaying n=0 last=0 | GetOutputTime n=37 last=359814 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:29.386Z OUT    [INFO] [22116:10348] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=201 last=6395 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=360854 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:30.389Z OUT    [INFO] [22116:10348] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=6168 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=361857 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:31.392Z OUT    [INFO] [22116:26244] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=201 last=15960 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=362838 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:32.398Z OUT    [INFO] [22116:26244] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=15741 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=363849 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:32.872Z OUT    [INFO] [22116:26244] [probe] calls: Write n=74 bytes=255744 busy=0 | CanWrite n=97 last=11177 | IsPlaying n=0 last=0 | GetOutputTime n=19 last=364317 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:32.872Z OUT    [INFO] [22116:26244] [probe] IsPlaying -> 1 (was -1) written_ms=364818 output_ms=364339
+2026-12-06T00:03:33.364Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=24 last=1 | GetOutputTime n=20 last=364817 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:33.364Z OUT    [INFO] [22116:26244] [probe] IsPlaying -> 0 (was 1) written_ms=364818 output_ms=364818
+2026-12-06T00:03:33.364Z OUT    [INFO] [22116:26244] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=0 last=0 | IsPlaying n=1 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:33.364Z OUT    [INFO] [22116:26244] [probe] Close was_open=1 session_written_bytes=14003712 written_ms=364818 output_ms=364818 unplayed_ms=0
+2026-12-06T00:03:33.367Z OUT    [INFO] [22116:2040] [probe] Open samplerate=88200 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-06T00:03:33.368Z ADDON  state=stop current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=0 playing=true paused=false
+2026-12-06T00:03:33.368Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=264600 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:33.368Z OUT    [INFO] [22116:2040] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-06T00:03:33.369Z ADDON  state=playbackEnd current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=0 playing=true paused=false
+2026-12-06T00:03:33.371Z ADDON  state=play current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=2 playing=true paused=false
+2026-12-06T00:03:34.369Z OUT    [INFO] [22116:2040] [probe] calls: Write n=225 bytes=777600 busy=0 | CanWrite n=271 last=16337 | IsPlaying n=0 last=0 | GetOutputTime n=44 last=978 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:35.372Z OUT    [INFO] [22116:2040] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=14932 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=1987 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:36.384Z OUT    [INFO] [22116:2040] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=203 last=15004 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=2988 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:37.403Z OUT    [INFO] [22116:2040] [probe] calls: Write n=156 bytes=539136 busy=0 | CanWrite n=205 last=14849 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=4015 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:38.408Z OUT    [INFO] [22116:2040] [probe] calls: Write n=154 bytes=532224 busy=0 | CanWrite n=202 last=14716 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=5014 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:39.419Z OUT    [INFO] [22116:2040] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=204 last=14352 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=6020 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:40.421Z OUT    [INFO] [22116:2040] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=200 last=15485 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=7033 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:41.431Z OUT    [INFO] [22116:2040] [probe] calls: Write n=153 bytes=528768 busy=0 | CanWrite n=198 last=21485 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=8042 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:42.429Z OUT    [INFO] [22116:20760] [probe] calls: Write n=155 bytes=535680 busy=0 | CanWrite n=201 last=4249 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=9030 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:42.429Z OUT    [INFO] [22116:20760] [probe] Pause pause=1 -> 0 output_ms=9061 written_ms=9534
+2026-12-06T00:03:42.434Z ADDON  state=pause current="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" next="T:\10cc\10cc - The Original Soundtrack\02 - I'm Not In Love.dsf" position_ms=9061 playing=true paused=true
+2026-12-06T00:03:43.434Z OUT    [INFO] [22116:2040] [probe] calls: Write n=3 bytes=10368 busy=0 | CanWrite n=37 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=3 last=9061 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:44.445Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:45.452Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:46.478Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:47.505Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:48.513Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:49.518Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:50.530Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:51.558Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=42 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:52.585Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:53.590Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:54.606Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=39 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:55.613Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:56.638Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:57.648Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:58.657Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:03:59.683Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:00.708Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:01.735Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:02.746Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:03.757Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=38 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:04.784Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:05.809Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:06.836Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:07.535Z OUT    [INFO] [22116:2040] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=22 last=4023 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=9061 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:07.535Z OUT    [INFO] [22116:2040] [probe] Close was_open=1 session_written_bytes=5056128 written_ms=9554 output_ms=9061 unplayed_ms=493
+2026-12-06T00:04:07.548Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:04:07.549Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:04:07.554Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:04:07.582Z OUT    [INFO] [22116:16764] [probe] Open samplerate=96000 numchannels=2 bitspersamp=24 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-06T00:04:07.583Z OUT    [INFO] [22116:16764] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=288000 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:07.583Z OUT    [INFO] [22116:16764] [probe] Write (first after Open/Flush) len=3456 -> 0
+2026-12-06T00:04:07.585Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\Yes\90125\01-Owner Of A Lonely Heart.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" position_ms=2 playing=true paused=false
+2026-12-06T00:04:08.592Z OUT    [INFO] [22116:10348] [probe] calls: Write n=247 bytes=853632 busy=0 | CanWrite n=295 last=5469 | IsPlaying n=0 last=0 | GetOutputTime n=45 last=1009 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:09.592Z OUT    [INFO] [22116:10348] [probe] calls: Write n=169 bytes=584064 busy=0 | CanWrite n=218 last=6692 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=2009 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:10.603Z OUT    [INFO] [22116:16764] [probe] calls: Write n=166 bytes=573696 busy=0 | CanWrite n=215 last=15855 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=3007 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:11.609Z OUT    [INFO] [22116:16764] [probe] calls: Write n=167 bytes=577152 busy=0 | CanWrite n=215 last=18111 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=3989 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:12.619Z OUT    [INFO] [22116:16764] [probe] calls: Write n=169 bytes=584064 busy=0 | CanWrite n=214 last=16014 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=5018 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:13.588Z OUT    [INFO] [22116:16764] [probe] calls: Write n=161 bytes=556416 busy=0 | CanWrite n=206 last=6786 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=6005 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:13.588Z OUT    [INFO] [22116:16764] [probe] Close was_open=1 session_written_bytes=3729024 written_ms=6474 output_ms=6005 unplayed_ms=469
+2026-12-06T00:04:13.617Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=true paused=false
+2026-12-06T00:04:13.618Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=true paused=false
+2026-12-06T00:04:13.620Z OUT    [INFO] [22116:25456] [probe] Open samplerate=44100 numchannels=2 bitspersamp=16 bufferlenms=-1 prebufferms=-1 -> 500
+2026-12-06T00:04:13.620Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=1 last=88200 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:13.620Z OUT    [INFO] [22116:25456] [probe] Write (first after Open/Flush) len=2304 -> 0
+2026-12-06T00:04:13.623Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=2 playing=true paused=false
+2026-12-06T00:04:13.626Z ADDON  state=seekChange current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=5 playing=true paused=false
+2026-12-06T00:04:13.628Z ADDON  state=play current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=7 playing=true paused=false
+2026-12-06T00:04:14.626Z OUT    [INFO] [22116:10348] [probe] calls: Write n=112 bytes=258048 busy=0 | CanWrite n=157 last=4319 | IsPlaying n=0 last=0 | GetOutputTime n=43 last=1005 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:15.630Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=125 last=2956 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=2009 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:16.640Z OUT    [INFO] [22116:25456] [probe] calls: Write n=76 bytes=175104 busy=0 | CanWrite n=124 last=7926 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=3009 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:17.659Z OUT    [INFO] [22116:25456] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=127 last=8047 | IsPlaying n=0 last=0 | GetOutputTime n=40 last=4016 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:18.664Z OUT    [INFO] [22116:25456] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=7863 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=5013 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:19.668Z OUT    [INFO] [22116:10348] [probe] calls: Write n=78 bytes=179712 busy=0 | CanWrite n=124 last=2544 | IsPlaying n=0 last=0 | GetOutputTime n=41 last=6047 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:20.673Z OUT    [INFO] [22116:10348] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=2847 | IsPlaying n=0 last=0 | GetOutputTime n=42 last=7052 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:21.691Z OUT    [INFO] [22116:25456] [probe] calls: Write n=77 bytes=177408 busy=0 | CanWrite n=126 last=7232 | IsPlaying n=0 last=0 | GetOutputTime n=39 last=8040 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:22.180Z OUT    [INFO] [22116:36300] [probe] calls: Write n=38 bytes=87552 busy=0 | CanWrite n=59 last=3978 | IsPlaying n=0 last=0 | GetOutputTime n=22 last=8551 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:22.180Z OUT    [INFO] [22116:36300] [probe] Pause pause=1 -> 0 output_ms=8559 written_ms=9025
+2026-12-06T00:04:22.182Z ADDON  state=pause current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=8559 playing=true paused=true
+2026-12-06T00:04:23.196Z OUT    [INFO] [22116:25456] [probe] calls: Write n=1 bytes=2304 busy=0 | CanWrite n=35 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=2 last=8559 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:24.217Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:25.244Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:26.266Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=40 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:27.287Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:28.297Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:29.309Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:30.337Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=34 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:31.345Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:32.352Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=36 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:33.379Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:34.408Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=33 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:35.418Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=42 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:36.424Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=35 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:37.425Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=37 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=0 last=0 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:38.271Z OUT    [INFO] [22116:25456] [probe] calls: Write n=0 bytes=0 busy=0 | CanWrite n=29 last=3684 | IsPlaying n=0 last=0 | GetOutputTime n=1 last=8559 | GetWrittenTime n=0 last=0
+2026-12-06T00:04:38.271Z OUT    [INFO] [22116:25456] [probe] Close was_open=1 session_written_bytes=1594368 written_ms=9038 output_ms=8559 unplayed_ms=479
+2026-12-06T00:04:38.284Z ADDON  state=stop current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:04:38.286Z ADDON  state=playbackEnd current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:04:38.825Z OUT    [INFO] [16156:9020] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-06T00:06:12.505Z OUT    [INFO] [16156:15308] [probe] Quit
+2026-12-06T00:06:13.432Z ADDON  started current="" next="" position_ms=-1 playing=false paused=false
+2026-12-06T00:06:13.433Z ADDON  listening event=playbackState
+2026-12-06T00:06:13.433Z ADDON  listening event=playbackEnd
+2026-12-06T00:06:13.433Z ADDON  listening event=seekChange
+2026-12-06T00:06:13.440Z ADDON  log_path="C:\Users\Ken\AppData\Roaming\MediaMonkey5\probe_addon.log"
+2026-12-06T00:06:13.458Z OUT    [INFO] [15440:21024] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-06T00:06:13.527Z ADDON  state=volumeChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:06:13.547Z ADDON  state=trackChanged current="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\8-Hive.flac" next="\\nas2\public\Shared Music\Kenz\HD\311\The Essential 311\Disc 1\11-Transistor.flac" position_ms=0 playing=false paused=false
+2026-12-06T00:06:55.262Z OUT    [INFO] [5580:23784] [probe] Init host="C:\Program Files (x86)\MediaMonkey 5\MediaMonkeyEngine.exe" pointer_bits=32
+2026-12-06T02:57:21.158Z OUT    [INFO] [5580:24012] [probe] Quit
