@@ -168,7 +168,7 @@ Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`)
    * If track path ends with `.dsf` (case-insensitive):
      * Enter **DSD Mode**: tear down WASAPI if open + wait `settle_ms` -> spawn `asio-bridge-host` -> send `Open(path, active_driver_clsid)` -> return prebuffer latency in ms (or `-1` on fatal error).
    * Else:
-     * Enter **PCM Mode**: if `asio-bridge-host` is running, send `Stop` and wait for process exit -> initialize WASAPI `IAudioClient` (`Shared` or `Exclusive`) -> return latency in ms.
+     * Enter **PCM Mode**: if `asio-bridge-host` is running, send `Stop` and wait for process exit -> initialize WASAPI `IAudioClient` (`Shared` or `Exclusive`) on the render endpoint chosen by `wasapi_device_id` (Section 5.2) -> return latency in ms.
 2. **`Write(char* buf, int len)` & `CanWrite()`:**
    * **PCM Mode:** write to WASAPI ring buffer normally.
    * **DSD Mode:** discard `buf` (`f_dsd.dll`'s decimated PCM). Pace `CanWrite()` against `asio-bridge-host`'s real hardware playback position so `f_dsd.dll` neither stalls nor runs far ahead of real time.
@@ -181,7 +181,7 @@ Export C symbol `Out_Module* winampGetOutModule(void)` (`__declspec(dllexport)`)
 6. **`Close()`:**
    * **DSD Mode:** send `Stop` to `asio-bridge-host` and wait up to `2000 ms` for clean exit (force-terminate only on hang).
 7. **`Config(HWND hwndParent)`:**
-   * Open the modal Win32 configuration dialog (UX Surface #2) reading/writing `asio-bridge.json`, exposing **Log Level** and **Open Logs Folder**, and offering an **ASIO Control Panel** button (delegated to `asio-bridge-host --control-panel <CLSID>`).
+   * Open the modal Win32 configuration dialog (UX Surface #2) reading/writing `asio-bridge.json`, exposing **PCM Output Device** (Section 5.2), **Log Level** and **Open Logs Folder**, and offering an **ASIO Control Panel** button (delegated to `asio-bridge-host --control-panel <CLSID>`).
 
 ### 5.1 Track-Path Handoff & Routing Decision
 
@@ -217,6 +217,16 @@ Measured on the test computer (`docs/mm_host_behavior.md`): `trackChanged` is ra
 
 `kHandoffWaitMs` and `kLateCorrectionMs` are compile-time constants. The Section 9.1 probe confirmed both: the latest notification arrived 34 ms after `Open()`. The probe's `Open()` returned at once, so it could not show whether `play` reaches the addon while the real `Open()` is still waiting; the rules above are correct either way, and the Sprint 3 field gate records which it is. The decision logic lives in a pure class with an injected clock so every sequence above is unit-tested.
 
+### 5.2 PCM Output Device
+
+PCM tracks play through the plugin's WASAPI sink, which has no connection to the ASIO driver. Which render endpoint it uses is a separate setting, so PCM can play on the same DAC as DSD, or anywhere else.
+
+* `wasapi_device_id` (Section 7) is an `IMMDevice::GetId()` endpoint ID, stored as UTF-8. Empty means the Windows default playback device (`eConsole`, `eRender`). It is a single global setting, not part of the per-driver profile: the user picks the PCM device once, and switching ASIO drivers does not change it.
+* The ID is resolved on every PCM `Open()` (`IMMDeviceEnumerator::GetDevice`), so a change takes effect at the next track and never interrupts a track that is playing. Only endpoints in the `DEVICE_STATE_ACTIVE` state are offered for selection.
+* A configured device that is unplugged, disabled, or no longer exists is not an error and is not silently forgotten: the plugin opens the Windows default device for that track, logs `Warn` once per `Open()` naming the stored ID, and keeps the stored ID so the choice returns when the device does.
+* A DAC usually exposes two things: an ASIO driver and a Windows playback endpoint (often named after the same product). The dropdown shows the endpoint's friendly name and, when it is the Windows default, a `(Windows default)` suffix. The plugin does not try to guess which endpoint belongs to which ASIO driver.
+* Exclusive mode on the chosen device behaves as in Section 5. The same-DAC contention guard is unchanged: PCM -> DSF still releases WASAPI completely before the host starts.
+
 ---
 
 ## 6. Dual-Protocol IPC Contracts
@@ -244,8 +254,9 @@ Measured on the test computer (`docs/mm_host_behavior.md`): `trackChanged` is ra
 * Every HTTP request MUST include header `X-Bridge-Token: <token>` (reject missing/wrong token with `401 Unauthorized`). Include `Access-Control-Allow-Origin` only as needed for MediaMonkey's Chromium origin (`file://` / `app://`).
 * Endpoints:
   * `POST /v1/track` — body `{"path":"S:\\Album\\01.dsf","next_path":"S:\\Album\\02.dsf"}` (`path` is MediaMonkey's current track; `next_path` is optional and omitted when MediaMonkey reports no next track; feeds the Section 5.1 routing state and signals the `Open()` condition variable).
-  * `GET /v1/state` — returns active `clsid`, `log_level`, list of discovered ASIO drivers (`clsid`, `description`, `bitness`), `addon_connected`, `route_source` (`"notified"`, `"predicted"`, `"corrected"`, `"none"`), and live playback status string (e.g., `"DSD64 Native"`, `"DSD64 DoP"`, `"WASAPI PCM"`, `"WASAPI PCM (track path unknown)"`, `"Idle"`).
+  * `GET /v1/state` — returns active `clsid`, `log_level`, list of discovered ASIO drivers (`clsid`, `description`, `bitness`), `wasapi_device_id` (as stored) with `wasapi_devices` (active render endpoints: `id`, `name`, `is_default`), `wasapi_device_available` (false when the stored ID is not among them), `addon_connected`, `route_source` (`"notified"`, `"predicted"`, `"corrected"`, `"none"`), and live playback status string (e.g., `"DSD64 Native"`, `"DSD64 DoP"`, `"WASAPI PCM"`, `"WASAPI PCM (track path unknown)"`, `"Idle"`).
   * `POST /v1/driver` — body `{"clsid":"{...}"}` (updates `asio-bridge.json`; if a `.dsf` track is currently playing, performs crash-safe host respawn at current `position_ms`).
+  * `POST /v1/wasapi-device` — body `{"id":"{0.0.0.00000000}.{...}"}` (`""` selects the Windows default device). Updates `asio-bridge.json`; takes effect at the next PCM `Open()` (Section 5.2). Rejects an ID that is not valid per Section 7 with `400`; an ID that is valid but not currently present is accepted.
   * `POST /v1/control-panel` — spawns `asio-bridge-host --control-panel <active_clsid>`.
   * `POST /v1/log` — body `{"level":"Info","msg":"..."}` (appends JS addon diagnostic message into `plugin.log` tagged `[addon]`, honoring `config.log_level` and stripping/redacting any accidental token substrings).
   * `POST /v1/open-logs` — ensures `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\` exists and opens it in Windows Explorer (`ShellExecuteW(..., L"explore", ...)`).
@@ -261,6 +272,7 @@ Location: `%ProgramData%\mm-asio-dsd-bridge\asio-bridge.json` (world-readable, a
   "schema_version": 1,
   "active_driver_clsid": "{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}",
   "wasapi_mode": "Shared",
+  "wasapi_device_id": "",
   "settle_ms": 50,
   "log_level": "Info",
   "drivers": {
@@ -273,6 +285,7 @@ Location: `%ProgramData%\mm-asio-dsd-bridge\asio-bridge.json` (world-readable, a
 }
 ```
 * `wasapi_mode`: `"Shared"` | `"Exclusive"`
+* `wasapi_device_id`: WASAPI render endpoint ID (Section 5.2), `""` = Windows default playback device (default `""`). At most 200 bytes, no control characters; the field may be absent. Keyed by endpoint ID, never by display name or list index.
 * `log_level`: `"Error"` | `"Warn"` | `"Info"` | `"Debug"` | `"Trace"` (default `"Info"`)
 * `dsd_mode`: `"Auto"` | `"ForceDoP"`
 * `bit_order`: `"Auto"` | `"LSB1"` | `"MSB1"`

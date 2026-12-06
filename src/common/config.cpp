@@ -98,6 +98,19 @@ bool ValidateDriverProfile(const DriverProfile& profile, std::string* error) {
     return true;
 }
 
+bool IsValidWasapiDeviceId(std::string_view id) noexcept {
+    if (id.size() > kMaxWasapiDeviceIdBytes) {
+        return false;
+    }
+    for (const char ch : id) {
+        const auto byte = static_cast<unsigned char>(ch);
+        if (byte < 0x20 || byte == 0x7F) {
+            return false;
+        }
+    }
+    return true;
+}
+
 bool ValidateConfig(const BridgeConfig& config, std::string* error) {
     if (config.schema_version != kConfigSchemaVersion) {
         SetError(error, "schema_version: must be 1");
@@ -105,6 +118,10 @@ bool ValidateConfig(const BridgeConfig& config, std::string* error) {
     }
     if (!config.active_driver_clsid.empty() && !IsValidClsid(config.active_driver_clsid)) {
         SetError(error, "active_driver_clsid: must be a CLSID such as {XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}");
+        return false;
+    }
+    if (!IsValidWasapiDeviceId(config.wasapi_device_id)) {
+        SetError(error, "wasapi_device_id: must be empty or an endpoint ID of at most 200 characters without control characters");
         return false;
     }
     if (config.settle_ms < 0 || config.settle_ms > kMaxSettleMs) {
@@ -176,6 +193,7 @@ std::string SerializeConfig(const BridgeConfig& config) {
     json["schema_version"] = config.schema_version;
     json["active_driver_clsid"] = NormalizeClsid(config.active_driver_clsid);
     json["wasapi_mode"] = ToString(config.wasapi_mode);
+    json["wasapi_device_id"] = config.wasapi_device_id;
     json["settle_ms"] = config.settle_ms;
     json["log_level"] = ToString(config.log_level);
     Json drivers = Json::object();
@@ -220,6 +238,14 @@ std::optional<BridgeConfig> ParseConfig(std::string_view json_text, std::string*
             return std::nullopt;
         }
         config.wasapi_mode = *result;
+    }
+
+    if (const Json* device = Find(document, "wasapi_device_id")) {
+        if (!device->is_string()) {
+            SetError(error, "wasapi_device_id: must be a string");
+            return std::nullopt;
+        }
+        config.wasapi_device_id = device->get_ref<const std::string&>();
     }
 
     if (const Json* settle = Find(document, "settle_ms")) {

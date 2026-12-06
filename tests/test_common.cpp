@@ -30,11 +30,13 @@ namespace {
 constexpr char kClsidA[] = "{11111111-2222-3333-4444-555555555555}";
 constexpr char kClsidB[] = "{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}";
 constexpr char kClsidBLower[] = "{aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee}";
+constexpr char kWasapiDeviceId[] = "{0.0.0.00000000}.{8f1c2a4e-3b5d-4c7a-9e60-1a2b3c4d5e6f}";
 
 mmb::BridgeConfig SampleConfig() {
     mmb::BridgeConfig config;
     config.active_driver_clsid = kClsidA;
     config.wasapi_mode = mmb::WasapiMode::Exclusive;
+    config.wasapi_device_id = kWasapiDeviceId;
     config.settle_ms = 120;
     config.log_level = mmb::LogLevel::Debug;
     config.drivers[kClsidA] = mmb::DriverProfile{mmb::DsdMode::ForceDoP, mmb::BitOrder::MSB1, 250};
@@ -129,6 +131,7 @@ TEST_CASE("config round-trips through JSON in the documented shape", "[config]")
     CHECK(json.at("schema_version") == 1);
     CHECK(json.at("active_driver_clsid") == kClsidA);
     CHECK(json.at("wasapi_mode") == "Exclusive");
+    CHECK(json.at("wasapi_device_id") == kWasapiDeviceId);
     CHECK(json.at("settle_ms") == 120);
     CHECK(json.at("log_level") == "Debug");
     CHECK(json.at("drivers").at(kClsidA).at("dsd_mode") == "ForceDoP");
@@ -141,8 +144,8 @@ TEST_CASE("config round-trips through JSON in the documented shape", "[config]")
     for (auto it = ordered.begin(); it != ordered.end(); ++it) {
         keys.push_back(it.key());
     }
-    CHECK(keys == std::vector<std::string>{
-                      "schema_version", "active_driver_clsid", "wasapi_mode", "settle_ms", "log_level", "drivers"});
+    CHECK(keys == std::vector<std::string>{"schema_version", "active_driver_clsid", "wasapi_mode", "wasapi_device_id",
+                                           "settle_ms", "log_level", "drivers"});
 }
 
 TEST_CASE("every log level survives a config round trip", "[config]") {
@@ -161,6 +164,7 @@ TEST_CASE("a minimal config takes the documented defaults", "[config]") {
     REQUIRE(parsed.has_value());
     CHECK(parsed->active_driver_clsid.empty());
     CHECK(parsed->wasapi_mode == mmb::WasapiMode::Shared);
+    CHECK(parsed->wasapi_device_id.empty());  // the Windows default playback device
     CHECK(parsed->settle_ms == 50);
     CHECK(parsed->log_level == mmb::LogLevel::Info);
     CHECK(parsed->drivers.empty());
@@ -260,6 +264,21 @@ TEST_CASE("out-of-range and malformed config values are rejected", "[config]") {
         json["drivers"]["0"] = nlohmann::json::object();
         CHECK(RejectReason(json.dump()).find("drivers") != std::string::npos);
     }
+    SECTION("wasapi_device_id") {
+        auto json = SampleJson();
+        json["wasapi_device_id"] = 5;
+        CHECK(RejectReason(json.dump()).find("wasapi_device_id") != std::string::npos);
+        json["wasapi_device_id"] = "{0.0.0.00000000}.{x}\n";
+        CHECK(RejectReason(json.dump()).find("wasapi_device_id") != std::string::npos);
+        json["wasapi_device_id"] = std::string(201, 'a');
+        CHECK(RejectReason(json.dump()).find("wasapi_device_id") != std::string::npos);
+
+        // Empty means the Windows default device; the longest accepted ID is 200 bytes.
+        json["wasapi_device_id"] = "";
+        CHECK(mmb::ParseConfig(json.dump(), nullptr).has_value());
+        json["wasapi_device_id"] = std::string(200, 'a');
+        CHECK(mmb::ParseConfig(json.dump(), nullptr).has_value());
+    }
     SECTION("enumerations") {
         auto json = SampleJson();
         json["wasapi_mode"] = "Loopback";
@@ -300,6 +319,14 @@ TEST_CASE("ValidateConfig checks a config built in memory", "[config]") {
     config.drivers[kClsidA].silence_ms = 1001;
     CHECK_FALSE(mmb::ValidateConfig(config, &error));
     CHECK(error.find("silence_ms") != std::string::npos);
+
+    config = SampleConfig();
+    config.wasapi_device_id = "bad\tid";
+    CHECK_FALSE(mmb::ValidateConfig(config, &error));
+    CHECK(error.find("wasapi_device_id") != std::string::npos);
+    CHECK(mmb::IsValidWasapiDeviceId(""));
+    CHECK(mmb::IsValidWasapiDeviceId(kWasapiDeviceId));
+    CHECK_FALSE(mmb::IsValidWasapiDeviceId(std::string(201, 'a')));
 
     config = SampleConfig();
     config.active_driver_clsid = "3";

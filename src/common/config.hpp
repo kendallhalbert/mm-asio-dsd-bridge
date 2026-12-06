@@ -3,6 +3,7 @@
 #include "common/log_level.hpp"
 #include "common/paths.hpp"
 
+#include <cstddef>
 #include <filesystem>
 #include <map>
 #include <optional>
@@ -19,6 +20,9 @@ inline constexpr int kMaxSilenceMs = 1000;
 inline constexpr int kMaxSettleMs = 500;
 inline constexpr int kDefaultSilenceMs = 100;
 inline constexpr int kDefaultSettleMs = 50;
+// Longest accepted WASAPI endpoint ID. Real IDs are about 55 characters
+// ("{0.0.0.00000000}.{GUID}"); the limit only bounds a corrupt file.
+inline constexpr std::size_t kMaxWasapiDeviceIdBytes = 200;
 
 enum class WasapiMode { Shared, Exclusive };
 enum class DsdMode { Auto, ForceDoP };
@@ -45,6 +49,10 @@ struct BridgeConfig {
     // Upper-case CLSID string, or empty when no driver has been chosen yet.
     std::string active_driver_clsid;
     WasapiMode wasapi_mode = WasapiMode::Shared;
+    // IMMDevice endpoint ID (UTF-8) of the render device for PCM playback, or
+    // empty for the Windows default playback device. Keyed by endpoint ID,
+    // never by display name or list index.
+    std::string wasapi_device_id;
     int settle_ms = kDefaultSettleMs;
     LogLevel log_level = kDefaultLogLevel;
     // Keys are upper-case CLSID strings.
@@ -60,6 +68,10 @@ struct BridgeConfig {
 // Checks ranges and CLSID syntax. On failure returns false and, when `error`
 // is not null, names the offending field.
 bool ValidateDriverProfile(const DriverProfile& profile, std::string* error);
+
+// An empty ID (Windows default device) or printable text of at most
+// kMaxWasapiDeviceIdBytes bytes without control characters.
+bool IsValidWasapiDeviceId(std::string_view id) noexcept;
 bool ValidateConfig(const BridgeConfig& config, std::string* error);
 
 // JSON text in the documented field order. The config must be valid.

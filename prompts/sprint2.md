@@ -24,9 +24,10 @@ Follow `@docs/asio_dop_spec.md` Sections 5, 6, 7, and 8 strictly.
    - Log diagnostic milestones: track handoff timing (`POST /v1/track` vs `Open()` delta in ms), `.dsf` vs WASAPI routing decision, WASAPI teardown + `settle_ms` sleep, Winamp `Flush`/`Pause`/`Close` transitions, HTTP status errors (never logging `X-Bridge-Token`), and live DAC switch sequences.
 
 2. **Local WASAPI PCM Sink (`src/plugin/wasapi_sink.hpp/.cpp`):**
-   - Implement a lightweight, self-contained Windows WASAPI `IAudioClient` sink (`IMMDeviceEnumerator` default multimedia render endpoint) supporting `Shared` mode (with `AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM | AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY` so arbitrary sample rates/bit depths play cleanly) and `Exclusive` mode (per `config.wasapi_mode`).
+   - Implement a lightweight, self-contained Windows WASAPI `IAudioClient` sink (`IMMDeviceEnumerator`; render endpoint chosen by `config.wasapi_device_id`, the Windows default playback device when it is empty, per `docs/asio_dop_spec.md` Section 5.2) supporting `Shared` mode (with `AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM | AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY` so arbitrary sample rates/bit depths play cleanly) and `Exclusive` mode (per `config.wasapi_mode`).
    - Support `Write`, `CanWrite`, `Flush`, `Pause`, `SetVolume` (0..255 mapped to `ISimpleAudioVolume` or linear sample scaling), `SetPan`, `GetOutputTime`, `GetWrittenTime`, and `IsPlaying`.
    - Guarantee full `IAudioClient::Stop()` + `Release()` teardown when closing or transitioning to DSD.
+   - Device selection (`src/plugin/wasapi_devices.hpp/.cpp`): enumerate `DEVICE_STATE_ACTIVE` render endpoints (`id` from `IMMDevice::GetId`, friendly name from `PKEY_Device_FriendlyName`, `is_default`), and resolve `wasapi_device_id` on every PCM `Open()`. A stored ID that is not present falls back to the Windows default device for that track, logs `Warn` naming the stored ID, and leaves the stored ID unchanged. Keep the ID-to-device decision (`ChooseDevice(stored_id, available_devices)`) a pure function so it is unit-tested without audio hardware.
 
 3. **DSD Host Controller & Same-DAC Contention Guard (`src/plugin/dsd_host_controller.hpp/.cpp`):**
    - Manage the per-PID Windows Named Pipe (`\\.\pipe\mm_asio_dsd_bridge_<pid>`) and child process handle (`CreateProcessW` with `CREATE_NO_WINDOW`).
@@ -44,8 +45,9 @@ Follow `@docs/asio_dop_spec.md` Sections 5, 6, 7, and 8 strictly.
    - Enforce `X-Bridge-Token` header on all endpoints (`401` on mismatch) and handle `OPTIONS` CORS preflight cleanly for MediaMonkey's Chromium engine. Never log the token value.
    - Implement all endpoints per `docs/asio_dop_spec.md` Section 6.2:
      - `POST /v1/track` (`path` plus optional `next_path`)
-     - `GET /v1/state` (including `log_level`, `addon_connected`, and `route_source`)
-     - `POST /v1/driver`
+      - `GET /v1/state` (including `log_level`, `addon_connected`, `route_source`, `wasapi_device_id`, `wasapi_devices` and `wasapi_device_available`)
+      - `POST /v1/driver`
+      - `POST /v1/wasapi-device` (`{"id":"..."}`; `""` = Windows default; `400` for an invalid ID; saved to `asio-bridge.json`, effective at the next PCM `Open()`)
      - `POST /v1/control-panel`
      - `POST /v1/log` (writes JS addon diagnostic messages to `plugin.log` with `[addon]` component tag after redacting any accidental token substring)
      - `POST /v1/open-logs` (ensures logs folder exists and opens `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\` via `ShellExecuteW`)
@@ -58,7 +60,8 @@ Follow `@docs/asio_dop_spec.md` Sections 5, 6, 7, and 8 strictly.
        - Bit Order (`Auto`, `LSB1`, `MSB1`)
        - Relay-Pop Silence Lead-In (`0..1000` ms)
      - Non-DSF Fallback & Diagnostics controls:
-       - WASAPI Mode (`Shared`, `Exclusive`)
+        - PCM Output Device dropdown: `Windows default device` first, then each active render endpoint by friendly name (`(Windows default)` appended to the current default). If the stored ID is not among them, add a disabled-looking entry `Unavailable device (using Windows default)` that stays selected, so opening and cancelling the dialog never discards the stored choice.
+        - WASAPI Mode (`Shared`, `Exclusive`)
        - Same-DAC Transition Settle Delay (`0..500` ms)
        - **Log Level** dropdown (`Error`, `Warn`, `Info`, `Debug`, `Trace` — notes that `Debug`/`Trace` mirrors to DebugView)
        - Read-only addon status line: `Addon: connected` or `Addon: not connected (.dsf routing disabled)`, from `addon_connected`.
@@ -66,7 +69,8 @@ Follow `@docs/asio_dop_spec.md` Sections 5, 6, 7, and 8 strictly.
 
 6. **Automated Tests (`tests/test_plugin_x86.cpp`):**
    - Verify `out_asio_bridge.dll` loads via `LoadLibraryW` in an x86 test harness, exports `winampGetOutModule`, returns `OUT_VER`, starts the loopback HTTP server, rejects unauthenticated requests with `401`, accepts `POST /v1/track`, `GET /v1/state`, and `POST /v1/log` with valid token, writes expected entries to `plugin.log`, and confirms the bearer token never appears in `plugin.log`.
-   - `TrackRouter` sequences with a fake clock (`tests/test_track_router.cpp`): notification before `Open()`; notification inside the wait; timeout after a drained session routed by `next_path`; timeout after a drained session routed by the repeated `path` when `next_path` is absent; timeout after a session closed early (or the first `Open()`) routed by `path`, not `next_path`; no wait and PCM when the addon never connected; duplicate `play` notification absorbed; late notification that confirms a prediction; late notification that corrects PCM -> DSD and DSD -> PCM; a different path within `kLateCorrectionMs` of a `"notified"` `Open()` corrects that route too; a contradicting notification after `kLateCorrectionMs` held for the next `Open()` without interrupting the session; and `.DSF` matched case-insensitively.
+    - `tests/test_wasapi_devices.cpp`: `ChooseDevice` returns the stored device when present, the default when the ID is empty, and the default with a `fell_back` flag when the stored ID is absent; it never alters the stored ID. Add `POST /v1/wasapi-device` to the HTTP checks above: valid ID saved and reflected in `GET /v1/state`, `""` accepted, control-character or over-long ID rejected with `400`, missing token `401`.
+    - `TrackRouter` sequences with a fake clock (`tests/test_track_router.cpp`): notification before `Open()`; notification inside the wait; timeout after a drained session routed by `next_path`; timeout after a drained session routed by the repeated `path` when `next_path` is absent; timeout after a session closed early (or the first `Open()`) routed by `path`, not `next_path`; no wait and PCM when the addon never connected; duplicate `play` notification absorbed; late notification that confirms a prediction; late notification that corrects PCM -> DSD and DSD -> PCM; a different path within `kLateCorrectionMs` of a `"notified"` `Open()` corrects that route too; a contradicting notification after `kLateCorrectionMs` held for the next `Open()` without interrupting the session; and `.DSF` matched case-insensitively.
 
 ### Verification Gate
 **Dev gate (dev machine):**

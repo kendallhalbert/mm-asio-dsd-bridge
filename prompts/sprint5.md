@@ -43,7 +43,7 @@ Implement Sprint 5 (`installer/`): UX Surface #3—a production **WiX Toolset v5
      3. Target ASIO Driver (enumerated dropdown + **Test / Probe** button + live status box)
      4. DSD Transport Profile (`Auto` vs `ForceDoP`, `Auto`/`LSB1`/`MSB1`, `SILENCE_MS` default `100`)
      5. Non-DSF Fallback (`WASAPI_MODE`: `Shared` default vs `Exclusive`, `SETTLE_MS` default `50`)
-     6. Post-Install Summary (reminding the user to select **ASIO DSD Bridge** in Output Plug-ins, disable **Crossfade** and **Remove Silence**, and noting that logs live under `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\`).
+     6. Post-Install Summary (reminding the user to select **ASIO DSD Bridge** in Output Plug-ins, disable **Crossfade** and **Remove Silence**, and noting that logs live under `%LOCALAPPDATA%\mm-asio-dsd-bridge\logs\`, and that PCM plays on the Windows default playback device until **PCM Output Device** is set in the plug-in's Configure dialog or the toolbar menu; the wizard does not enumerate playback devices, so `wasapi_device_id` stays empty after install).
    - **Maintenance / Uninstall Dialog:** Include an unchecked-by-default checkbox for *"Also remove saved ASIO driver profiles (`asio-bridge.json`)"* bound to `DELETE_CONFIG_ON_UNINSTALL`.
 
 3. **Automated Installer, Upgrade & Clean Uninstall Verification (`tests/installer/verify_msi.ps1`):**

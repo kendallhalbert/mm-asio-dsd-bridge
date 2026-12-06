@@ -15,7 +15,8 @@ Follow `@docs/asio_dop_spec.md` Sections 6.2 and 8 for loopback HTTP authenticat
      - `notifyTrack(path, nextPath)` -> `POST /v1/track` (`next_path` omitted when `nextPath` is empty)
      - `getState()` -> `GET /v1/state`
      - `setDriver(clsid)` -> `POST /v1/driver`
-     - `openControlPanel()` -> `POST /v1/control-panel`
+      - `setWasapiDevice(id)` -> `POST /v1/wasapi-device` (`""` = Windows default)
+      - `openControlPanel()` -> `POST /v1/control-panel`
      - `log(level, msg)` -> `POST /v1/log` (fire-and-forget; never throws; never includes token)
      - `openLogsFolder()` -> `POST /v1/open-logs`
    - Never throw unhandled promise rejections if the output plugin is not currently selected in MediaMonkey—degrade quietly to `"Bridge Inactive"` in the toolbar menu.
@@ -31,8 +32,10 @@ Follow `@docs/asio_dop_spec.md` Sections 6.2 and 8 for loopback HTTP authenticat
      - Non-clickable status header showing the `/v1/state` status string verbatim: e.g., `Status: DSD64 Native (LSB1)`, `Status: WASAPI PCM`, `Status: WASAPI PCM (track path unknown)` or `Status: Idle`.
      - Separator.
      - One menu item per discovered ASIO driver (`<Description>`), with `checked: true` on the currently active `CLSID`. Clicking another driver calls `setDriver(clsid)` (triggering live crash-safe respawn if a `.dsf` is currently playing) and shows a brief non-intrusive toast/status notification.
-     - Separator.
-     - `Open ASIO Control Panel...` -> calls `openControlPanel()`.
+      - Separator.
+      - `PCM Output Device` submenu: `Windows default device`, then one item per `wasapi_devices` entry (friendly name, `(Windows default)` appended where `is_default`), `checked: true` on the entry matching `wasapi_device_id` (on `Windows default device` when it is empty). When `wasapi_device_available` is false, add a checked, non-clickable `Unavailable device (using Windows default)` item. Clicking an item calls `setWasapiDevice(id)` and shows a toast saying the change applies from the next track.
+      - Separator.
+      - `Open ASIO Control Panel...` -> calls `openControlPanel()`.
      - `Open Logs Folder...` -> calls `openLogsFolder()`.
      - `Refresh Drivers` -> re-queries `/v1/state`.
 
