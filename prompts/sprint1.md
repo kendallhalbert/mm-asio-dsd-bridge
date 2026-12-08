@@ -52,3 +52,5 @@ Follow `@docs/asio_dop_spec.md` Sections 2, 3, 4, 6.1, and 8 strictly.
 
 **Field gate (test computer):**
 - Add both host executables to the field kit manifest. Provide exact CLI commands to run `asio-bridge-host64.exe --list-drivers` and `asio-bridge-host64.exe --probe <CLSID>` against the real installed USB DAC drivers, and save each JSON report to `docs/field_results/`.
+
+**Result (2026-12-07):** recorded in `docs/field_results/sprint1_host_probe.md`. The iFi USB Audio Device reports native DSD `DSDInt8MSB1` at DSD64 through DSD512, and DoP `Int32LSB` through DSD256.

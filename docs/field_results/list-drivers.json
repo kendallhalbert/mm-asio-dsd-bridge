@@ -1,0 +1,37 @@
+[
+  {
+    "clsid": "{232685C6-6548-49D8-846D-4141A3EF7560}",
+    "description": "ASIO4ALL v2",
+    "has_x64": true,
+    "has_x86": true,
+    "host_bitness": 64
+  },
+  {
+    "clsid": "{6B3BA606-8664-4426-8994-0F1E6FE6199F}",
+    "description": "FiiO ASIO Driver",
+    "has_x64": true,
+    "has_x86": true,
+    "host_bitness": 64
+  },
+  {
+    "clsid": "{FBD8E51C-6638-4867-A3C9-D0C099CC51E0}",
+    "description": "JRiver Media Center 36",
+    "has_x64": true,
+    "has_x86": false,
+    "host_bitness": 64
+  },
+  {
+    "clsid": "{A80362FF-CE76-4DD9-874A-704C57BF0D6A}",
+    "description": "Realtek ASIO",
+    "has_x64": true,
+    "has_x86": true,
+    "host_bitness": 64
+  },
+  {
+    "clsid": "{426061F8-AE6F-457B-9CEB-DF937A008053}",
+    "description": "iFi USB Audio Device",
+    "has_x64": true,
+    "has_x86": true,
+    "host_bitness": 64
+  }
+]

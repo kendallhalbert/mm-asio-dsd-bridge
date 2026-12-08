@@ -16,4 +16,4 @@ All four exited with code 0. The probes report `native_dsd.supported: false`
 and DoP accepted at the DSD64 carrier rate (176.4 kHz) only. No stream was
 started and no buffers were created.
 
-Results from real DACs belong in `docs/field_results/`.
+Results from the test computer's iFi DAC are in `docs/field_results/sprint1_host_probe.md`.

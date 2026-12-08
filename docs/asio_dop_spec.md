@@ -354,3 +354,7 @@ Section 5 depends on MediaMonkey behaviour that is not documented. The Sprint 0 
 **Result (2026-12-05):** answered in `docs/mm_host_behavior.md` from `docs/field_results/probe_merged.log`. MediaMonkey closed and reopened the output at all 18 boundaries observed, so Section 5.1 stands, with the prediction and late-correction rules adjusted to the measurements.
 
 **Decision:** if answer 1 shows the output staying open across a boundary where either track is a `.dsf`, Section 5 routing is not sufficient. Stop and revise the design before Sprint 2; the preferred direction is a host-side `enqueue` command for DSF -> DSF and an addon-forced stop/play for mixed boundaries. Otherwise Section 5.1 stands, and answers 2 and 5 set `kHandoffWaitMs`, `kLateCorrectionMs`, and whether prediction is kept.
+
+### 9.2 Sprint 1 Host Probe
+
+**Result (2026-12-07):** recorded in `docs/field_results/sprint1_host_probe.md` from `list-drivers.json` and `probe-ifi.json`. The iFi USB Audio Device (`{426061F8-AE6F-457B-9CEB-DF937A008053}`) is online. Native DSD is `DSDInt8MSB1` at DSD64 through DSD512, so `Auto` plays it natively and bit-reverses a `bits_per_sample == 1` file. DoP (`Int32LSB`) is accepted through DSD256; the DSD512 carrier (1,411,200 Hz) is refused, so `ForceDoP` cannot play DSD512 on this DAC. Every installed driver prefers the 64-bit host. The FiiO ASIO driver is installed and was not probed.

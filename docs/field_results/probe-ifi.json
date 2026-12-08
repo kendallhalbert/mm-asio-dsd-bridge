@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "online": true,
+  "error": "",
+  "clsid": "{426061F8-AE6F-457B-9CEB-DF937A008053}",
+  "driver": {
+    "name": "iFi USB Audio Device",
+    "version": 1337
+  },
+  "input_channels": 0,
+  "output_channels": 2,
+  "buffer": {
+    "min": 32,
+    "max": 8192,
+    "preferred": 2048,
+    "granularity": -1
+  },
+  "pcm_sample_type": "Int32LSB",
+  "native_dsd": {
+    "supported": true,
+    "sample_type": "DSDInt8MSB1"
+  },
+  "rates": {
+    "DSD64": {
+      "dsd_hz": 2822400,
+      "dop_carrier_hz": 176400,
+      "native": true,
+      "dop": true
+    },
+    "DSD128": {
+      "dsd_hz": 5644800,
+      "dop_carrier_hz": 352800,
+      "native": true,
+      "dop": true
+    },
+    "DSD256": {
+      "dsd_hz": 11289600,
+      "dop_carrier_hz": 705600,
+      "native": true,
+      "dop": true
+    },
+    "DSD512": {
+      "dsd_hz": 22579200,
+      "dop_carrier_hz": 1411200,
+      "native": true,
+      "dop": false
+    }
+  }
+}
