@@ -51,3 +51,5 @@ Follow `@docs/asio_dop_spec.md` Sections 6.2 and 8 for loopback HTTP authenticat
 
 **Field gate (test computer):**
 - Verify zero console errors when loading `mmAsioDsdBridge` in MediaMonkey 2024, and that `plugin.log` shows `[addon]` lines and a `"notified"` route for a played track. Also record, from `plugin.log`, whether `play` reaches the addon while the real `Open()` is still blocked in its handoff wait (the probe's `Open()` returned at once, so this is unmeasured), and the notification-to-`Open()` deltas for a same-track restart. Record the result in `docs/field_results/`.
+
+**Result (2026-12-07):** dev gate passed. `addon/package_mmip.ps1` writes `out/mmAsioDsdBridge.mmip`, and `tests/addon/verify_addon.ps1` exits 0 (manifest, `node --check`, archive layout, and the mock loopback contract). The field gate has not been run.

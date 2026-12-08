@@ -1,0 +1,10 @@
+{
+    "title": "ASIO DSD Bridge",
+    "id": "mmAsioDsdBridge",
+    "version": "1.0.0",
+    "type": "general",
+    "author": "mm-asio-dsd-bridge",
+    "description": "Tells the ASIO DSD Bridge output plugin which track is playing, and switches the ASIO driver and PCM device from the toolbar.",
+    "minAppVersion": "5.0.0",
+    "icon": "icon.svg"
+}

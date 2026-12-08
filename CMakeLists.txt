@@ -249,12 +249,21 @@ if(BUILD_TESTING)
   # The addon runs inside MediaMonkey. Its logic is exercised here against a
   # stand-in for the MediaMonkey API, which needs Node.js on the build machine.
   find_program(MMB_NODE NAMES node)
+  add_test(NAME mm_asio_addon_package
+    COMMAND "${MMB_POWERSHELL}" ${MMB_POWERSHELL_ARGS}
+      -File "${CMAKE_CURRENT_SOURCE_DIR}/addon/package_mmip.ps1"
+  )
+
   if(MMB_NODE)
     add_test(NAME mm_probe_addon_script
       COMMAND "${MMB_NODE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_mm_probe_addon.js"
     )
+    add_test(NAME mm_asio_addon_verify
+      COMMAND "${MMB_POWERSHELL}" ${MMB_POWERSHELL_ARGS}
+        -File "${CMAKE_CURRENT_SOURCE_DIR}/tests/addon/verify_addon.ps1"
+    )
   else()
-    message(WARNING "Node.js not found: the mmProbe addon test (tests/test_mm_probe_addon.js) is not registered.")
+    message(WARNING "Node.js not found: the mmProbe addon test and the ASIO addon verify script are not registered.")
   endif()
 
   if(TARGET out_mm_probe)
