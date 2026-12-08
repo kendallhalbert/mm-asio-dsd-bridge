@@ -42,3 +42,5 @@ Implement Sprint 4 (`tests/qualify/`): an automated integration test harness and
 
 **Field gate (test computer):**
 - Provide exact commands to unpack the field kit and run `verify_bridge.ps1` against the installed USB DACs, then work through `QUALIFICATION_CHECKLIST.md` in MediaMonkey 2024.2.2.3223. Commit the results folder and the completed checklist under `docs/field_results/`.
+
+**Result (2026-12-08):** dev gate passed. `winamp_host_harness.exe` builds in `x86-release`. `ctest --preset x86-release` is 155/155 and `ctest --preset x64-release` is 147/147. `make_field_kit.ps1` wrote `out/field-kit/mm-asio-dsd-bridge-field-kit.zip` with the harness, both hosts, the plugin, the addon, `verify_bridge.ps1`, the checklist, and `make_synthetic_dsf.ps1`. The harness and `verify_bridge.ps1` were not run on this machine. The field gate has not been run.

@@ -708,14 +708,18 @@ void HandleDriver(Bridge::State& state, std::unique_lock<std::mutex>& lock, cons
     }
     const bool changed = !mmb::EqualsIgnoreCaseAscii(state.config.active_driver_clsid, next.active_driver_clsid);
     state.config = std::move(next);
-    if (changed && state.open && state.dsd) {
-        Note(state, LogLevel::Info, "plugin", "switching the ASIO driver to " + state.config.active_driver_clsid);
+    // A repeated POST of the current CLSID is the single-DAC respawn. The
+    // position is taken first: Stop clears the host clock.
+    if (state.open && state.dsd) {
+        Note(state, LogLevel::Info, "plugin",
+             (changed ? "switching the ASIO driver to " : "reopening the ASIO driver ") + state.config.active_driver_clsid);
         const std::string path = state.router.session_path();
+        const std::int64_t position = HeardMs(state);
         lock.unlock();
         state.host.Stop();
         lock.lock();
         if (state.open && state.router.route_mode() == RouteMode::Dsd) {
-            StartHost(state, lock, path, HeardMs(state), state.epoch);
+            StartHost(state, lock, path, position, state.epoch);
         }
     }
     Ok(response);
@@ -1159,6 +1163,8 @@ bool Bridge::SaveSettings(const BridgeConfig& next, std::string* error) {
     if (driver_changed && mine.open && mine.dsd) {
         Note(mine, LogLevel::Info, "plugin", "switching the ASIO driver to " + mine.config.active_driver_clsid);
         const std::string path = mine.router.session_path();
+        // Read the clock before Stop. Afterwards the host view is gone and
+        // HeardMs falls back to the seek floor, which is 0 until the first Flush.
         const std::int64_t position = HeardMs(mine);
         lock.unlock();
         mine.host.Stop();

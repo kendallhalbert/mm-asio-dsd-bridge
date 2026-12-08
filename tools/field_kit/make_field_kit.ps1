@@ -252,6 +252,7 @@ $kitText.Add(('commit    : {0}{1}' -f $commit, $dirty))
 $kitText.Add('')
 $kitText.Add('Start with probe/README.md (the MediaMonkey behaviour probe).')
 $kitText.Add('The ASIO host check is described in host/README.md.')
+$kitText.Add('Qualification is qualify/QUALIFICATION_CHECKLIST.md. Run qualify/verify_bridge.ps1 before that checklist.')
 $kitText.Add('')
 $kitText.Add('SHA-256                                                           bytes  file')
 foreach ($item in $entries) {
@@ -302,8 +303,9 @@ try {
             $inner = New-Object System.IO.Compression.ZipArchive($buffer, [System.IO.Compression.ZipArchiveMode]::Read)
             try {
                 $innerNames = @($inner.Entries | ForEach-Object { $_.FullName })
-                if (-not ($innerNames -contains 'info.json') -or @($innerNames | Where-Object { $_ -match '[\\/]' }).Count -gt 0) {
-                    throw "Zip verification failed: $($item.Name) must hold info.json and its other files at the root."
+                $nested = @($innerNames | Where-Object { $_ -match '[\\/]' -and $_ -notlike 'skin/icon/*' })
+                if (-not ($innerNames -contains 'info.json') -or $nested.Count -gt 0) {
+                    throw "Zip verification failed: $($item.Name) must hold info.json at the root. Only skin/icon entries may be nested."
                 }
             }
             finally {

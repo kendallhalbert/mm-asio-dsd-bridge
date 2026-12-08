@@ -108,7 +108,22 @@ try {
         $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
         try {
             $names = @($archive.Entries | ForEach-Object { $_.FullName } | Sort-Object)
-            $expected = @('KIT.txt', 'host/README.md', 'host/asio-bridge-host32.exe', 'host/asio-bridge-host64.exe', 'probe/README.md', 'probe/merge_probe_logs.ps1', 'probe/mmProbe.mmip', 'probe/out_mm_probe.dll' | Sort-Object)
+            $expected = @(
+                'KIT.txt',
+                'addon/mmAsioDsdBridge.mmip',
+                'host/README.md',
+                'host/asio-bridge-host32.exe',
+                'host/asio-bridge-host64.exe',
+                'probe/README.md',
+                'probe/merge_probe_logs.ps1',
+                'probe/mmProbe.mmip',
+                'probe/out_mm_probe.dll',
+                'qualify/QUALIFICATION_CHECKLIST.md',
+                'qualify/make_synthetic_dsf.ps1',
+                'qualify/out_asio_bridge.dll',
+                'qualify/verify_bridge.ps1',
+                'qualify/winamp_host_harness.exe'
+            ) | Sort-Object
             Check (($names -join '|') -ceq ($expected -join '|')) ("the zip holds exactly the listed files (found: " + ($names -join ', ') + ")")
             Check (@($names | Where-Object { $_.Contains('\') }).Count -eq 0) 'entry names use forward slashes'
 
@@ -120,6 +135,11 @@ try {
                 'host/asio-bridge-host64.exe' = Join-Path $X64BuildDir 'asio-bridge-host64.exe'
                 'host/asio-bridge-host32.exe' = Join-Path $X86BuildDir 'asio-bridge-host32.exe'
                 'host/README.md'             = Join-Path $RepoRoot 'tools\field_kit\host_README.md'
+                'qualify/out_asio_bridge.dll' = Join-Path $X86BuildDir 'out_asio_bridge.dll'
+                'qualify/winamp_host_harness.exe' = Join-Path $X86BuildDir 'winamp_host_harness.exe'
+                'qualify/verify_bridge.ps1'  = Join-Path $RepoRoot 'tests\qualify\verify_bridge.ps1'
+                'qualify/QUALIFICATION_CHECKLIST.md' = Join-Path $RepoRoot 'tests\qualify\QUALIFICATION_CHECKLIST.md'
+                'qualify/make_synthetic_dsf.ps1' = Join-Path $RepoRoot 'tests\qualify\make_synthetic_dsf.ps1'
             }
             foreach ($name in $sources.Keys) {
                 $packed = Read-Entry -Archive $archive -Name $name
@@ -142,6 +162,25 @@ try {
                     }
                     $info = [System.Text.Encoding]::UTF8.GetString((Read-Entry -Archive $inner -Name 'info.json')) | ConvertFrom-Json
                     Check ($info.id -eq 'mmProbe' -and $info.type -eq 'general' -and $info.version -match '^\d+\.\d+\.\d+$') 'info.json carries id, type and version'
+                }
+                finally {
+                    $inner.Dispose()
+                }
+            }
+
+            $bridge = Read-Entry -Archive $archive -Name 'addon/mmAsioDsdBridge.mmip'
+            Check ($null -ne $bridge) 'the ASIO addon package is present'
+            if ($null -ne $bridge) {
+                $inner = New-Object System.IO.Compression.ZipArchive((New-Object System.IO.MemoryStream(, $bridge)), [System.IO.Compression.ZipArchiveMode]::Read)
+                try {
+                    $innerNames = @($inner.Entries | ForEach-Object { $_.FullName } | Sort-Object)
+                    $bridgeExpected = @('actions_add.js', 'bridgeClient.js', 'icon.svg', 'info.json', 'init.js', 'skin/icon/asioDsdBridge.svg')
+                    Check (($innerNames -join '|') -ceq ($bridgeExpected -join '|')) ("the bridge .mmip holds its files (found: " + ($innerNames -join ', ') + ")")
+                    $info = [System.Text.Encoding]::UTF8.GetString((Read-Entry -Archive $inner -Name 'info.json')) | ConvertFrom-Json
+                    Check ($info.id -eq 'mmAsioDsdBridge' -and $info.icon -eq 'icon.svg') 'the bridge info.json names the addon and its list icon'
+                    $packedIcon = Read-Entry -Archive $inner -Name 'skin/icon/asioDsdBridge.svg'
+                    $sourceIcon = [System.IO.File]::ReadAllBytes((Join-Path $RepoRoot 'addon\mmAsioDsdBridge\skin\icon\asioDsdBridge.svg'))
+                    Check (($null -ne $packedIcon) -and ((Get-Sha256 -Bytes $packedIcon) -eq (Get-Sha256 -Bytes $sourceIcon))) 'the toolbar icon in the .mmip matches its source'
                 }
                 finally {
                     $inner.Dispose()

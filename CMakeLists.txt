@@ -164,6 +164,13 @@ if(MMB_ARCH STREQUAL "x86")
       uuid
   )
   set_target_properties(out_asio_bridge PROPERTIES OUTPUT_NAME out_asio_bridge PREFIX "")
+
+  # Qualification harness. It opens a real WASAPI stream and starts the ASIO
+  # host, so it is built here and run only on the test computer.
+  add_executable(winamp_host_harness tests/qualify/winamp_host_harness.cpp)
+  target_include_directories(winamp_host_harness PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+  target_link_libraries(winamp_host_harness PRIVATE nlohmann_json::nlohmann_json winhttp shell32 ole32)
+  add_dependencies(winamp_host_harness out_asio_bridge)
 endif()
 
 # ---------------------------------------------------------------------------

@@ -7,7 +7,7 @@
     # preset. Destination paths are relative to the root of the zip and use
     # forward slashes.
     #
-    # Later sprints extend these lists (plug-in, addon, field scripts).
+    # Qualification files are added beside the probe and the host.
 
     ZipName  = 'mm-asio-dsd-bridge-field-kit.zip'
 
@@ -17,6 +17,14 @@
             Destination = 'probe/mmProbe.mmip'
             SourceDir   = 'tools/mm_probe/mmProbe'
             Files       = @('info.json', 'init.js')
+        }
+        @{
+            Destination = 'addon/mmAsioDsdBridge.mmip'
+            SourceDir   = 'addon/mmAsioDsdBridge'
+            Files       = @(
+                'info.json', 'icon.svg', 'bridgeClient.js', 'init.js', 'actions_add.js',
+                'skin/icon/asioDsdBridge.svg'
+            )
         }
     )
 
@@ -29,5 +37,10 @@
         @{ Source = '{x64-release}/asio-bridge-host64.exe'; Destination = 'host/asio-bridge-host64.exe'; Machine = 'x64' }
         @{ Source = '{x86-release}/asio-bridge-host32.exe'; Destination = 'host/asio-bridge-host32.exe'; Machine = 'x86' }
         @{ Source = 'tools/field_kit/host_README.md'; Destination = 'host/README.md' }
+        @{ Source = '{x86-release}/out_asio_bridge.dll'; Destination = 'qualify/out_asio_bridge.dll'; Machine = 'x86' }
+        @{ Source = '{x86-release}/winamp_host_harness.exe'; Destination = 'qualify/winamp_host_harness.exe'; Machine = 'x86' }
+        @{ Source = 'tests/qualify/verify_bridge.ps1'; Destination = 'qualify/verify_bridge.ps1' }
+        @{ Source = 'tests/qualify/QUALIFICATION_CHECKLIST.md'; Destination = 'qualify/QUALIFICATION_CHECKLIST.md' }
+        @{ Source = 'tests/qualify/make_synthetic_dsf.ps1'; Destination = 'qualify/make_synthetic_dsf.ps1' }
     )
 }
