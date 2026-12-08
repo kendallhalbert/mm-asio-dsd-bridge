@@ -30,10 +30,13 @@ Check ([string]::IsNullOrWhiteSpace([string]$info.description) -eq $false) 'desc
 Check ($info.minAppVersion -eq '5.0.0') 'minAppVersion'
 Check ($info.icon -eq 'icon.svg') 'icon field'
 
-$iconPath = Join-Path $addonDir 'icon.svg'
-$icon = Get-Content -LiteralPath $iconPath -Raw -Encoding utf8
-Check ($icon.Contains('currentColor')) 'icon uses currentColor'
-Check ($icon -notmatch '#[0-9A-Fa-f]{3,8}') 'icon has no hardcoded color'
+foreach ($iconPath in @(
+        (Join-Path $addonDir 'icon.svg'),
+        (Join-Path $addonDir 'skin\icon\asioDsdBridge.svg'))) {
+    $icon = Get-Content -LiteralPath $iconPath -Raw -Encoding utf8
+    Check ($icon.Contains('currentColor')) "icon uses currentColor ($([IO.Path]::GetFileName($iconPath)))"
+    Check ($icon -notmatch '#[0-9A-Fa-f]{3,8}') "icon has no hardcoded color ($([IO.Path]::GetFileName($iconPath)))"
+}
 
 $node = Get-Command node -ErrorAction SilentlyContinue
 Check ($null -ne $node) 'node is installed'
@@ -51,13 +54,13 @@ Check (Test-Path -LiteralPath $mmip) 'mmip exists'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [System.IO.Compression.ZipFile]::OpenRead($mmip)
 try {
-    $names = @($archive.Entries | ForEach-Object { $_.FullName })
+    $names = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
     Check ($names -contains 'info.json') 'info.json is at the archive root'
-    foreach ($required in @('info.json', 'icon.svg', 'bridgeClient.js', 'init.js', 'actions_add.js')) {
+    foreach ($required in @('info.json', 'icon.svg', 'bridgeClient.js', 'init.js', 'actions_add.js', 'skin/icon/asioDsdBridge.svg')) {
         Check ($names -contains $required) "archive contains $required"
     }
-    $nested = @($names | Where-Object { $_ -match '[\\/]' })
-    Check ($nested.Count -eq 0) 'archive entries have no directories'
+    $unexpected = @($names | Where-Object { $_ -match '[\\/]' -and $_ -notlike 'skin/icon/*' })
+    Check ($unexpected.Count -eq 0) 'the only nested archive entries are toolbar icons'
 }
 finally {
     $archive.Dispose()

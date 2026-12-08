@@ -13,16 +13,19 @@
         listReordered: true
     };
 
-    function loadClient() {
+    // localRequirejs resolves against whichever script MediaMonkey loaded last.
+    // Called from a playback callback, that is some other addon, and the miss
+    // raises a dialog before the exception can be caught. Load once, now,
+    // while this file is the current script.
+    if (!(typeof window !== 'undefined' && window.mmAsioBridge && window.mmAsioBridge.client)) {
         if (typeof localRequirejs === 'function') {
             try {
                 localRequirejs('bridgeClient');
-            } catch (ignored) { /* already loaded, or the file is beside init.js */ }
+            } catch (ignored) { /* bridgeClient.js sits beside init.js */ }
         }
     }
 
     function client() {
-        loadClient();
         var bridge = (typeof window !== 'undefined') ? window.mmAsioBridge : null;
         return (bridge && bridge.client) ? bridge.client : null;
     }
@@ -80,7 +83,6 @@
         notifyCurrent(bridge);
     }
 
-    loadClient();
     try {
         if (typeof window !== 'undefined' && typeof window.whenReady === 'function') {
             window.whenReady(start);

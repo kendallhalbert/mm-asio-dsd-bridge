@@ -188,6 +188,36 @@ async function main() {
     assert.strictEqual(toolButtons[0].parent, 'righttoolbuttons');
     assert.strictEqual(toolButtons[0].actionName, 'asioDsdBridgeSwitcher');
 
+    const lateWindow = {};
+    const lateButtons = [];
+    const lateReady = [];
+    let parentExists = false;
+    const lateContext = vm.createContext({
+        window: lateWindow,
+        actions: {},
+        qid(id) {
+            return id === 'righttoolbuttons' && parentExists ? { id } : null;
+        },
+        uitools: {
+            addToolButton(parent) {
+                lateButtons.push(parent);
+            },
+        },
+        setTimeout(fn) {
+            lateReady.push(fn);
+        },
+        console,
+        Promise,
+    });
+    lateContext.window = lateWindow;
+    lateContext.window.whenReady = (callback) => lateReady.push(callback);
+    load(lateContext, 'actions_add.js');
+    assert.strictEqual(lateButtons.length, 0, 'addToolButton waits until righttoolbuttons exists');
+    parentExists = true;
+    assert.ok(lateReady.length >= 1);
+    lateReady[0]();
+    assert.deepStrictEqual(lateButtons, ['righttoolbuttons']);
+
     const inactive = menuWindow.mmAsioBridge.buildSwitcherMenu(null, {});
     assert.strictEqual(inactive[0].action.title, 'Bridge Inactive');
     assert.strictEqual(inactive[0].action.disabled, true);
@@ -256,6 +286,7 @@ async function main() {
     const ready = [];
     const listeners = {};
     const playerWindow = {};
+    let requireCalls = 0;
     const playerContext = vm.createContext({
         window: playerWindow,
         app: {
@@ -270,7 +301,9 @@ async function main() {
             filesystem,
         },
         fetch,
-        localRequirejs() {},
+        localRequirejs() {
+            requireCalls += 1;
+        },
         console,
         Promise,
     });
@@ -307,6 +340,7 @@ async function main() {
     await settle(() => requests.length);
     const trackPosts = requests.filter((call) => call.url === '/v1/track');
     assert.ok(trackPosts.length >= afterStartup + 3);
+    assert.strictEqual(requireCalls, 0, 'playback does not call localRequirejs');
 
     await new Promise((resolve) => server.close(resolve));
     client.log('Info', 'plugin is gone');

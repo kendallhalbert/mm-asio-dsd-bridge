@@ -8,16 +8,7 @@
 (function () {
     'use strict';
 
-    function loadClient() {
-        if (typeof localRequirejs === 'function') {
-            try {
-                localRequirejs('bridgeClient');
-            } catch (ignored) { /* init.js already loaded it */ }
-        }
-    }
-
     function bridgeClient() {
-        loadClient();
         var bridge = (typeof window !== 'undefined') ? window.mmAsioBridge : null;
         return (bridge && bridge.client) ? bridge.client : null;
     }
@@ -172,7 +163,6 @@
         });
     }
 
-    loadClient();
     if (typeof window !== 'undefined') {
         window.mmAsioBridge = window.mmAsioBridge || {};
         window.mmAsioBridge.buildSwitcherMenu = buildSwitcherMenu;
@@ -198,13 +188,43 @@
         };
     }
 
+    // actions_add.js runs while actions.js is still loading, before the main
+    // window layout exists. addToolButton asserts through window.myAlert when
+    // its parent is missing, so the call has to wait until the control is there.
+    function toolbarParentPresent() {
+        var lookup = null;
+        try {
+            if (typeof qid === 'function') {
+                lookup = qid;
+            } else if (typeof window !== 'undefined' && typeof window.qid === 'function') {
+                lookup = window.qid;
+            }
+        } catch (ignored) { /* the verifier has no MediaMonkey layout */ }
+        if (lookup) {
+            try {
+                return !!lookup('righttoolbuttons');
+            } catch (ignored) {
+                return false;
+            }
+        }
+        try {
+            if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+                return !!document.querySelector('[data-id="righttoolbuttons"]');
+            }
+        } catch (ignored) { /* no document in this host */ }
+        return true;
+    }
+
     function installToolbarButton() {
         try {
             if (typeof uitools === 'undefined' || typeof uitools.addToolButton !== 'function') {
-                return;
+                return false;
             }
             if (typeof window !== 'undefined' && window.__mmAsioBridgeButton) {
-                return;
+                return true;
+            }
+            if (!toolbarParentPresent()) {
+                return false;
             }
             var button = uitools.addToolButton('righttoolbuttons', 'asioDsdBridge', function () {
                 if (hostActions && hostActions.asioDsdBridgeSwitcher) {
@@ -214,13 +234,36 @@
             if (typeof window !== 'undefined') {
                 window.__mmAsioBridgeButton = button || true;
             }
-        } catch (ignored) { /* the toolbar is not built yet; whenReady retries */ }
+            return true;
+        } catch (ignored) {
+            if (typeof window !== 'undefined') {
+                window.__mmAsioBridgeButton = true;
+            }
+            return false;
+        }
     }
 
-    installToolbarButton();
-    try {
-        if (typeof window !== 'undefined' && typeof window.whenReady === 'function') {
-            window.whenReady(installToolbarButton);
+    var toolbarTries = 0;
+
+    function scheduleToolbarButton() {
+        if (typeof window !== 'undefined' && window.__mmAsioBridgeButton) {
+            return;
         }
-    } catch (ignored) { /* the action remains available to the toolbar customizer */ }
+        if (installToolbarButton()) {
+            return;
+        }
+        toolbarTries += 1;
+        if (toolbarTries === 1 && typeof window !== 'undefined' && typeof window.whenReady === 'function') {
+            try {
+                window.whenReady(scheduleToolbarButton);
+                return;
+            } catch (ignored) { /* the timer below covers a whenReady that throws */ }
+        }
+        if (toolbarTries > 40 || typeof setTimeout !== 'function') {
+            return;
+        }
+        setTimeout(scheduleToolbarButton, 250);
+    }
+
+    scheduleToolbarButton();
 })();

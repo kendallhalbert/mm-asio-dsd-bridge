@@ -185,7 +185,7 @@ There is no `Flush` and no `Pause` at the end of a track. `IsPlaying()` was not 
 | Gap | Why | Effect |
 | :--- | :--- | :--- |
 | Stop, then Play of the same track | Where the script said Stop, the log shows `Pause(1)` and the addon state `pause`. No `stop` state was seen except at track boundaries and once at the very end. | Question 2 has no figure for this case. Rows 14 and 16 (same track restarted) are the closest evidence. |
-| Whether `play` reaches the addon while `Open()` is still blocked | The probe's `Open()` returns at once. The real plugin may wait up to 250 ms inside it. | If `play` is only raised after `Open()` returns, a same-track restart always uses the timeout rule. Section 5.1 is now correct either way; the Sprint 3 field gate measures it. |
+| Whether `play` reaches the addon while `Open()` is still blocked | The probe's `Open()` returns at once. | Measured in `docs/field_results/sprint3_addon.md`. The real `Open()` did not block: the notification was already present (16 ms before the first play, the same millisecond as the same-track restart). A second notification was acknowledged after `Open` returned. The 250 ms wait was not entered. |
 | Shuffle | One transition instead of three. | Question 5's shuffle answer rests on one sample. |
 | DSD256, and the DSD rate of D3 | No DSD256 file; the log does not record DSD rates. | The `Open()` format for DSD256 is unknown (352800 Hz is expected on the divide-by-32 ratio). |
 

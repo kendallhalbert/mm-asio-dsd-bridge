@@ -1,5 +1,6 @@
 # Packs the MediaMonkey addon into out/mmAsioDsdBridge.mmip.
 # info.json sits at the archive root, which is what Tools > Addons > Add requires.
+# Nested files keep their path, so skin/icon/asioDsdBridge.svg is the toolbar icon.
 
 $ErrorActionPreference = 'Stop'
 
@@ -12,7 +13,7 @@ if (-not (Test-Path -LiteralPath $addonDir)) {
     throw "Addon directory not found: $addonDir"
 }
 
-$files = @(Get-ChildItem -LiteralPath $addonDir -File | Sort-Object Name)
+$files = @(Get-ChildItem -LiteralPath $addonDir -Recurse -File | Sort-Object FullName)
 if ($files.Count -eq 0) {
     throw "Addon directory is empty: $addonDir"
 }
@@ -27,9 +28,11 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $archive = [System.IO.Compression.ZipFile]::Open($destination, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
+    $prefixLength = $addonDir.TrimEnd('\').Length + 1
     foreach ($file in $files) {
+        $entryName = $file.FullName.Substring($prefixLength).Replace('\', '/')
         [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
-            $archive, $file.FullName, $file.Name, [System.IO.Compression.CompressionLevel]::Optimal)
+            $archive, $file.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal)
     }
 }
 finally {

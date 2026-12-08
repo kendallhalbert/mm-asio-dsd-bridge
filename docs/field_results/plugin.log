@@ -1,0 +1,63 @@
+2026-12-08T16:43:22.015Z [INFO] [30356:20984] [plugin] output plugin initialized
+2026-12-08T16:43:29.468Z [INFO] [16908:35764] [plugin] left the existing session file in place (pid 30356 is still running)
+2026-12-08T16:43:29.468Z [INFO] [16908:35764] [plugin] output plugin initialized
+2026-12-08T16:45:30.077Z [INFO] [29948:26992] [plugin] output plugin initialized
+2026-12-08T16:45:32.019Z [INFO] [29948:17872] [plugin] output plugin stopped
+2026-12-08T16:46:29.260Z [INFO] [26820:2764] [plugin] output plugin initialized
+2026-12-08T16:46:49.241Z [INFO] [32996:9932] [plugin] output plugin initialized
+2026-12-08T16:47:01.078Z [INFO] [12924:23080] [plugin] output plugin initialized
+2026-12-08T16:47:01.315Z [INFO] [12924:6888] [addon] startup session attach
+2026-12-08T16:48:44.349Z [INFO] [8260:29960] [plugin] left the existing session file in place (pid 12924 is still running)
+2026-12-08T16:48:44.349Z [INFO] [8260:29960] [plugin] output plugin initialized
+2026-12-08T16:48:47.046Z [INFO] [8260:19228] [plugin] output plugin stopped
+2026-12-08T16:48:48.022Z [INFO] [35828:8536] [plugin] output plugin initialized
+2026-12-08T16:50:21.435Z [INFO] [4200:19068] [plugin] left the existing session file in place (pid 35828 is still running)
+2026-12-08T16:50:21.435Z [INFO] [4200:19068] [plugin] output plugin initialized
+2026-12-08T16:50:30.950Z [INFO] [4200:25432] [plugin] output plugin stopped
+2026-12-08T16:50:32.004Z [INFO] [17924:24620] [plugin] output plugin initialized
+2026-12-08T16:51:35.002Z [INFO] [35824:4224] [plugin] output plugin initialized
+2026-12-08T16:52:09.452Z [INFO] [7716:31460] [plugin] left the existing session file in place (pid 35824 is still running)
+2026-12-08T16:52:09.452Z [INFO] [7716:31460] [plugin] output plugin initialized
+2026-12-08T16:52:12.042Z [INFO] [7716:22380] [plugin] output plugin stopped
+2026-12-08T16:52:46.551Z [INFO] [17868:15392] [plugin] output plugin initialized
+2026-12-08T16:53:03.072Z [INFO] [26992:8056] [plugin] output plugin initialized
+2026-12-08T16:53:26.052Z [INFO] [13144:3708] [plugin] left the existing session file in place (pid 26992 is still running)
+2026-12-08T16:53:26.053Z [INFO] [13144:3708] [plugin] output plugin initialized
+2026-12-08T16:53:28.005Z [INFO] [13144:27072] [plugin] output plugin stopped
+2026-12-08T16:53:28.855Z [INFO] [28752:31940] [plugin] output plugin initialized
+2026-12-08T18:25:25.398Z [INFO] [37628:18048] [plugin] left the existing session file in place (pid 28752 is still running)
+2026-12-08T18:25:25.398Z [INFO] [37628:18048] [plugin] output plugin initialized
+2026-12-08T18:25:28.000Z [INFO] [37628:17004] [plugin] output plugin stopped
+2026-12-08T18:25:29.101Z [INFO] [17212:22352] [plugin] output plugin initialized
+2026-12-08T18:25:29.238Z [INFO] [17212:13960] [addon] startup session attach
+2026-12-08T18:28:29.719Z [INFO] [17212:22140] [plugin] Open route none pcm after 250 ms (signal 0 ms, prebuffer -1)
+2026-12-08T18:28:29.719Z [WARN] [17212:22140] [plugin] track path was none after waiting 250 ms
+2026-12-08T18:28:29.735Z [INFO] [17212:22140] [plugin] PCM routed to WASAPI (shared)
+2026-12-08T18:29:01.135Z [INFO] [17212:13960] [addon] track change notification sent
+2026-12-08T18:29:01.136Z [INFO] [17212:13960] [addon] track change notification sent
+2026-12-08T18:29:06.166Z [INFO] [17212:36576] [plugin] Pause
+2026-12-08T18:29:13.997Z [INFO] [17212:22140] [plugin] Close (early)
+2026-12-08T18:29:14.598Z [INFO] [26368:17980] [plugin] left the existing session file in place (pid 17212 is still running)
+2026-12-08T18:29:14.598Z [INFO] [26368:17980] [plugin] output plugin initialized
+2026-12-08T19:23:07.449Z [INFO] [26368:34444] [plugin] output plugin stopped
+2026-12-08T19:23:08.779Z [INFO] [37736:9252] [plugin] output plugin initialized
+2026-12-08T19:23:08.968Z [INFO] [37736:21092] [addon] startup session attach
+2026-12-08T19:23:09.045Z [INFO] [37736:21092] [addon] track change notification sent
+2026-12-08T19:23:38.001Z [INFO] [36192:28044] [plugin] output plugin initialized
+2026-12-08T19:23:38.184Z [INFO] [36192:17268] [addon] startup session attach
+2026-12-08T19:23:38.295Z [INFO] [36192:17268] [addon] track change notification sent
+2026-12-08T19:24:24.113Z [INFO] [36192:37444] [plugin] Open route notified pcm after 0 ms (signal 16 ms, prebuffer -1)
+2026-12-08T19:24:24.149Z [INFO] [36192:37444] [plugin] PCM routed to WASAPI (shared)
+2026-12-08T19:24:24.149Z [INFO] [36192:17268] [addon] track change notification sent
+2026-12-08T19:24:24.182Z [INFO] [36192:17268] [addon] track change notification sent
+2026-12-08T19:24:32.264Z [INFO] [36192:30528] [plugin] Pause
+2026-12-08T19:24:48.941Z [INFO] [36192:37444] [plugin] Flush 0
+2026-12-08T19:24:51.405Z [INFO] [36192:37444] [plugin] Close (early)
+2026-12-08T19:24:51.427Z [INFO] [36192:17596] [plugin] Open route notified pcm after 0 ms (signal 0 ms, prebuffer -1)
+2026-12-08T19:24:51.455Z [INFO] [36192:17596] [plugin] PCM routed to WASAPI (shared)
+2026-12-08T19:24:51.469Z [INFO] [36192:17268] [addon] track change notification sent
+2026-12-08T19:24:51.482Z [INFO] [36192:17268] [addon] track change notification sent
+2026-12-08T19:24:56.894Z [INFO] [36192:18704] [plugin] Pause
+2026-12-08T19:25:15.453Z [INFO] [36192:17596] [plugin] Close (early)
+2026-12-08T19:25:16.113Z [INFO] [38244:36408] [plugin] left the existing session file in place (pid 36192 is still running)
+2026-12-08T19:25:16.113Z [INFO] [38244:36408] [plugin] output plugin initialized
