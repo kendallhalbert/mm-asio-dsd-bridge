@@ -1,0 +1,16 @@
+#pragma once
+
+#define IDD_CONFIG 100
+
+#define IDC_DRIVER 1001
+#define IDC_DSD_MODE 1002
+#define IDC_BIT_ORDER 1003
+#define IDC_SILENCE 1004
+#define IDC_PCM_DEVICE 1005
+#define IDC_WASAPI_MODE 1006
+#define IDC_SETTLE 1007
+#define IDC_LOG_LEVEL 1008
+#define IDC_ADDON 1009
+#define IDC_PROBE 1010
+#define IDC_PANEL 1011
+#define IDC_LOGS 1012

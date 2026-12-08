@@ -1,0 +1,3 @@
+LIBRARY out_asio_bridge
+EXPORTS
+    winampGetOutModule

@@ -78,3 +78,5 @@ Follow `@docs/asio_dop_spec.md` Sections 5, 6, 7, and 8 strictly.
 - Confirm `dumpbin /EXPORTS` on `out_asio_bridge.dll` exports exact undecorated `winampGetOutModule`.
 
 **Field gate (test computer):** none for this sprint. The plugin is first exercised in MediaMonkey in Sprint 3 and qualified in Sprint 4.
+
+**Result (2026-12-07):** dev gate passed. `x86-release` builds at `/W4 /WX`; `ctest --preset x86-release` is 153/153, including the loopback HTTP checks and undecorated `winampGetOutModule` from `dumpbin /EXPORTS`. `ctest --preset x64-release` is 145/145.

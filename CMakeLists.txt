@@ -137,6 +137,33 @@ if(MMB_ARCH STREQUAL "x86")
   )
   target_link_libraries(out_mm_probe PRIVATE mm_bridge_common user32)
   set_target_properties(out_mm_probe PROPERTIES OUTPUT_NAME out_mm_probe PREFIX "")
+
+  # MediaMonkey's output plugin. x86 only: MediaMonkey 5/2024 is a 32-bit process.
+  # ASIO drivers are never loaded in this DLL; that stays in asio-bridge-host.
+  add_library(out_asio_bridge SHARED
+    src/plugin/out_module.cpp
+    src/plugin/bridge.cpp
+    src/plugin/config_dialog.cpp
+    src/plugin/host_process.cpp
+    src/plugin/http_server.cpp
+    src/plugin/track_router.cpp
+    src/plugin/wasapi_devices.cpp
+    src/plugin/wasapi_sink.cpp
+    src/plugin/out_asio_bridge.rc
+    src/plugin/out_asio_bridge.def
+  )
+  target_link_libraries(out_asio_bridge
+    PRIVATE
+      mm_bridge_common
+      nlohmann_json::nlohmann_json
+      user32
+      ws2_32
+      bcrypt
+      mmdevapi
+      propsys
+      uuid
+  )
+  set_target_properties(out_asio_bridge PROPERTIES OUTPUT_NAME out_asio_bridge PREFIX "")
 endif()
 
 # ---------------------------------------------------------------------------
@@ -187,6 +214,19 @@ if(BUILD_TESTING)
   add_dependencies(mm_host_process_tests ${MMB_HOST_TARGET})
   catch_discover_tests(mm_host_process_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 300)
 
+  # Track routing, DSD pacing and WASAPI device choice. Both architectures:
+  # the decision code is pure and the plugin DLL is x86-only.
+  add_executable(mm_plugin_router_tests
+    tests/test_track_router.cpp
+    src/plugin/track_router.cpp
+  )
+  target_link_libraries(mm_plugin_router_tests
+    PRIVATE
+      mm_bridge_common
+      Catch2::Catch2WithMain
+  )
+  catch_discover_tests(mm_plugin_router_tests DISCOVERY_MODE PRE_TEST)
+
   if(TARGET out_mm_probe)
     add_executable(mm_probe_tests tests/test_mm_probe.cpp)
     target_link_libraries(mm_probe_tests PRIVATE mm_bridge_common Catch2::Catch2WithMain)
@@ -236,6 +276,25 @@ if(BUILD_TESTING)
       COMMAND "${MMB_DUMPBIN}" /NOLOGO /EXPORTS "$<TARGET_FILE:out_mm_probe>"
     )
     set_tests_properties(out_mm_probe_exports PROPERTIES
+      PASS_REGULAR_EXPRESSION "[0-9A-F]+ winampGetOutModule([\r\n]| = )"
+    )
+
+    add_executable(mm_plugin_tests tests/test_plugin_x86.cpp)
+    target_link_libraries(mm_plugin_tests
+      PRIVATE
+        mm_bridge_common
+        Catch2::Catch2WithMain
+        nlohmann_json::nlohmann_json
+        ws2_32
+    )
+    target_compile_definitions(mm_plugin_tests PRIVATE "MMB_PLUGIN_DLL_PATH=L\"$<TARGET_FILE:out_asio_bridge>\"")
+    add_dependencies(mm_plugin_tests out_asio_bridge)
+    catch_discover_tests(mm_plugin_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 120)
+
+    add_test(NAME out_asio_bridge_exports
+      COMMAND "${MMB_DUMPBIN}" /NOLOGO /EXPORTS "$<TARGET_FILE:out_asio_bridge>"
+    )
+    set_tests_properties(out_asio_bridge_exports PROPERTIES
       PASS_REGULAR_EXPRESSION "[0-9A-F]+ winampGetOutModule([\r\n]| = )"
     )
   endif()

@@ -1,0 +1,37 @@
+#include <windows.h>
+
+#include "resource.h"
+
+IDD_CONFIG DIALOGEX 0, 0, 332, 292
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "ASIO DSD Bridge"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "ASIO driver", -1, 8, 6, 160, 9
+    COMBOBOX        IDC_DRIVER, 8, 16, 316, 140, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    GROUPBOX        "This driver", -1, 8, 36, 316, 58
+    LTEXT           "DSD transport", -1, 16, 48, 70, 9
+    COMBOBOX        IDC_DSD_MODE, 88, 46, 228, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Bit order", -1, 16, 64, 70, 9
+    COMBOBOX        IDC_BIT_ORDER, 88, 62, 228, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Silence lead-in (ms)", -1, 16, 80, 70, 9
+    EDITTEXT        IDC_SILENCE, 88, 78, 48, 12, ES_NUMBER | WS_TABSTOP
+
+    GROUPBOX        "PCM and diagnostics", -1, 8, 98, 316, 122
+    LTEXT           "PCM device", -1, 16, 112, 70, 9
+    COMBOBOX        IDC_PCM_DEVICE, 88, 110, 228, 140, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "WASAPI mode", -1, 16, 128, 70, 9
+    COMBOBOX        IDC_WASAPI_MODE, 88, 126, 228, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Settle delay (ms)", -1, 16, 144, 70, 9
+    EDITTEXT        IDC_SETTLE, 88, 142, 48, 12, ES_NUMBER | WS_TABSTOP
+    LTEXT           "Log level", -1, 16, 160, 70, 9
+    COMBOBOX        IDC_LOG_LEVEL, 88, 158, 228, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Addon: not connected (.dsf routing disabled)", IDC_ADDON, 16, 178, 300, 18
+
+    PUSHBUTTON      "Probe Driver", IDC_PROBE, 8, 228, 74, 16
+    PUSHBUTTON      "ASIO Control Panel", IDC_PANEL, 88, 228, 74, 16
+    PUSHBUTTON      "Open Logs Folder", IDC_LOGS, 168, 228, 74, 16
+    DEFPUSHBUTTON   "OK", IDOK, 176, 268, 68, 16
+    PUSHBUTTON      "Cancel", IDCANCEL, 252, 268, 68, 16
+END
