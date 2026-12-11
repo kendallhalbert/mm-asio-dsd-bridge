@@ -346,6 +346,77 @@ async function main() {
     client.log('Info', 'plugin is gone');
     await new Promise((resolve) => setTimeout(resolve, 50));
     assert.strictEqual(unhandled, null);
+
+    // MediaMonkey's fetch throws when the port is closed, and a throw inside a
+    // promise callback is what raises the startup exception dialog.
+    unhandled = null;
+    const throwingFilesystem = {
+        getDataFolder() {
+            return DATA_FOLDER;
+        },
+        loadTextFromFileAsync() {
+            return Promise.resolve(sessionJson(1, TOKEN));
+        },
+    };
+    function throwingFetch() {
+        throw new TypeError('Failed to fetch');
+    }
+    const quiet = window.mmAsioBridge.createClient({ filesystem: throwingFilesystem, fetch: throwingFetch });
+    await assert.rejects(() => quiet.notifyTrack('S:\\Album\\01.dsf'), TypeError);
+
+    const emptyReads = [];
+    const emptyClient = window.mmAsioBridge.createClient({
+        filesystem: {
+            getDataFolder() {
+                return DATA_FOLDER;
+            },
+            loadTextFromFileAsync(file) {
+                emptyReads.push(file);
+                if (emptyReads.length === 1) {
+                    return Promise.resolve('');
+                }
+                return Promise.resolve('<html><meta http-equiv="cache-control">');
+            },
+        },
+        fetch: throwingFetch,
+    });
+    await assert.rejects(() => emptyClient.getState(), /no session/);
+    let logThrew = false;
+    try {
+        quiet.log('Info', 'startup session attach');
+    } catch (error) {
+        logThrew = error;
+    }
+    assert.strictEqual(logThrew, false);
+    const quietReady = [];
+    const quietWindow = {};
+    const quietContext = vm.createContext({
+        window: quietWindow,
+        app: {
+            player: {
+                getCurrentTrack() { return { path: 'D:\\Music\\A.dsf' }; },
+                getNextTrack() { return null; },
+            },
+            listen() {},
+            filesystem: throwingFilesystem,
+        },
+        fetch: throwingFetch,
+        localRequirejs() {},
+        console,
+        Promise,
+    });
+    quietContext.window.whenReady = (callback) => quietReady.push(callback);
+    load(quietContext, 'bridgeClient.js');
+    load(quietContext, 'init.js');
+    let startupThrew = false;
+    try {
+        quietReady[0]();
+    } catch (error) {
+        startupThrew = error;
+    }
+    assert.strictEqual(startupThrew, false);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    assert.strictEqual(unhandled, null);
 }
 
 main().catch((error) => {

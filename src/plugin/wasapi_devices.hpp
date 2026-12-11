@@ -4,6 +4,8 @@
 // ChooseDevice is pure. EnumerateRenderDevices talks to WASAPI and is only
 // called from the plugin, never from a test that must stay silent.
 
+#include "common/text.hpp"
+
 #include <string>
 #include <string_view>
 #include <vector>
@@ -31,7 +33,7 @@ struct DeviceChoice {
 inline DeviceChoice ChooseDevice(std::string_view stored_id, const std::vector<WasapiEndpoint>& devices) {
     if (!stored_id.empty()) {
         for (const WasapiEndpoint& device : devices) {
-            if (device.id == stored_id) {
+            if (mmb::EqualsIgnoreCaseAscii(device.id, stored_id)) {
                 return DeviceChoice{std::string(stored_id), false};
             }
         }

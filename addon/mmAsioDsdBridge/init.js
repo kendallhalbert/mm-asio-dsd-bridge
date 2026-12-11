@@ -76,11 +76,15 @@
         if (!bridge) {
             return;
         }
-        bridge.log('Info', 'startup session attach');
+        // Listen before any request. A failed startup fetch must not skip this,
+        // or a .dsf Open() never hears the path and plays PCM.
         try {
             app.listen(app.player, 'playbackState', onPlaybackState);
         } catch (ignored) { /* listening failed; the menu still works */ }
-        notifyCurrent(bridge);
+        try {
+            bridge.log('Info', 'startup session attach');
+            notifyCurrent(bridge);
+        } catch (ignored) { /* the plugin may not be listening yet */ }
     }
 
     try {

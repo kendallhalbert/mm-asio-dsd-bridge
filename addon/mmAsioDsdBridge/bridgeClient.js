@@ -133,7 +133,17 @@
         }
 
         function parseSession(text) {
-            var json = JSON.parse(String(text));
+            // An empty or partial read is "Unexpected end of JSON input".
+            // MediaMonkey shows a throw inside this callback as an application error.
+            var json;
+            try {
+                json = JSON.parse(String(text == null ? '' : text));
+            } catch (ignored) {
+                return null;
+            }
+            if (!json || typeof json !== 'object') {
+                return null;
+            }
             var port = Number(json.port);
             var token = json.token == null ? '' : String(json.token);
             if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -157,7 +167,11 @@
                             return found;
                         }
                         return readText(path).then(function (text) {
-                            return parseSession(text);
+                            try {
+                                return parseSession(text);
+                            } catch (ignored) {
+                                return null;
+                            }
                         }, function () {
                             return null;
                         });
@@ -190,6 +204,17 @@
             return out;
         }
 
+        // A throw inside a MediaMonkey promise callback becomes the startup
+        // exception dialog and the track notification is dropped. fetch throws
+        // TypeError('Failed to fetch') when the plugin is not listening yet.
+        // Return a rejection instead of throwing.
+        function rejectFetch(error) {
+            if (error && typeof error.message === 'string' && error.message) {
+                return Promise.reject(error);
+            }
+            return Promise.reject(new Error('Failed to fetch'));
+        }
+
         function request(method, path, body, allowRetry) {
             var doFetch = fetchOf(options);
             if (!doFetch) {
@@ -197,7 +222,7 @@
             }
             return readSession(allowRetry === false).then(function (session) {
                 if (!session) {
-                    throw new Error('no session');
+                    return Promise.reject(new Error('no session'));
                 }
                 var headers = { 'X-Bridge-Token': session.token };
                 var payload;
@@ -205,18 +230,24 @@
                     headers['Content-Type'] = 'application/json';
                     payload = JSON.stringify(body);
                 }
-                return doFetch('http://127.0.0.1:' + session.port + path, {
-                    method: method,
-                    headers: headers,
-                    body: payload,
-                    cache: 'no-store'
-                }).then(function (response) {
+                var pending;
+                try {
+                    pending = doFetch('http://127.0.0.1:' + session.port + path, {
+                        method: method,
+                        headers: headers,
+                        body: payload,
+                        cache: 'no-store'
+                    });
+                } catch (error) {
+                    return rejectFetch(error);
+                }
+                return asPromise(pending).then(function (response) {
                     if (!response.ok) {
                         var error = new Error('HTTP ' + response.status);
                         error.status = response.status;
-                        throw error;
+                        return Promise.reject(error);
                     }
-                    return response.text().then(function (text) {
+                    return asPromise(response.text()).then(function (text) {
                         if (!text) {
                             return {};
                         }
@@ -225,7 +256,7 @@
                 });
             }).then(null, function (error) {
                 if (allowRetry === false) {
-                    throw error;
+                    return rejectFetch(error);
                 }
                 cached = null;
                 return request(method, path, body, false).then(function (result) {

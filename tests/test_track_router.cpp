@@ -281,6 +281,7 @@ TEST_CASE("ChooseDevice keeps a present id, uses the default for an empty one, a
     const DeviceChoice present = ChooseDevice(stored, devices);
     CHECK(present.id == stored);
     CHECK_FALSE(present.fell_back);
+    CHECK_FALSE(ChooseDevice("{0.0.0.00000000}.{bbb}", devices).fell_back);
     CHECK(stored == "{0.0.0.00000000}.{BBB}");
 
     const DeviceChoice empty = ChooseDevice("", devices);

@@ -168,7 +168,7 @@ void FillDevices(HWND dialog, const BridgeConfig& config) {
         }
         AddCombo(combo, text.c_str());
         state->device_ids.push_back(device.id);
-        if (device.id == config.wasapi_device_id) {
+        if (mmb::EqualsIgnoreCaseAscii(device.id, config.wasapi_device_id)) {
             found = true;
         }
     }
@@ -178,7 +178,7 @@ void FillDevices(HWND dialog, const BridgeConfig& config) {
     }
     int selected = 0;
     for (std::size_t index = 0; index < state->device_ids.size(); ++index) {
-        if (state->device_ids[index] == config.wasapi_device_id) {
+        if (mmb::EqualsIgnoreCaseAscii(state->device_ids[index], config.wasapi_device_id)) {
             selected = static_cast<int>(index);
             break;
         }

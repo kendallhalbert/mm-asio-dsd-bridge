@@ -62,23 +62,6 @@ std::int64_t QpcAfter(std::int64_t started) {
     return ms;
 }
 
-bool ProcessAlive(unsigned long pid) {
-    if (pid == 0) {
-        return false;
-    }
-    if (pid == ::GetCurrentProcessId()) {
-        return true;
-    }
-    const HANDLE process = ::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
-    if (process == nullptr) {
-        return ::GetLastError() == ERROR_ACCESS_DENIED;
-    }
-    DWORD code = 0;
-    const BOOL got = ::GetExitCodeProcess(process, &code);
-    ::CloseHandle(process);
-    return got != FALSE && code == STILL_ACTIVE;
-}
-
 std::filesystem::path EnvPath(const wchar_t* name) {
     wchar_t buffer[32768];
     const DWORD got = ::GetEnvironmentVariableW(name, buffer, static_cast<DWORD>(std::size(buffer)));
@@ -88,10 +71,30 @@ std::filesystem::path EnvPath(const wchar_t* name) {
     return std::filesystem::path(buffer);
 }
 
-std::filesystem::path ModuleDirectory() {
-    HMODULE module = ::GetModuleHandleW(L"out_asio_bridge.dll");
+std::filesystem::path ThisModulePath() {
+    HMODULE module = nullptr;
+    // The address is inside this DLL, so the lookup does not depend on the file name MediaMonkey used.
+    const auto* self = reinterpret_cast<LPCWSTR>(reinterpret_cast<const void*>(&ThisModulePath));
+    if (::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, self,
+                             &module) == FALSE) {
+        module = ::GetModuleHandleW(L"out_asio_bridge.dll");
+    }
     wchar_t buffer[4096];
     const DWORD got = module == nullptr ? 0 : ::GetModuleFileNameW(module, buffer, static_cast<DWORD>(std::size(buffer)));
+    if (got == 0 || got >= std::size(buffer)) {
+        return {};
+    }
+    return std::filesystem::path(buffer);
+}
+
+std::filesystem::path ModuleDirectory() {
+    const std::filesystem::path path = ThisModulePath();
+    return path.empty() ? path : path.parent_path();
+}
+
+std::filesystem::path EngineDirectory() {
+    wchar_t buffer[4096];
+    const DWORD got = ::GetModuleFileNameW(nullptr, buffer, static_cast<DWORD>(std::size(buffer)));
     if (got == 0 || got >= std::size(buffer)) {
         return {};
     }
@@ -130,13 +133,79 @@ int BitnessFor(const std::string& clsid) {
     return 64;
 }
 
-std::filesystem::path HostExecutable(int bitness) {
-    std::filesystem::path dir = InstallDirectory();
-    if (dir.empty()) {
-        dir = ModuleDirectory();
+const wchar_t* HostFileName(int bitness) {
+    return bitness == 32 ? L"asio-bridge-host32.exe" : L"asio-bridge-host64.exe";
+}
+
+bool FilePresent(const std::filesystem::path& path) {
+    std::error_code error;
+    return std::filesystem::exists(path, error) && !error;
+}
+
+// Installed copies live in the registry InstallDir. With no installer, the field
+// kit's host folder may sit beside this DLL, beside the Plugins folder, or
+// beside MediaMonkeyEngine.exe. The first copy that exists is the one started.
+std::vector<std::filesystem::path> HostSearchDirs() {
+    std::vector<std::filesystem::path> dirs;
+    const auto add = [&dirs](const std::filesystem::path& dir) {
+        if (dir.empty()) {
+            return;
+        }
+        for (const std::filesystem::path& existing : dirs) {
+            if (_wcsicmp(existing.c_str(), dir.c_str()) == 0) {
+                return;
+            }
+        }
+        dirs.push_back(dir);
+    };
+    const auto add_place = [&add](const std::filesystem::path& dir) {
+        add(dir);
+        if (!dir.empty()) {
+            add(dir / L"host");
+        }
+    };
+    add_place(InstallDirectory());
+    const std::filesystem::path module_dir = ModuleDirectory();
+    add_place(module_dir);
+    if (!module_dir.empty()) {
+        add_place(module_dir.parent_path());
     }
-    const wchar_t* name = bitness == 32 ? L"asio-bridge-host32.exe" : L"asio-bridge-host64.exe";
-    return dir.empty() ? std::filesystem::path(name) : dir / name;
+    add_place(EngineDirectory());
+    return dirs;
+}
+
+std::filesystem::path HostExecutable(int bitness) {
+    const wchar_t* name = HostFileName(bitness);
+    std::filesystem::path fallback;
+    for (const std::filesystem::path& dir : HostSearchDirs()) {
+        const std::filesystem::path candidate = dir / name;
+        if (fallback.empty()) {
+            fallback = candidate;
+        }
+        if (FilePresent(candidate)) {
+            return candidate;
+        }
+    }
+    return fallback.empty() ? std::filesystem::path(name) : fallback;
+}
+
+std::string DescribeHostSearch(int bitness) {
+    const wchar_t* name = HostFileName(bitness);
+    const std::filesystem::path loaded = ThisModulePath();
+    std::string text = "loaded from " + (loaded.empty() ? std::string("(unknown)") : mmb::Utf8FromWide(loaded.wstring()));
+    const std::vector<std::filesystem::path> dirs = HostSearchDirs();
+    text += "; looked for";
+    if (dirs.empty()) {
+        text += " ";
+        text += mmb::Utf8FromWide(name);
+        return text;
+    }
+    for (const std::filesystem::path& dir : dirs) {
+        text += " ";
+        text += mmb::Utf8FromWide((dir / name).wstring());
+        text += ";";
+    }
+    return text;
 }
 
 std::string RandomToken() {
@@ -258,8 +327,9 @@ struct Spawned {
 
 Spawned SpawnHost(const std::filesystem::path& exe, const std::wstring& arguments, DWORD timeout_ms, bool capture) {
     Spawned spawned;
-    if (exe.empty() || !std::filesystem::exists(exe)) {
-        spawned.error = "the ASIO host executable was not found";
+    const int bitness = _wcsicmp(exe.filename().c_str(), L"asio-bridge-host32.exe") == 0 ? 32 : 64;
+    if (exe.empty() || !FilePresent(exe)) {
+        spawned.error = "the ASIO host executable was not found: " + DescribeHostSearch(bitness);
         return spawned;
     }
     SECURITY_ATTRIBUTES inherit{};
@@ -361,6 +431,9 @@ struct Bridge::State {
     bool open = false;
     bool dsd = false;
     bool paused = false;
+    // Set when the ASIO host is stopped. The next PCM open waits for the saved
+    // endpoint, because MediaMonkey closes the DSF track before it opens PCM.
+    bool pcm_device_returning = false;
     std::atomic<int> open_flag{0};
     std::atomic<int> dsd_flag{0};
     std::atomic<int> paused_flag{0};
@@ -443,11 +516,13 @@ void ClaimSession(Bridge::State& state) {
         return;
     }
     const SessionFile existing = ReadSession(state.session_path);
-    if (existing.parsed && existing.pid != ::GetCurrentProcessId() && ProcessAlive(existing.pid)) {
-        state.owns_session = false;
+    // The addon reads this one file. The engine that just started is the one
+    // that will open the DAC, so it has to own the file. A recorded pid can
+    // still look alive after that engine is gone (pid reuse, or a process we
+    // cannot query), and leaving the file in place made this engine play PCM.
+    if (existing.parsed && existing.pid != ::GetCurrentProcessId()) {
         Note(state, LogLevel::Info, "plugin",
-             "left the existing session file in place (pid " + std::to_string(existing.pid) + " is still running)");
-        return;
+             "replacing the session file left by pid " + std::to_string(existing.pid));
     }
     state.owns_session = WriteSession(state.session_path, state.server.port(), state.token, ::GetCurrentProcessId());
     if (!state.owns_session) {
@@ -491,11 +566,15 @@ RouteResult StartHost(Bridge::State& state, std::unique_lock<std::mutex>& lock, 
     launch.start_ms = position_ms > 0xFFFFFFFFLL ? 0xFFFFFFFFu : static_cast<std::uint32_t>(position_ms);
     launch.start_paused = state.paused;
     const bool started_paused = state.paused;
+    Note(state, LogLevel::Info, "plugin", "ASIO host executable " + mmb::Utf8FromWide(launch.executable.wstring()));
     lock.unlock();
     std::string error;
     const bool started = state.host.Start(launch, &error);
     lock.lock();
     if (!started) {
+        if (error.find("the ASIO host executable was not found") != std::string::npos) {
+            error = "the ASIO host executable was not found: " + DescribeHostSearch(bitness);
+        }
         Note(state, LogLevel::Error, "plugin", error.empty() ? "the ASIO host did not start" : error);
         return RouteResult::Failed;
     }
@@ -518,13 +597,72 @@ RouteResult StartHost(Bridge::State& state, std::unique_lock<std::mutex>& lock, 
     return RouteResult::Ready;
 }
 
+bool RenderDeviceActive(const std::string& id) {
+    std::string error;
+    const std::vector<WasapiEndpoint> devices = EnumerateRenderDevices(&error);
+    for (const WasapiEndpoint& device : devices) {
+        if (mmb::EqualsIgnoreCaseAscii(device.id, id)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// The ASIO host can exit before the DAC's Windows endpoint is active again.
+// Returns how long the poll ran.
+int WaitForRenderDevice(const std::string& id) {
+    constexpr int kReturnMs = 3000;
+    const auto start = std::chrono::steady_clock::now();
+    const auto deadline = start + std::chrono::milliseconds(kReturnMs);
+    while (!RenderDeviceActive(id) && std::chrono::steady_clock::now() < deadline) {
+        ::Sleep(50);
+    }
+    return static_cast<int>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count());
+}
+
+std::string DescribeRenderDevices(const std::vector<WasapiEndpoint>& devices) {
+    if (devices.empty()) {
+        return "none";
+    }
+    std::string text;
+    for (const WasapiEndpoint& device : devices) {
+        if (!text.empty()) {
+            text += "; ";
+        }
+        text += device.name.empty() ? device.id : device.name;
+        if (device.is_default) {
+            text += " [Windows default]";
+        }
+    }
+    return text;
+}
+
+std::string RenderDeviceLabel(const std::vector<WasapiEndpoint>& devices, const std::string& id) {
+    for (const WasapiEndpoint& device : devices) {
+        const bool match = id.empty() ? device.is_default : mmb::EqualsIgnoreCaseAscii(device.id, id);
+        if (!match) {
+            continue;
+        }
+        std::string label = device.name.empty() ? device.id : device.name;
+        if (device.is_default) {
+            label += " [Windows default]";
+        }
+        return label;
+    }
+    return id.empty() ? std::string("Windows default") : id;
+}
+
 bool OpenWasapi(Bridge::State& state, std::int64_t position_ms) {
     std::string error;
     const std::vector<WasapiEndpoint> devices = EnumerateRenderDevices(&error);
+    if (!error.empty()) {
+        Note(state, LogLevel::Warn, "plugin", "playback devices could not be listed: " + error);
+    }
     const DeviceChoice choice = ChooseDevice(state.config.wasapi_device_id, devices);
     if (choice.fell_back) {
         Note(state, LogLevel::Warn, "plugin",
-             "PCM device \"" + state.config.wasapi_device_id + "\" is not available; using the Windows default");
+             "PCM device \"" + state.config.wasapi_device_id + "\" is not available (active: " + DescribeRenderDevices(devices) +
+                 "); using the Windows default");
     }
     bool fell_back = false;
     const bool exclusive = state.config.wasapi_mode == WasapiMode::Exclusive;
@@ -541,7 +679,9 @@ bool OpenWasapi(Bridge::State& state, std::int64_t position_ms) {
     }
     state.dsd = false;
     state.dsd_flag.store(0, std::memory_order_relaxed);
-    Note(state, LogLevel::Info, "plugin", std::string("PCM routed to WASAPI (") + (exclusive ? "exclusive" : "shared") + ")");
+    Note(state, LogLevel::Info, "plugin",
+         std::string("PCM routed to WASAPI (") + (exclusive ? "exclusive" : "shared") + ") on \"" +
+             RenderDeviceLabel(devices, choice.id) + "\"");
     return true;
 }
 
@@ -577,10 +717,42 @@ RouteResult ApplyRoute(Bridge::State& state, std::unique_lock<std::mutex>& lock,
         }
         if (state.host.running()) {
             Note(state, LogLevel::Info, "plugin", "stopping the ASIO host before opening WASAPI");
+            const std::string pcm_device = state.config.wasapi_device_id;
+            state.pcm_device_returning = true;
             lock.unlock();
             state.host.Stop();
+            int waited_ms = 0;
+            if (!pcm_device.empty() && !RenderDeviceActive(pcm_device)) {
+                waited_ms = WaitForRenderDevice(pcm_device);
+            }
             lock.lock();
+            state.pcm_device_returning = false;
+            if (!pcm_device.empty()) {
+                Note(state, LogLevel::Info, "plugin",
+                     RenderDeviceActive(pcm_device) ? "PCM device returned after " + std::to_string(waited_ms) + " ms"
+                                                    : "PCM device still missing after " + std::to_string(waited_ms) + " ms");
+            }
+            if (state.epoch != epoch || !state.router.has_session()) {
+                return RouteResult::Failed;
+            }
             continue;
+        }
+        if (state.pcm_device_returning && !state.config.wasapi_device_id.empty()) {
+            const std::string pcm_device = state.config.wasapi_device_id;
+            state.pcm_device_returning = false;
+            if (!RenderDeviceActive(pcm_device)) {
+                Note(state, LogLevel::Info, "plugin", "waiting for the PCM device to return after ASIO");
+                lock.unlock();
+                const int waited_ms = WaitForRenderDevice(pcm_device);
+                const bool back = RenderDeviceActive(pcm_device);
+                lock.lock();
+                Note(state, LogLevel::Info, "plugin",
+                     back ? "PCM device returned after " + std::to_string(waited_ms) + " ms"
+                          : "PCM device still missing after " + std::to_string(waited_ms) + " ms");
+                if (state.epoch != epoch || !state.router.has_session()) {
+                    return RouteResult::Failed;
+                }
+            }
         }
         if (state.sink.IsOpen()) {
             state.dsd = false;
@@ -595,6 +767,9 @@ RouteResult ApplyRoute(Bridge::State& state, std::unique_lock<std::mutex>& lock,
 void TearDown(Bridge::State& state, std::unique_lock<std::mutex>& lock) {
     if (state.sink.IsOpen()) {
         state.sink.Close();
+    }
+    if (state.host.running()) {
+        state.pcm_device_returning = true;
     }
     lock.unlock();
     state.host.Stop();
@@ -657,7 +832,7 @@ void HandleState(Bridge::State& state, HttpResponse& response) {
     if (!state.config.wasapi_device_id.empty()) {
         available = false;
         for (const WasapiEndpoint& device : devices) {
-            if (device.id == state.config.wasapi_device_id) {
+            if (mmb::EqualsIgnoreCaseAscii(device.id, state.config.wasapi_device_id)) {
                 available = true;
                 break;
             }
