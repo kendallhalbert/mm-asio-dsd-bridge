@@ -177,13 +177,13 @@ if(MMB_ARCH STREQUAL "x64")
               "-p:MmbCaDll=$<TARGET_FILE:mm_asio_bridge_ca>"
               "-p:MmbAddon=${CMAKE_SOURCE_DIR}/addon/mmAsioDsdBridge/"
               "-p:MmbMmip=${CMAKE_SOURCE_DIR}/out/mmAsioDsdBridge.mmip"
-              "-p:MmbProductVersion=1.0.0.0"
-              "-p:MmbProductCode={9B57C8C8-3056-4A7D-9C5C-1436476D24F4}"
+              "-p:MmbProductVersion=1.0.1.0"
+              "-p:MmbProductCode={9B6EA872-A831-4ECF-A0C7-38F66873397F}"
               "-p:IntermediateOutputPath=${CMAKE_BINARY_DIR}/wix-obj/v02/"
               -o "${CMAKE_BINARY_DIR}/installer/upgrade"
       DEPENDS ${MMB_HOST_TARGET} mm_asio_bridge_ca
       WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
-      COMMENT "Building mm-asio-dsd-bridge.msi and the 1.0 upgrade package"
+      COMMENT "Building mm-asio-dsd-bridge.msi and the 1.0.1 upgrade package"
       VERBATIM
     )
   else()

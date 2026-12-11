@@ -30,6 +30,7 @@
     <Property Id="MM_DIR_STATUS" Value="Looking for MediaMonkey..." />
     <Property Id="PROBE_STATUS_TEXT" Value="Choose a driver, then Test." />
     <Property Id="ErrorDialog" Value="ErrorDlg" />
+    <Property Id="LICENSE_ACCEPTED" Value="0" />
     <Property Id="DefaultUIFont" Value="Tahoma8" />
 
     <SetProperty Id="CMDLINE_MM_DIR" Action="SaveCmdLineMmDir" Value="[MM_DIR]" Before="AppSearch" Sequence="both" Condition="MM_DIR" />
@@ -87,7 +88,7 @@
       <Custom Action="QueryMediaMonkeyService" After="CostFinalize" />
       <Custom Action="CheckRunningProcesses" After="QueryMediaMonkeyService" />
       <Show Dialog="MaintenanceDlg" Before="ProgressDlg" Condition="Installed" />
-      <Show Dialog="MmLocationDlg" Before="ProgressDlg" Condition="NOT Installed" />
+      <Show Dialog="LicenseDlg" Before="ProgressDlg" Condition="NOT Installed" />
       <Show Dialog="ProgressDlg" Before="ExecuteAction" />
       <Show Dialog="ExitDlg" OnExit="success" />
       <Show Dialog="FatalErrorDlg" OnExit="error" />
@@ -124,6 +125,7 @@
           <File Id="Host64Exe" Source="$(var.MmbX64Bin)asio-bridge-host64.exe" KeyPath="yes" />
           <File Id="Host32Exe" Source="$(var.MmbX86Bin)asio-bridge-host32.exe" />
           <File Id="AddonMmip" Source="$(var.MmbMmip)" />
+          <File Id="LicenseFile" Source="..\..\LICENSE" />
           <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
         </Component>
         <Component Id="BridgeRegistry" Guid="{B5D9F2E3-7C48-4011-8D26-3E8F9B1C5062}">
@@ -196,6 +198,20 @@
         <RadioButton Value="Exclusive" Text="Exclusive" X="0" Y="16" Width="320" Height="14" />
       </RadioButtonGroup>
 
+      <Dialog Id="LicenseDlg" Width="370" Height="270" Title="ASIO DSD Bridge license">
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="330" Height="20" Text="Read the license and the disclaimers, then check the box to continue." />
+        <Control Id="License" Type="ScrollableText" X="20" Y="40" Width="330" Height="160" Sunken="yes" TabSkip="yes">
+          <Text SourceFile="license.rtf" />
+        </Control>
+        <Control Id="Accept" Type="CheckBox" X="20" Y="210" Width="330" Height="14" Property="LICENSE_ACCEPTED" CheckBoxValue="1" Text="I have read the license and the disclaimers." />
+        <Control Id="Next" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Next">
+          <Publish Event="NewDialog" Value="MmLocationDlg" Condition="LICENSE_ACCEPTED=1" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
       <Dialog Id="MmLocationDlg" Width="370" Height="270" Title="ASIO DSD Bridge setup">
         <Control Id="Title" Type="Text" X="20" Y="15" Width="330" Height="28" Text="Where is MediaMonkey installed? A portable copy works too. The folder must contain the 32-bit MediaMonkey.exe." />
         <Control Id="PathLabel" Type="Text" X="20" Y="52" Width="330" Height="12" Text="MediaMonkey folder:" />
@@ -205,6 +221,9 @@
           <Publish Property="MM_DIR" Value="[MM_DIR]" Order="2" />
         </Control>
         <Control Id="Status" Type="Text" X="20" Y="96" Width="330" Height="48" Text="[MM_DIR_STATUS]" />
+        <Control Id="Back" Type="PushButton" X="166" Y="243" Width="56" Height="17" Text="Back">
+          <Publish Event="NewDialog" Value="LicenseDlg" />
+        </Control>
         <Control Id="Next" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Next">
           <Publish Event="DoAction" Value="ValidateMediaMonkeyDir" Order="1" />
           <Publish Event="SetTargetPath" Value="MM_DIR" Order="2" />

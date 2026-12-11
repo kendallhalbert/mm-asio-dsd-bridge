@@ -1,8 +1,8 @@
 # mm-asio-dsd-bridge
 
-A 32-bit MediaMonkey output plug-in that plays `.dsf` bit-perfect over ASIO. FLAC, WAV, MP3, and every other format stay on WASAPI.
+A 32-bit MediaMonkey output plug-in that plays `.dsf` over ASIO without scaling the DSD bits. FLAC, WAV, MP3, and every other format stay on WASAPI.
 
-Version 1.0.0. [Download mm-asio-dsd-bridge.msi](https://github.com/kendallhalbert/mm-asio-dsd-bridge/releases/latest/download/mm-asio-dsd-bridge.msi) for 64-bit Windows with 32-bit MediaMonkey 5 or 2024. The [1.0.0 release](https://github.com/kendallhalbert/mm-asio-dsd-bridge/releases/tag/v1.0.0) is the setup package.
+Version 1.0.1. [Download mm-asio-dsd-bridge.msi](https://github.com/kendallhalbert/mm-asio-dsd-bridge/releases/latest/download/mm-asio-dsd-bridge.msi) for 64-bit Windows with 32-bit MediaMonkey 5 or 2024. The [1.0.1 release](https://github.com/kendallhalbert/mm-asio-dsd-bridge/releases/tag/v1.0.1) is the setup package.
 
 ## What you get
 
@@ -47,7 +47,7 @@ Building the setup package also requires the .NET SDK. From the x64 preset:
 cmake --build --preset x64-release --target mm_installer
 ```
 
-The 1.0.0 package is `out\build\x64-release\installer\upgrade\mm-asio-dsd-bridge.msi`.
+The 1.0.1 package is `out\build\x64-release\installer\upgrade\mm-asio-dsd-bridge.msi`.
 
 ## Repository layout
 
@@ -59,3 +59,17 @@ The 1.0.0 package is `out\build\x64-release\installer\upgrade\mm-asio-dsd-bridge
 | `installer` | WiX setup and the custom action |
 | `docs` | DSF, DoP, and MediaMonkey behavior notes |
 | `tests` | Catch2 tests |
+
+## License
+
+mm-asio-dsd-bridge is released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Ken Halbert.
+
+## Disclaimers
+
+mm-asio-dsd-bridge is an independent project.
+
+MediaMonkey is a trademark of Ventis Media Inc. ASIO is a trademark of Steinberg Media Technologies GmbH. Windows is a trademark of Microsoft Corporation.
+
+The software passes the DSD bits from a `.dsf` file through without volume scaling. A DAC's native-DSD indication depends on that DAC and its driver. You are responsible for your equipment and your listening level. MediaMonkey's `f_dsd.dll` is left in place.

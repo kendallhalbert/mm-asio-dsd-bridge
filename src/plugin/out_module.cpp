@@ -11,8 +11,16 @@ void __cdecl Config(HWND parent) {
 }
 
 void __cdecl About(HWND parent) {
-    ::MessageBoxW(parent, L"ASIO DSD Bridge\nDirect DSF over ASIO, WASAPI for everything else.", L"ASIO DSD Bridge",
-                  MB_OK | MB_ICONINFORMATION);
+    ::MessageBoxW(
+        parent,
+        L"ASIO DSD Bridge\n"
+        L"Direct DSF over ASIO, WASAPI for everything else.\n\n"
+        L"Copyright (c) 2026 Ken Halbert. Released under the MIT License.\n\n"
+        L"This is an independent project. MediaMonkey is a trademark of Ventis Media Inc. "
+        L"ASIO is a trademark of Steinberg Media Technologies GmbH.\n\n"
+        L"The software is provided as is, without warranty. It passes DSD bits through without "
+        L"volume scaling. A DAC's native-DSD indication depends on that DAC and its driver.",
+        L"ASIO DSD Bridge", MB_OK | MB_ICONINFORMATION);
 }
 
 void __cdecl Init() {

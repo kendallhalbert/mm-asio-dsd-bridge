@@ -71,7 +71,7 @@ $userRuntime = Join-Path $env:LOCALAPPDATA "mm-asio-dsd-bridge"
 $pluginLog = Join-Path $userRuntime "logs\plugin.log"
 $fakeClsid = "{11111111-1111-1111-1111-111111111111}"
 $secondClsid = "{22222222-2222-2222-2222-222222222222}"
-$product02 = "{9B57C8C8-3056-4A7D-9C5C-1436476D24F4}"
+$product02 = "{9B6EA872-A831-4ECF-A0C7-38F66873397F}"
 
 function New-MockPe([string] $Path, [uint16] $Machine) {
     $bytes = New-Object byte[] 128
@@ -207,7 +207,7 @@ if ($upgraded.wasapi_device_id -ne "{0.0.0.00000000}.{aaaaaaaa-bbbb-cccc-dddd-ee
 if ((Get-Content -LiteralPath $pluginLog -Raw) -ne "keep-me") { throw "Upgrade changed plugin.log" }
 $versionKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$product02"
 $display = (Get-ItemProperty -LiteralPath $versionKey -ErrorAction SilentlyContinue).DisplayVersion
-if ($display -ne "1.0.0.0") { throw "Upgraded display version is $display" }
+if ($display -ne "1.0.1.0") { throw "Upgraded display version is $display" }
 
 Write-Host "Test 3 default uninstall keeps asio-bridge.json and removes this account's runtime"
 $remove = Invoke-Msi "/x `"$upgradePath`" /qn" "uninstall_default.log"
