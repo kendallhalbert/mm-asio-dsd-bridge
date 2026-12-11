@@ -128,6 +128,69 @@ target_link_libraries(mm_host_core
 add_executable(${MMB_HOST_TARGET} src/host/main.cpp)
 target_link_libraries(${MMB_HOST_TARGET} PRIVATE mm_host_core nlohmann_json::nlohmann_json user32)
 
+if(MMB_ARCH STREQUAL "x64")
+  # msiexec for an x64 package is 64-bit. The custom action DLL is x64 only.
+  # It never loads an ASIO driver; probing is asio-bridge-host --probe.
+  add_library(mm_asio_bridge_ca SHARED
+    installer/ca/mm_asio_bridge_ca.cpp
+    installer/ca/install_logic.cpp
+    installer/ca/mm_asio_bridge_ca.def
+  )
+  target_include_directories(mm_asio_bridge_ca PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/installer/ca")
+  target_link_libraries(mm_asio_bridge_ca
+    PRIVATE
+      mm_bridge_common
+      nlohmann_json::nlohmann_json
+      msi
+      shell32
+      ole32
+      advapi32
+      user32
+      wtsapi32
+      version
+      rstrtmgr
+      uuid
+  )
+  set_target_properties(mm_asio_bridge_ca PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS OFF OUTPUT_NAME mm_asio_bridge_ca)
+
+  # Not part of the default build: it needs the x86 plugin and host already
+  # built, and it invokes dotnet. The dev gate builds this target by name.
+  find_program(MMB_DOTNET NAMES dotnet)
+  find_program(MMB_INSTALLER_POWERSHELL NAMES powershell pwsh)
+  if(MMB_DOTNET AND MMB_INSTALLER_POWERSHELL)
+    # Separate intermediate directories, and Rebuild, because the two
+    # packages share one wixproj and an incremental build would reuse the
+    # other version's object file.
+    add_custom_target(mm_installer
+      COMMAND "${MMB_INSTALLER_POWERSHELL}" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "${CMAKE_SOURCE_DIR}/addon/package_mmip.ps1"
+      COMMAND "${MMB_DOTNET}" build "${CMAKE_SOURCE_DIR}/installer/msi/mm-asio-dsd-bridge.wixproj" -c Release -t:Rebuild -p:InstallerPlatform=x64
+              "-p:MmbX64Bin=${CMAKE_BINARY_DIR}/"
+              "-p:MmbX86Bin=${CMAKE_SOURCE_DIR}/out/build/x86-release/"
+              "-p:MmbCaDll=$<TARGET_FILE:mm_asio_bridge_ca>"
+              "-p:MmbAddon=${CMAKE_SOURCE_DIR}/addon/mmAsioDsdBridge/"
+              "-p:MmbMmip=${CMAKE_SOURCE_DIR}/out/mmAsioDsdBridge.mmip"
+              "-p:IntermediateOutputPath=${CMAKE_BINARY_DIR}/wix-obj/v01/"
+              -o "${CMAKE_BINARY_DIR}/installer"
+      COMMAND "${MMB_DOTNET}" build "${CMAKE_SOURCE_DIR}/installer/msi/mm-asio-dsd-bridge.wixproj" -c Release -t:Rebuild -p:InstallerPlatform=x64
+              "-p:MmbX64Bin=${CMAKE_BINARY_DIR}/"
+              "-p:MmbX86Bin=${CMAKE_SOURCE_DIR}/out/build/x86-release/"
+              "-p:MmbCaDll=$<TARGET_FILE:mm_asio_bridge_ca>"
+              "-p:MmbAddon=${CMAKE_SOURCE_DIR}/addon/mmAsioDsdBridge/"
+              "-p:MmbMmip=${CMAKE_SOURCE_DIR}/out/mmAsioDsdBridge.mmip"
+              "-p:MmbProductVersion=1.0.0.0"
+              "-p:MmbProductCode={9B57C8C8-3056-4A7D-9C5C-1436476D24F4}"
+              "-p:IntermediateOutputPath=${CMAKE_BINARY_DIR}/wix-obj/v02/"
+              -o "${CMAKE_BINARY_DIR}/installer/upgrade"
+      DEPENDS ${MMB_HOST_TARGET} mm_asio_bridge_ca
+      WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+      COMMENT "Building mm-asio-dsd-bridge.msi and the 1.0 upgrade package"
+      VERBATIM
+    )
+  else()
+    message(STATUS "mm_installer was not added. Install the .NET SDK.")
+  endif()
+endif()
+
 if(MMB_ARCH STREQUAL "x86")
   # Diagnostic output plugin for the MediaMonkey behaviour probe
   # (docs/asio_dop_spec.md section 9.1). Never installed by the MSI.
@@ -233,6 +296,22 @@ if(BUILD_TESTING)
       Catch2::Catch2WithMain
   )
   catch_discover_tests(mm_plugin_router_tests DISCOVERY_MODE PRE_TEST)
+
+  add_executable(mm_install_tests
+    tests/installer/test_install_logic.cpp
+    installer/ca/install_logic.cpp
+  )
+  target_include_directories(mm_install_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/installer/ca"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests"
+  )
+  target_link_libraries(mm_install_tests
+    PRIVATE
+      mm_bridge_common
+      Catch2::Catch2WithMain
+      nlohmann_json::nlohmann_json
+  )
+  catch_discover_tests(mm_install_tests DISCOVERY_MODE PRE_TEST)
 
   if(TARGET out_mm_probe)
     add_executable(mm_probe_tests tests/test_mm_probe.cpp)

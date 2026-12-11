@@ -1,0 +1,20 @@
+LIBRARY mm_asio_bridge_ca
+EXPORTS
+    BrowseMediaMonkeyDir
+    CheckRunningProcesses
+    CleanupSharedConfig
+    CleanupUserRuntime
+    ConfirmPlayersClosed
+    DetectMediaMonkey
+    EnumerateAsioDrivers
+    InstallUserAddon
+    OpenMediaMonkeyAddon
+    ProbeSelectedAsioDriver
+    QueryMediaMonkeyService
+    RemoveEmptyAddonDirs
+    RemoveUserAddon
+    StartMediaMonkeyService
+    TerminateStrayBridgeHosts
+    ValidateInstallChoices
+    ValidateMediaMonkeyDir
+    WriteBridgeConfigAndAcls

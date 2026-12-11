@@ -1,0 +1,396 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="ASIO DSD Bridge" Manufacturer="mm-asio-dsd-bridge" Version="$(var.MmbProductVersion)" ProductCode="$(var.MmbProductCode)" UpgradeCode="{4E8B1C72-9A36-4D15-B7F0-2C6A8E5D14B3}" Scope="perMachine" Compressed="yes">
+    <!-- afterInstallExecute keeps RemoveExistingProducts after InstallExecute.
+         A deferred stop before RemoveExistingProducts makes Windows Installer
+         fail with 2613 (RemoveExistingProducts sequenced incorrectly). The
+         service is stopped before RemoveFiles, and started again after the
+         previous version has been removed. -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of ASIO DSD Bridge is already installed." Schedule="afterInstallExecute" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Precedence is command line, then the remembered MMDir, then auto-detect.
+         Both sequences run the save/restore pair so AppSearch cannot put the
+         registry path back over a folder chosen in the wizard. -->
+    <Property Id="MM_DIR" Secure="yes">
+      <RegistrySearch Id="RememberMmDir" Root="HKLM" Key="SOFTWARE\WOW6432Node\mm-asio-dsd-bridge" Name="MMDir" Type="raw" />
+    </Property>
+    <Property Id="CMDLINE_MM_DIR" Secure="yes" />
+    <Property Id="ACTIVE_ASIO_CLSID" Secure="yes" />
+    <Property Id="DSD_MODE" Value="Auto" Secure="yes" />
+    <Property Id="BIT_ORDER" Value="Auto" Secure="yes" />
+    <Property Id="SILENCE_MS" Value="100" Secure="yes" />
+    <Property Id="WASAPI_MODE" Value="Shared" Secure="yes" />
+    <Property Id="SETTLE_MS" Value="50" Secure="yes" />
+    <Property Id="LOG_LEVEL" Value="Info" Secure="yes" />
+    <Property Id="DELETE_CONFIG_ON_UNINSTALL" Value="0" Secure="yes" />
+    <Property Id="APPLY_DRIVER_PROFILE" Secure="yes" />
+    <Property Id="APPLY_GLOBALS" Secure="yes" />
+    <Property Id="MM_RUNNING" Secure="yes" />
+    <Property Id="MM_SERVICE_RESTART" Secure="yes" />
+    <Property Id="MM_DIR_STATUS" Value="Looking for MediaMonkey..." />
+    <Property Id="PROBE_STATUS_TEXT" Value="Choose a driver, then Test." />
+    <Property Id="ErrorDialog" Value="ErrorDlg" />
+    <Property Id="DefaultUIFont" Value="Tahoma8" />
+
+    <SetProperty Id="CMDLINE_MM_DIR" Action="SaveCmdLineMmDir" Value="[MM_DIR]" Before="AppSearch" Sequence="both" Condition="MM_DIR" />
+    <SetProperty Id="MM_DIR" Action="RestoreCmdLineMmDir" Value="[CMDLINE_MM_DIR]" After="AppSearch" Sequence="both" Condition="CMDLINE_MM_DIR" />
+
+    <Binary Id="BridgeCa" SourceFile="$(var.MmbCaDll)" />
+    <Binary Id="Host64" SourceFile="$(var.MmbX64Bin)asio-bridge-host64.exe" />
+    <Binary Id="Host32" SourceFile="$(var.MmbX86Bin)asio-bridge-host32.exe" />
+
+    <CustomAction Id="DetectMediaMonkey" BinaryRef="BridgeCa" DllEntry="DetectMediaMonkey" Execute="immediate" Return="check" />
+    <CustomAction Id="ValidateMediaMonkeyDir" BinaryRef="BridgeCa" DllEntry="ValidateMediaMonkeyDir" Execute="immediate" Return="check" />
+    <CustomAction Id="BrowseMediaMonkeyDir" BinaryRef="BridgeCa" DllEntry="BrowseMediaMonkeyDir" Execute="immediate" Return="check" />
+    <CustomAction Id="CheckRunningProcesses" BinaryRef="BridgeCa" DllEntry="CheckRunningProcesses" Execute="immediate" Return="check" />
+    <CustomAction Id="QueryMediaMonkeyService" BinaryRef="BridgeCa" DllEntry="QueryMediaMonkeyService" Execute="immediate" Return="check" />
+    <!-- Wizard button: runs in the elevated client, which can see and end
+         MediaMonkey. The deferred action repeats this for a silent install. -->
+    <CustomAction Id="ClosePlayersUi" BinaryRef="BridgeCa" DllEntry="ConfirmPlayersClosed" Execute="immediate" Return="check" />
+    <CustomAction Id="EnumerateAsioDrivers" BinaryRef="BridgeCa" DllEntry="EnumerateAsioDrivers" Execute="immediate" Return="check" />
+    <CustomAction Id="ProbeSelectedAsioDriver" BinaryRef="BridgeCa" DllEntry="ProbeSelectedAsioDriver" Execute="immediate" Return="check" />
+    <CustomAction Id="ValidateInstallChoices" BinaryRef="BridgeCa" DllEntry="ValidateInstallChoices" Execute="immediate" Return="check" />
+    <CustomAction Id="ConfirmPlayersClosed" BinaryRef="BridgeCa" DllEntry="ConfirmPlayersClosed" Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="ConfirmPlayersClosedFinal" BinaryRef="BridgeCa" DllEntry="ConfirmPlayersClosed" Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="TerminateStrayBridgeHosts" BinaryRef="BridgeCa" DllEntry="TerminateStrayBridgeHosts" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="WriteBridgeConfigAndAcls" BinaryRef="BridgeCa" DllEntry="WriteBridgeConfigAndAcls" Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="CleanupUserRuntime" BinaryRef="BridgeCa" DllEntry="CleanupUserRuntime" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <!-- MediaMonkey 2024 loads user addons from %APPDATA%\MediaMonkey5\Scripts,
+         not from Program Files\Scripts. A portable install uses its Portable folder. -->
+    <CustomAction Id="InstallUserAddon" BinaryRef="BridgeCa" DllEntry="InstallUserAddon" Execute="deferred" Impersonate="yes" Return="check" />
+    <!-- Finish button: MediaMonkey's own mmip installer is what lists the addon. -->
+    <CustomAction Id="OpenMediaMonkeyAddon" BinaryRef="BridgeCa" DllEntry="OpenMediaMonkeyAddon" Execute="immediate" Return="ignore" />
+    <CustomAction Id="StartMediaMonkeyService" BinaryRef="BridgeCa" DllEntry="StartMediaMonkeyService" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="StartMediaMonkeyServiceOnRemove" BinaryRef="BridgeCa" DllEntry="StartMediaMonkeyService" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="RemoveUserAddon" BinaryRef="BridgeCa" DllEntry="RemoveUserAddon" Execute="deferred" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="CleanupSharedConfig" BinaryRef="BridgeCa" DllEntry="CleanupSharedConfig" Execute="deferred" Impersonate="no" Return="ignore" />
+    <CustomAction Id="RemoveEmptyAddonDirs" BinaryRef="BridgeCa" DllEntry="RemoveEmptyAddonDirs" Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <SetProperty Id="WriteBridgeConfigAndAcls" Value="d=[CommonAppDataFolder]mm-asio-dsd-bridge|c=[ACTIVE_ASIO_CLSID]|m=[DSD_MODE]|b=[BIT_ORDER]|s=[SILENCE_MS]|w=[WASAPI_MODE]|t=[SETTLE_MS]|l=[LOG_LEVEL]|p=[APPLY_DRIVER_PROFILE]|g=[APPLY_GLOBALS]" Before="WriteBridgeConfigAndAcls" Sequence="execute" Condition='NOT REMOVE~="ALL"' />
+    <SetProperty Id="CleanupUserRuntime" Value="[LocalAppDataFolder]mm-asio-dsd-bridge" Before="CleanupUserRuntime" Sequence="execute" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+    <SetProperty Id="ConfirmPlayersClosed" Value="m=[MM_DIR]|require=1" Before="ConfirmPlayersClosed" Sequence="execute" />
+    <SetProperty Id="ConfirmPlayersClosedFinal" Value="m=[MM_DIR]|require=1" Before="ConfirmPlayersClosedFinal" Sequence="execute" Condition='NOT REMOVE~="ALL"' />
+    <SetProperty Id="StartMediaMonkeyService" Value="restart=[MM_SERVICE_RESTART]" Before="StartMediaMonkeyService" Sequence="execute" />
+    <SetProperty Id="StartMediaMonkeyServiceOnRemove" Value="restart=[MM_SERVICE_RESTART]" Before="StartMediaMonkeyServiceOnRemove" Sequence="execute" />
+    <SetProperty Id="InstallUserAddon" Value="m=[MM_DIR]|a=[AppDataFolder]" Before="InstallUserAddon" Sequence="execute" Condition='NOT REMOVE~="ALL"' />
+    <SetProperty Id="RemoveUserAddon" Value="m=[MM_DIR]|a=[AppDataFolder]" Before="RemoveUserAddon" Sequence="execute" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+    <SetProperty Id="CleanupSharedConfig" Value="delete_config=[DELETE_CONFIG_ON_UNINSTALL]|config_dir=[CommonAppDataFolder]mm-asio-dsd-bridge" Before="CleanupSharedConfig" Sequence="execute" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE AND DELETE_CONFIG_ON_UNINSTALL=1' />
+    <SetProperty Id="RemoveEmptyAddonDirs" Value="[MM_DIR]" Before="RemoveEmptyAddonDirs" Sequence="execute" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+
+    <!-- The wizard page already says setup will close these. PromptToContinue
+         shows an Abort/Retry/Ignore box whose only text is the Description. -->
+    <util:CloseApplication Id="CloseMediaMonkey" Target="MediaMonkey.exe" Description="MediaMonkey" CloseMessage="yes" PromptToContinue="no" RebootPrompt="no" TerminateProcess="1" Timeout="500" />
+    <util:CloseApplication Id="CloseMediaMonkeyEngine" Target="MediaMonkeyEngine.exe" Description="MediaMonkey Engine" CloseMessage="yes" PromptToContinue="no" RebootPrompt="no" TerminateProcess="1" Timeout="500" />
+
+    <InstallUISequence>
+      <Custom Action="DetectMediaMonkey" After="RestoreCmdLineMmDir" Condition="NOT CMDLINE_MM_DIR AND NOT MM_DIR" />
+      <Custom Action="QueryMediaMonkeyService" After="CostFinalize" />
+      <Custom Action="CheckRunningProcesses" After="QueryMediaMonkeyService" />
+      <Show Dialog="MaintenanceDlg" Before="ProgressDlg" Condition="Installed" />
+      <Show Dialog="MmLocationDlg" Before="ProgressDlg" Condition="NOT Installed" />
+      <Show Dialog="ProgressDlg" Before="ExecuteAction" />
+      <Show Dialog="ExitDlg" OnExit="success" />
+      <Show Dialog="FatalErrorDlg" OnExit="error" />
+      <Show Dialog="UserExitDlg" OnExit="cancel" />
+    </InstallUISequence>
+    <AdminUISequence>
+      <Show Dialog="ExitDlg" OnExit="success" />
+      <Show Dialog="FatalErrorDlg" OnExit="error" />
+      <Show Dialog="UserExitDlg" OnExit="cancel" />
+    </AdminUISequence>
+    <InstallExecuteSequence>
+      <Custom Action="DetectMediaMonkey" After="RestoreCmdLineMmDir" Condition="NOT CMDLINE_MM_DIR AND NOT MM_DIR" />
+      <Custom Action="QueryMediaMonkeyService" After="CostFinalize" />
+      <Custom Action="CheckRunningProcesses" After="QueryMediaMonkeyService" />
+      <Custom Action="ValidateMediaMonkeyDir" Before="InstallFiles" Condition='NOT REMOVE~="ALL"' />
+      <Custom Action="ValidateInstallChoices" After="ValidateMediaMonkeyDir" Condition='NOT REMOVE~="ALL"' />
+      <Custom Action="EnumerateAsioDrivers" After="ValidateInstallChoices" Condition='NOT REMOVE~="ALL"' />
+      <Custom Action="ConfirmPlayersClosed" Before="RemoveFiles" />
+      <Custom Action="TerminateStrayBridgeHosts" After="ConfirmPlayersClosed" />
+      <Custom Action="InstallUserAddon" After="InstallFiles" Condition='NOT REMOVE~="ALL"' />
+      <Custom Action="ConfirmPlayersClosedFinal" After="InstallUserAddon" Condition='NOT REMOVE~="ALL"' />
+      <Custom Action="WriteBridgeConfigAndAcls" After="ConfirmPlayersClosedFinal" Condition='NOT REMOVE~="ALL"' />
+      <Custom Action="StartMediaMonkeyService" After="RemoveExistingProducts" Condition='NOT REMOVE~="ALL"' />
+      <Custom Action="RemoveEmptyAddonDirs" After="RemoveFiles" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+      <Custom Action="CleanupUserRuntime" After="RemoveEmptyAddonDirs" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+      <Custom Action="RemoveUserAddon" After="CleanupUserRuntime" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+      <Custom Action="StartMediaMonkeyServiceOnRemove" After="RemoveUserAddon" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+      <Custom Action="CleanupSharedConfig" After="CleanupUserRuntime" Condition='REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE AND DELETE_CONFIG_ON_UNINSTALL=1' />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="mm-asio-dsd-bridge">
+        <Component Id="HostFiles" Guid="{A4C8E1D2-6B37-4F90-9C15-2D7E8A0B4F61}">
+          <File Id="Host64Exe" Source="$(var.MmbX64Bin)asio-bridge-host64.exe" KeyPath="yes" />
+          <File Id="Host32Exe" Source="$(var.MmbX86Bin)asio-bridge-host32.exe" />
+          <File Id="AddonMmip" Source="$(var.MmbMmip)" />
+          <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        </Component>
+        <Component Id="BridgeRegistry" Guid="{B5D9F2E3-7C48-4011-8D26-3E8F9B1C5062}">
+          <RegistryKey Root="HKLM" Key="SOFTWARE\WOW6432Node\mm-asio-dsd-bridge">
+            <RegistryValue Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+            <RegistryValue Name="MMDir" Type="string" Value="[MM_DIR]" />
+            <RegistryValue Name="ConfigPath" Type="string" Value="[CommonAppDataFolder]mm-asio-dsd-bridge\asio-bridge.json" />
+          </RegistryKey>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="TARGETDIR">
+      <Directory Id="MM_DIR" Name="MediaMonkey">
+        <Directory Id="MmPluginsDir" Name="Plugins">
+          <Component Id="PluginComponent" Guid="{C6E0A3F4-8D59-4122-9E37-4F90AC2D6173}">
+            <File Id="OutAsioBridgeDll" Source="$(var.MmbX86Bin)out_asio_bridge.dll" KeyPath="yes" />
+          </Component>
+        </Directory>
+        <Directory Id="MmScriptsDir" Name="Scripts">
+          <Directory Id="MmAddonDir" Name="mmAsioDsdBridge">
+            <Component Id="AddonFiles" Guid="{D7F1B405-9E6A-4233-AF48-50A1BD3E7284}">
+              <File Id="AddonInfo" Source="$(var.MmbAddon)info.json" />
+              <File Id="AddonIcon" Source="$(var.MmbAddon)icon.svg" />
+              <File Id="AddonClient" Source="$(var.MmbAddon)bridgeClient.js" />
+              <File Id="AddonInit" Source="$(var.MmbAddon)init.js" />
+              <File Id="AddonActions" Source="$(var.MmbAddon)actions_add.js" KeyPath="yes" />
+              <RemoveFolder Id="RemoveAddonDir" Directory="MmAddonDir" On="uninstall" />
+            </Component>
+            <Directory Id="MmAddonSkinDir" Name="skin">
+              <Directory Id="MmAddonSkinIconDir" Name="icon">
+                <Component Id="ToolbarIcon" Guid="{E802C516-AF7B-4344-B059-61B2CE4F8395}">
+                  <File Id="ToolbarIconFile" Source="$(var.MmbAddon)skin\icon\asioDsdBridge.svg" KeyPath="yes" />
+                  <RemoveFolder Id="RemoveSkinIconDir" Directory="MmAddonSkinIconDir" On="uninstall" />
+                  <RemoveFolder Id="RemoveSkinDir" Directory="MmAddonSkinDir" On="uninstall" />
+                </Component>
+              </Directory>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="ASIO DSD Bridge" Level="1">
+      <ComponentRef Id="HostFiles" />
+      <ComponentRef Id="BridgeRegistry" />
+      <ComponentRef Id="PluginComponent" />
+      <ComponentRef Id="AddonFiles" />
+      <ComponentRef Id="ToolbarIcon" />
+    </Feature>
+
+    <UI>
+      <TextStyle Id="Tahoma8" FaceName="Tahoma" Size="8" />
+      <TextStyle Id="TahomaBold" FaceName="Tahoma" Size="8" Bold="yes" />
+
+      <ComboBox Property="ACTIVE_ASIO_CLSID">
+        <ListItem Text="No ASIO driver is registered" Value="{00000000-0000-0000-0000-000000000000}" />
+      </ComboBox>
+      <RadioButtonGroup Property="DSD_MODE">
+        <RadioButton Value="Auto" Text="Auto (native DSD when the driver offers it, otherwise DoP)" X="0" Y="0" Width="320" Height="14" />
+        <RadioButton Value="ForceDoP" Text="ForceDoP" X="0" Y="16" Width="320" Height="14" />
+      </RadioButtonGroup>
+      <RadioButtonGroup Property="BIT_ORDER">
+        <RadioButton Value="Auto" Text="Auto (use the sample type the driver reports)" X="0" Y="0" Width="320" Height="14" />
+        <RadioButton Value="LSB1" Text="LSB1" X="0" Y="16" Width="100" Height="14" />
+        <RadioButton Value="MSB1" Text="MSB1" X="110" Y="16" Width="100" Height="14" />
+      </RadioButtonGroup>
+      <RadioButtonGroup Property="WASAPI_MODE">
+        <RadioButton Value="Shared" Text="Shared (Windows default mix)" X="0" Y="0" Width="320" Height="14" />
+        <RadioButton Value="Exclusive" Text="Exclusive" X="0" Y="16" Width="320" Height="14" />
+      </RadioButtonGroup>
+
+      <Dialog Id="MmLocationDlg" Width="370" Height="270" Title="ASIO DSD Bridge setup">
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="330" Height="28" Text="Where is MediaMonkey installed? A portable copy works too. The folder must contain the 32-bit MediaMonkey.exe." />
+        <Control Id="PathLabel" Type="Text" X="20" Y="52" Width="330" Height="12" Text="MediaMonkey folder:" />
+        <Control Id="Path" Type="Edit" X="20" Y="66" Width="250" Height="18" Property="MM_DIR" />
+        <Control Id="Browse" Type="PushButton" X="278" Y="66" Width="72" Height="18" Text="Browse...">
+          <Publish Event="DoAction" Value="BrowseMediaMonkeyDir" Order="1" />
+          <Publish Property="MM_DIR" Value="[MM_DIR]" Order="2" />
+        </Control>
+        <Control Id="Status" Type="Text" X="20" Y="96" Width="330" Height="48" Text="[MM_DIR_STATUS]" />
+        <Control Id="Next" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Next">
+          <Publish Event="DoAction" Value="ValidateMediaMonkeyDir" Order="1" />
+          <Publish Event="SetTargetPath" Value="MM_DIR" Order="2" />
+          <Publish Event="DoAction" Value="CheckRunningProcesses" Order="3" />
+          <Publish Event="NewDialog" Value="ProcessGuardDlg" Condition="MM_RUNNING=1" Order="4" />
+          <Publish Event="DoAction" Value="EnumerateAsioDrivers" Condition="NOT MM_RUNNING" Order="5" />
+          <Publish Event="NewDialog" Value="AsioDriverDlg" Condition="NOT MM_RUNNING" Order="6" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="ProcessGuardDlg" Width="370" Height="270" Title="Close MediaMonkey">
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="330" Height="80" Text="MediaMonkey is running. Continuing stops the MediaMonkey service, closes MediaMonkey, and starts the service again when setup finishes. Setup stops if the service or the player is still open. It will not ask to reboot." />
+        <Control Id="Back" Type="PushButton" X="166" Y="243" Width="56" Height="17" Text="Back">
+          <Publish Event="NewDialog" Value="MmLocationDlg" />
+        </Control>
+        <Control Id="Next" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Continue">
+          <Publish Event="DoAction" Value="EnumerateAsioDrivers" Order="1" />
+          <Publish Event="NewDialog" Value="AsioDriverDlg" Order="2" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="AsioDriverDlg" Width="370" Height="270" Title="ASIO driver">
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="330" Height="28" Text="Which ASIO driver should be the default? Test asks the driver what it can play. A powered-off DAC can still be selected." />
+        <Control Id="Driver" Type="ComboBox" X="20" Y="50" Width="330" Height="18" Property="ACTIVE_ASIO_CLSID" Sorted="no" ComboList="yes" />
+        <Control Id="Test" Type="PushButton" X="20" Y="78" Width="72" Height="18" Text="Test">
+          <Publish Event="DoAction" Value="ProbeSelectedAsioDriver" Order="1" />
+          <Publish Property="PROBE_STATUS_TEXT" Value="[PROBE_STATUS_TEXT]" Order="2" />
+        </Control>
+        <Control Id="Status" Type="Edit" X="20" Y="106" Width="330" Height="48" Property="PROBE_STATUS_TEXT" Disabled="yes" Multiline="yes" />
+        <Control Id="Back" Type="PushButton" X="166" Y="243" Width="56" Height="17" Text="Back">
+          <Publish Event="NewDialog" Value="ProcessGuardDlg" Condition="MM_RUNNING=1" Order="1" />
+          <Publish Event="NewDialog" Value="MmLocationDlg" Condition="NOT MM_RUNNING" Order="2" />
+        </Control>
+        <Control Id="Next" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Next">
+          <Publish Event="DoAction" Value="ProbeSelectedAsioDriver" Condition="ACTIVE_ASIO_CLSID" Order="1" />
+          <Publish Event="NewDialog" Value="DsdProfileDlg" Order="2" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="DsdProfileDlg" Width="370" Height="270" Title="DSD transport">
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="330" Height="16" Text="How should DSF tracks be sent to this driver?" />
+        <Control Id="DsdMode" Type="RadioButtonGroup" X="20" Y="40" Width="330" Height="36" Property="DSD_MODE" />
+        <Control Id="BitLabel" Type="Text" X="20" Y="84" Width="330" Height="14" Text="Bit order:" />
+        <Control Id="BitOrder" Type="RadioButtonGroup" X="20" Y="100" Width="330" Height="36" Property="BIT_ORDER" />
+        <Control Id="SilenceLabel" Type="Text" X="20" Y="146" Width="200" Height="14" Text="Lead-in and lead-out silence (ms):" />
+        <Control Id="Silence" Type="Edit" X="230" Y="144" Width="50" Height="18" Property="SILENCE_MS" />
+        <Control Id="Back" Type="PushButton" X="166" Y="243" Width="56" Height="17" Text="Back">
+          <Publish Event="NewDialog" Value="AsioDriverDlg" />
+        </Control>
+        <Control Id="Next" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Next">
+          <Publish Property="APPLY_DRIVER_PROFILE" Value="1" Order="1" />
+          <Publish Event="NewDialog" Value="WasapiDlg" Order="2" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="WasapiDlg" Width="370" Height="270" Title="Other audio">
+        <Control Id="Title" Type="Text" X="20" Y="15" Width="330" Height="40" Text="FLAC, WAV, MP3, and everything that is not DSF plays through WASAPI. PCM uses the Windows default playback device until PCM Output Device is set in the plugin or the toolbar." />
+        <Control Id="WasapiMode" Type="RadioButtonGroup" X="20" Y="62" Width="330" Height="36" Property="WASAPI_MODE" />
+        <Control Id="SettleLabel" Type="Text" X="20" Y="110" Width="250" Height="14" Text="Pause after releasing ASIO, before WASAPI (ms):" />
+        <Control Id="Settle" Type="Edit" X="275" Y="108" Width="50" Height="18" Property="SETTLE_MS" />
+        <Control Id="Back" Type="PushButton" X="166" Y="243" Width="56" Height="17" Text="Back">
+          <Publish Event="NewDialog" Value="DsdProfileDlg" />
+        </Control>
+        <Control Id="Next" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Next">
+          <Publish Property="APPLY_GLOBALS" Value="1" Order="1" />
+          <Publish Event="NewDialog" Value="SummaryDlg" Order="2" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="SummaryDlg" Width="370" Height="270" Title="Ready to install">
+        <Control Id="Title" Type="Text" X="20" Y="12" Width="330" Height="14" Text="After setup:" />
+        <Control Id="Remind" Type="Text" X="20" Y="28" Width="330" Height="84" Text="In MediaMonkey, select ASIO DSD Bridge under Output Plug-ins. Turn off Crossfade and Remove Silence. Logs are under %LOCALAPPDATA%\mm-asio-dsd-bridge\logs\. PCM plays on the Windows default device until PCM Output Device is set in Configure or the toolbar. This setup does not choose a playback device. Setup stops the MediaMonkey service and starts it again." />
+        <Control Id="DriverLine" Type="Text" X="20" Y="116" Width="330" Height="20" Text="Driver: [ACTIVE_ASIO_CLSID]" />
+        <Control Id="DsdLine" Type="Text" X="20" Y="138" Width="330" Height="20" Text="DSD: [DSD_MODE], bit order [BIT_ORDER], silence [SILENCE_MS] ms" />
+        <Control Id="PcmLine" Type="Text" X="20" Y="160" Width="330" Height="28" Text="Other audio: [WASAPI_MODE], settle [SETTLE_MS] ms. MediaMonkey: [MM_DIR]" />
+        <Control Id="Back" Type="PushButton" X="166" Y="243" Width="56" Height="17" Text="Back">
+          <Publish Event="NewDialog" Value="WasapiDlg" />
+        </Control>
+        <Control Id="Install" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Install">
+          <Publish Event="DoAction" Value="ValidateInstallChoices" Order="1" />
+          <Publish Event="DoAction" Value="ClosePlayersUi" Order="2" />
+          <Publish Event="EndDialog" Value="Return" Order="3" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="MaintenanceDlg" Width="370" Height="270" Title="ASIO DSD Bridge">
+        <Control Id="Help" Type="Text" X="20" Y="15" Width="330" Height="88" Text="ASIO DSD Bridge is already installed. Remove deletes the plugin, the addon, and the host programs. This account's session and logs under %LOCALAPPDATA%\mm-asio-dsd-bridge are removed. Other Windows accounts keep their own logs. Saved driver profiles stay unless the box below is checked. Setup stops the MediaMonkey service and starts it again." />
+        <Control Id="DeleteConfig" Type="CheckBox" X="20" Y="110" Width="330" Height="28" Property="DELETE_CONFIG_ON_UNINSTALL" CheckBoxValue="1" Text="Also remove saved ASIO driver profiles (asio-bridge.json)" />
+        <Control Id="Remove" Type="PushButton" X="230" Y="243" Width="56" Height="17" Default="yes" Text="Remove">
+          <Publish Property="REMOVE" Value="ALL" Order="1" />
+          <Publish Event="DoAction" Value="ClosePlayersUi" Order="2" />
+          <Publish Event="EndDialog" Value="Return" Order="3" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="ProgressDlg" Width="370" Height="270" Title="Installing ASIO DSD Bridge" Modeless="yes">
+        <Control Id="Status" Type="Text" X="20" Y="40" Width="330" Height="16" TabSkip="no" Text="Installing...">
+          <Subscribe Event="ActionText" Attribute="Text" />
+        </Control>
+        <Control Id="Progress" Type="ProgressBar" X="20" Y="70" Width="330" Height="16" ProgressBlocks="yes">
+          <Subscribe Event="SetProgress" Attribute="Progress" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="ExitDlg" Width="370" Height="270" Title="ASIO DSD Bridge">
+        <Control Id="HelpInstall" Type="Text" X="20" Y="40" Width="330" Height="80" Text="Setup finished. MediaMonkey opens next and installs the ASIO DSD Bridge addon into your addons list. Select that output plug-in, and turn off Crossfade and Remove Silence." ShowCondition="NOT (REMOVE ~= &quot;ALL&quot;)" />
+        <Control Id="HelpRemove" Type="Text" X="20" Y="40" Width="330" Height="40" Hidden="yes" Text="ASIO DSD Bridge was removed." ShowCondition="REMOVE ~= &quot;ALL&quot;" />
+        <Control Id="Finish" Type="PushButton" X="294" Y="243" Width="56" Height="17" Default="yes" Cancel="yes" Text="Finish">
+          <Publish Event="DoAction" Value="OpenMediaMonkeyAddon" Condition='NOT REMOVE~="ALL"' Order="1" />
+          <Publish Event="EndDialog" Value="Return" Order="2" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="FilesInUse" Width="370" Height="270" Title="Files in use">
+        <Control Id="Help" Type="Text" X="20" Y="15" Width="330" Height="30" Text="Close MediaMonkey so the output plugin can be replaced." />
+        <Control Id="List" Type="ListBox" X="20" Y="50" Width="330" Height="150" Property="FileInUseProcess" />
+        <Control Id="Retry" Type="PushButton" X="166" Y="243" Width="56" Height="17" Default="yes" Text="Retry">
+          <Publish Event="EndDialog" Value="Retry" />
+        </Control>
+        <Control Id="Ignore" Type="PushButton" X="230" Y="243" Width="56" Height="17" Text="Ignore">
+          <Publish Event="EndDialog" Value="Ignore" />
+        </Control>
+        <Control Id="Exit" Type="PushButton" X="294" Y="243" Width="56" Height="17" Cancel="yes" Text="Exit">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="FatalErrorDlg" Width="370" Height="270" Title="ASIO DSD Bridge setup">
+        <Control Id="Help" Type="Text" X="20" Y="40" Width="330" Height="40" Text="Setup did not finish." />
+        <Control Id="Finish" Type="PushButton" X="294" Y="243" Width="56" Height="17" Default="yes" Cancel="yes" Text="Finish">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="UserExitDlg" Width="370" Height="270" Title="ASIO DSD Bridge setup">
+        <Control Id="Help" Type="Text" X="20" Y="40" Width="330" Height="40" Text="Setup was canceled." />
+        <Control Id="Finish" Type="PushButton" X="294" Y="243" Width="56" Height="17" Default="yes" Cancel="yes" Text="Finish">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="ErrorDlg" Width="270" Height="105" Title="ASIO DSD Bridge" ErrorDialog="yes">
+        <Control Id="ErrorText" Type="Text" X="48" Y="15" Width="205" Height="60" TabSkip="no" Text="Information text" />
+        <Control Id="Y" Type="PushButton" X="100" Y="80" Width="56" Height="17" TabSkip="yes" Text="Yes">
+          <Publish Event="EndDialog" Value="ErrorYes" />
+        </Control>
+        <Control Id="N" Type="PushButton" X="164" Y="80" Width="56" Height="17" TabSkip="yes" Text="No">
+          <Publish Event="EndDialog" Value="ErrorNo" />
+        </Control>
+        <Control Id="A" Type="PushButton" X="208" Y="80" Width="56" Height="17" TabSkip="yes" Text="Abort">
+          <Publish Event="EndDialog" Value="ErrorAbort" />
+        </Control>
+        <Control Id="C" Type="PushButton" X="208" Y="80" Width="56" Height="17" TabSkip="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="ErrorCancel" />
+        </Control>
+        <Control Id="I" Type="PushButton" X="208" Y="80" Width="56" Height="17" TabSkip="yes" Text="Ignore">
+          <Publish Event="EndDialog" Value="ErrorIgnore" />
+        </Control>
+        <Control Id="O" Type="PushButton" X="208" Y="80" Width="56" Height="17" TabSkip="yes" Text="OK">
+          <Publish Event="EndDialog" Value="ErrorOk" />
+        </Control>
+        <Control Id="R" Type="PushButton" X="208" Y="80" Width="56" Height="17" TabSkip="yes" Text="Retry">
+          <Publish Event="EndDialog" Value="ErrorRetry" />
+        </Control>
+      </Dialog>
+    </UI>
+  </Package>
+</Wix>

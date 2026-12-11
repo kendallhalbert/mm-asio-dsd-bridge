@@ -1,0 +1,18 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputName>mm-asio-dsd-bridge</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <OutputType>Package</OutputType>
+    <MmbX64Bin Condition="'$(MmbX64Bin)' == ''">$(MSBuildThisFileDirectory)..\..\out\build\x64-release\</MmbX64Bin>
+    <MmbX86Bin Condition="'$(MmbX86Bin)' == ''">$(MSBuildThisFileDirectory)..\..\out\build\x86-release\</MmbX86Bin>
+    <MmbCaDll Condition="'$(MmbCaDll)' == ''">$(MmbX64Bin)mm_asio_bridge_ca.dll</MmbCaDll>
+    <MmbAddon Condition="'$(MmbAddon)' == ''">$(MSBuildThisFileDirectory)..\..\addon\mmAsioDsdBridge\</MmbAddon>
+    <MmbMmip Condition="'$(MmbMmip)' == ''">$(MSBuildThisFileDirectory)..\..\out\mmAsioDsdBridge.mmip</MmbMmip>
+    <MmbProductVersion Condition="'$(MmbProductVersion)' == ''">0.1.0.0</MmbProductVersion>
+    <MmbProductCode Condition="'$(MmbProductCode)' == ''">{C1A7D4E8-2B59-4F03-8A16-7D3E5C9B0F24}</MmbProductCode>
+    <DefineConstants>MmbX64Bin=$(MmbX64Bin);MmbX86Bin=$(MmbX86Bin);MmbCaDll=$(MmbCaDll);MmbAddon=$(MmbAddon);MmbMmip=$(MmbMmip);MmbProductVersion=$(MmbProductVersion);MmbProductCode=$(MmbProductCode)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>
